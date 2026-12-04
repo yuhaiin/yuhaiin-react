@@ -1582,5 +1582,16 @@
   "sshHostLoopbackBadSessionAddress": "127.0.0.1 または ::1 を指定してください。",
   "sshHostLoopbackBadHostAddress": "Loopback の IP アドレス (127.0.0.1、::1 または 127.x のアドレス) を指定してください。",
   "sshHostLoopbackBadPort": "1～65535 を指定",
-  "sshHostLoopbackDuplicate": "Mapping {{other}} と重複"
+  "sshHostLoopbackDuplicate": "Mapping {{other}} と重複",
+  "pqMode": "耐量子モード",
+  "pqModePrefer": "優先（互換）",
+  "pqModeRequire": "必須（厳格）",
+  "caAlgorithm": "CA アルゴリズム",
+  "primaryCa": "プライマリ CA",
+  "additionalCas": "追加 CA（移行用）",
+  "addCa": "CA を追加",
+  "removeCa": "CA を削除",
+  "caPendingGenerate": "保存時に自動生成されます",
+  "caMigrationHelp": "複数の CA を同時に有効化できるため、クライアントをダウンタイムなしで従来証明書から ML-DSA へ移行できます。",
+  "echPQ": "耐量子 ECH（MLKEM768-X25519）"
 }

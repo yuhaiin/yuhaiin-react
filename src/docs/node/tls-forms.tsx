@@ -5,7 +5,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 
 import { Button } from "@/component/v2/button";
 
-import { SettingInputBytes, SettingInputVertical } from "@/component/v2/forms";
+import { SettingInputBytes, SettingInputVertical, SettingSelectVertical } from "@/component/v2/forms";
 
 import { InputBytesList, InputList } from "@/component/v2/listeditor";
 import type { NodeProtocolConfig } from "@/contract/node";
@@ -42,6 +42,16 @@ const TLSConfigForm: FC<{
             value={base64ToBytes(config.ech_config)}
             disabled={!editable}
             onChange={(echConfig) => onChange({ ...config, ech_config: bytesToBase64(echConfig) })}
+        />
+        <SettingSelectVertical
+            label={uiT("pqMode")}
+            value={config.pq_mode === "require" ? "require" : "prefer"}
+            disabled={!editable}
+            values={[
+                [uiT("pqModePrefer"), "prefer"],
+                [uiT("pqModeRequire"), "require"],
+            ]}
+            onChange={(pq_mode) => onChange({ ...config, pq_mode: pq_mode === "require" ? "require" : "" })}
         />
     </div>
 );
@@ -81,6 +91,16 @@ const ServerTLSForm: FC<{
     return (
         <div className="grid gap-4">
             <InputList title={uiT("nextProtos")} data={config.next_protos ?? []} disabled={!editable} onChange={(next_protos) => onChange({ ...config, next_protos })} />
+            <SettingSelectVertical
+                label={uiT("pqMode")}
+                value={config.pq_mode === "require" ? "require" : "prefer"}
+                disabled={!editable}
+                values={[
+                    [uiT("pqModePrefer"), "prefer"],
+                    [uiT("pqModeRequire"), "require"],
+                ]}
+                onChange={(pq_mode) => onChange({ ...config, pq_mode: pq_mode === "require" ? "require" : "" })}
+            />
 
             <div>
                 <div className="mb-2 flex items-center justify-between px-1">

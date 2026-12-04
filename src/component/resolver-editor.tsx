@@ -131,6 +131,17 @@ export const ResolverEditor: FC<{ value: Resolver, onChange: (x: Resolver) => vo
                         <details className="md:col-span-2"><summary className="cursor-pointer text-sm font-medium">{t("advancedEditor")}</summary>
                         <SettingInputVertical label={uiT("subnet")} value={value.subnet ?? ""} onChange={(subnet) => patch({ subnet })} placeholder={uiT("optionalEcsSubnet")} />
                         {hasTLSName && <SettingInputVertical label={uiT("tlsServerName")} value={value.tlsServerName ?? ""} onChange={(tlsServerName) => patch({ tlsServerName })} placeholder="dns.example" />}
+                        {hasTLSName && (
+                            <SettingSelectVertical
+                                label={uiT("pqMode")}
+                                value={value.pqMode === "require" ? "require" : "prefer"}
+                                values={[
+                                    [uiT("pqModePrefer"), "prefer"],
+                                    [uiT("pqModeRequire"), "require"],
+                                ]}
+                                onChange={(pqMode) => patch({ pqMode: pqMode === "require" ? "require" : "" })}
+                            />
+                        )}
                         </details>
                     </div>
                 )}

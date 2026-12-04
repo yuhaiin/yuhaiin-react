@@ -1582,5 +1582,16 @@
   "sshHostLoopbackBadSessionAddress": "Use 127.0.0.1 or ::1.",
   "sshHostLoopbackBadHostAddress": "Use a loopback IP address (127.0.0.1, ::1 or another 127.x address).",
   "sshHostLoopbackBadPort": "Use 1–65535",
-  "sshHostLoopbackDuplicate": "Duplicates mapping {{other}}"
+  "sshHostLoopbackDuplicate": "Duplicates mapping {{other}}",
+  "pqMode": "Post-Quantum Mode",
+  "pqModePrefer": "Prefer (Compatible)",
+  "pqModeRequire": "Require (Strict)",
+  "caAlgorithm": "CA Algorithm",
+  "primaryCa": "Primary CA",
+  "additionalCas": "Additional CAs (Migration)",
+  "addCa": "Add CA",
+  "removeCa": "Remove CA",
+  "caPendingGenerate": "Will be generated automatically on save",
+  "caMigrationHelp": "Multiple CAs stay active simultaneously so clients can migrate between classical and ML-DSA certificates without downtime.",
+  "echPQ": "Post-Quantum ECH (MLKEM768-X25519)"
 }

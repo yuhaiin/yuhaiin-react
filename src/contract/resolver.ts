@@ -46,6 +46,7 @@ export function normalizeResolver(value: Partial<Resolver> | undefined): Resolve
     host: resolver.host ?? (type === "system" ? "system default" : ""),
     subnet: resolver.subnet ?? "",
     tlsServerName: resolver.tlsServerName ?? "",
+    pqMode: resolver.pqMode ?? "",
     system: resolver.system ?? (id === "bootstrap" || type === "system"),
   };
 }

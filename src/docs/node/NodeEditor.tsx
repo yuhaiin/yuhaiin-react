@@ -367,6 +367,16 @@ function ProtocolForm({ protocol, onChange, editable }: { protocol: NodeProtocol
                         <SettingLabel>{uiT("sshPrivateKey")}</SettingLabel>
                         <Textarea code secret aria-label={uiT("sshPrivateKey")} className="min-h-32 w-full rounded-ui-md border border-ui-border bg-ui-surface p-3 text-ui-heading" spellCheck={false} autoComplete="off" value={protocol.ssh.private_key ?? ""} disabled={!editable} onChange={(event) => patch(protocol, { private_key: event.target.value })} />
                     </div>
+                    <SettingSelectVertical
+                        label={uiT("pqMode")}
+                        value={protocol.ssh.pq_mode === "require" ? "require" : "prefer"}
+                        disabled={!editable}
+                        values={[
+                            [uiT("pqModePrefer"), "prefer"],
+                            [uiT("pqModeRequire"), "require"],
+                        ]}
+                        onChange={(pq_mode) => patch(protocol, { pq_mode: pq_mode === "require" ? "require" : "" })}
+                    />
                     <p className="text-sm text-ui-muted">{uiT("sshTCPOnlyHelp")}</p>
                 </div>
             );
