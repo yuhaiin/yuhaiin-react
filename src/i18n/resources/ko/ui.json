@@ -1582,5 +1582,16 @@
   "sshHostLoopbackBadSessionAddress": "127.0.0.1 또는 ::1을 사용하세요.",
   "sshHostLoopbackBadHostAddress": "Loopback IP 주소(127.0.0.1, ::1 또는 다른 127.x 주소)를 사용하세요.",
   "sshHostLoopbackBadPort": "1~65535 사용",
-  "sshHostLoopbackDuplicate": "매핑 {{other}}와 중복"
+  "sshHostLoopbackDuplicate": "매핑 {{other}}와 중복",
+  "pqMode": "양자내성 모드",
+  "pqModePrefer": "선호 (호환)",
+  "pqModeRequire": "필수 (엄격)",
+  "caAlgorithm": "CA 알고리즘",
+  "primaryCa": "기본 CA",
+  "additionalCas": "추가 CA (마이그레이션)",
+  "addCa": "CA 추가",
+  "removeCa": "CA 삭제",
+  "caPendingGenerate": "저장 시 자동으로 생성됩니다",
+  "caMigrationHelp": "여러 CA를 동시에 활성화하여 클라이언트가 중단 없이 기존 인증서에서 ML-DSA로 전환할 수 있습니다.",
+  "echPQ": "양자내성 ECH (MLKEM768-X25519)"
 }
