@@ -882,10 +882,10 @@ const TLSAutoCAEditor: FC<{
             <FormSection title={uiT("primaryCa")}>
                 {!hasPrimary && cas.length === 0 ? (
                     <div className="grid gap-3">
-                        <Segmented
+                        <SettingSelectVertical
                             label={uiT("caAlgorithm")}
                             value={value.caAlgorithm || "ecdsa"}
-                            items={caAlgorithmOptions.map((item) => ({ value: item.value, label: item.label }))}
+                            values={caAlgorithmOptions.map((item): [string, string] => [item.label, item.value])}
                             onChange={(caAlgorithm) => onChange({ ...value, caAlgorithm })}
                         />
                         <p className="text-xs text-ui-muted">{uiT("caPendingGenerate")}</p>
@@ -922,15 +922,15 @@ const TLSAutoCAEditor: FC<{
             <FormSection title={uiT("additionalCas")}>
                 <p className="text-xs text-ui-muted">{uiT("caMigrationHelp")}</p>
                 <div className="flex flex-wrap items-end gap-3">
-                    <div className="flex-1 min-w-[220px]">
-                        <Segmented
+                    <div className="flex-1 min-w-[200px]">
+                        <SettingSelectVertical
                             label={uiT("caAlgorithm")}
                             value={newAlgorithm}
-                            items={caAlgorithmOptions.map((item) => ({ value: item.value, label: item.label }))}
+                            values={caAlgorithmOptions.map((item): [string, string] => [item.label, item.value])}
                             onChange={setNewAlgorithm}
                         />
                     </div>
-                    <Button type="button" variant="outline-primary" size="sm" onClick={addAdditionalCA}>
+                    <Button type="button" variant="outline-primary" onClick={addAdditionalCA}>
                         <Plus className="mr-1 h-4 w-4" />
                         {uiT("addCa")}
                     </Button>
