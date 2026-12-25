@@ -532,6 +532,7 @@ export namespace Go {
       listen: string;
       allowedSources: string[];
       tlsMode: string;
+      pqMode?: string;
       certificateFile: string;
       keyFile: string;
       managedCertificateIds?: string[];
@@ -599,6 +600,7 @@ export namespace Go {
       failureThreshold: number;
       recoveryMs: number;
       retries: number;
+      pqMode?: string;
     }
     export interface Backend {
       url: string;
@@ -613,6 +615,7 @@ export namespace Go {
       sources: string[];
       processes: string[];
       unknownTls: string;
+      pqMode?: string;
     }
     export interface FilterList {
       id: string;
@@ -771,6 +774,7 @@ export namespace Go {
       listen: string;
       allowedSources: string[];
       tlsMode: string;
+      pqMode?: string;
       certificateFile?: string;
       keyFile?: string;
       managedCertificateIds?: string[];
@@ -784,6 +788,7 @@ export namespace Go {
       sources: string[];
       processes: string[];
       unknownTls: string;
+      pqMode?: string;
     }
   }
   export namespace inbound {
@@ -1111,6 +1116,7 @@ export namespace Go {
       addresses: string[];
       mtu?: number;
       peers: WireguardPeer[];
+      requirePreSharedKey?: boolean;
     }
     export interface WireguardPeer {
       publicKey: string;
@@ -1197,6 +1203,7 @@ export namespace Go {
       privateKey: string;
       publicKey: string;
       mldsa65Seed: string;
+      mldsa65Verify?: string;
       debug: boolean;
     }
     export interface TLSAutoCA {
@@ -1891,6 +1898,7 @@ export namespace Go {
       mldsa65_verify?: string;
       short_id?: string;
       debug?: boolean;
+      require_pq?: boolean;
     }
     export interface TLS {
       enable: boolean;
@@ -1926,6 +1934,7 @@ export namespace Go {
       password?: string;
       tcp?: boolean;
       mtu?: number;
+      post_quantum?: string;
     }
     export interface AnyConnect {
       tcpSettings?: Go.transport.TCPSettings;
@@ -1981,6 +1990,7 @@ export namespace Go {
       peers?: WireguardPeer[];
       mtu?: number;
       reserved?: string;
+      requirePreSharedKey?: boolean;
     }
     export interface AmneziaWG {
       tcpSettings?: Go.transport.TCPSettings;
@@ -2008,6 +2018,7 @@ export namespace Go {
       content_padding_addition?: string;
       random_trailers?: boolean;
       disable_cookies?: boolean;
+      requirePreSharedKey?: boolean;
     }
     export interface WireguardPeer {
       publicKey: string;
@@ -2046,6 +2057,7 @@ export namespace Go {
       local_addresses?: string[];
       mtu?: number;
       transport?: string;
+      pq_mode?: string;
     }
     export interface Masque {
       tcpSettings?: Go.transport.TCPSettings;
@@ -2060,6 +2072,7 @@ export namespace Go {
       local_addresses: string[];
       mtu?: number;
       transport?: string;
+      pq_mode?: string;
     }
     export interface PointAsEndpoint {
       hash: string;
@@ -2104,6 +2117,7 @@ export namespace Go {
       enabled: boolean;
       target: string;
       recipient: string;
+      requirePostQuantum?: boolean;
       intervalMinutes: number;
       timeoutMinutes: number;
       keepCount: number;
@@ -3409,6 +3423,7 @@ export namespace Go {
       peerEndpoint?: string;
       path?: string;
       peers?: LANLinkPeer[];
+      postQuantum?: boolean;
     }
     export interface LANLinkPeer {
       name?: string;

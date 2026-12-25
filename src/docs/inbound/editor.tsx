@@ -1,4 +1,5 @@
 import { LANLinkInboundForm } from "@/component/lan-link-form";
+import { AEADMethodSelect, PostQuantumSetting } from "@/component/post-quantum";
 import { TCPSettingsEditor } from '@/component/tcp-settings';
 import { FormSection } from '@/component/v2/form-section';
 import { timezoneOptions } from '@/common/timezones';
@@ -570,6 +571,10 @@ const WireguardServerEditor: FC<{
             <InputList title={uiT("wgServerAddresses")} data={value.addresses ?? []}
                 onChange={(addresses) => patch({ addresses })} />
             <p className="text-xs text-ui-muted">{uiT("wgAddressesHint")}</p>
+            <PostQuantumSetting active={!!value.requirePreSharedKey}>
+                <SwitchCard label={uiT("requirePreSharedKey")} description={uiT("requirePreSharedKeyHelp")} checked={value.requirePreSharedKey ?? false}
+                    onCheckedChange={(requirePreSharedKey) => patch({ requirePreSharedKey: requirePreSharedKey || undefined })} />
+            </PostQuantumSetting>
             <div className="flex items-center justify-between gap-3">
                 <SettingLabel className="mb-0">{uiT("wgPeers")}</SettingLabel>
                 <Button size="sm" onClick={() => patch({ peers: [...peers, { publicKey: "", preSharedKey: "", allowedIps: [] }] })}>
@@ -1128,6 +1133,10 @@ const TransportConfigEditor: FC<{
                         <SettingInputVertical label={uiT("publicKey")} value={value.reality.publicKey} onChange={(publicKey) => onChange({ ...value, reality: { ...value.reality, publicKey } })} />
                         <SettingInputVertical label={uiT("mldsa65Seed")} value={value.reality.mldsa65Seed} onChange={(mldsa65Seed) => onChange({ ...value, reality: { ...value.reality, mldsa65Seed } })} />
                     </div>
+                    {value.reality.mldsa65Verify && <div className="min-w-0">
+                        <SettingInputVertical readOnly label={uiT("mldsa65Verify")} value={value.reality.mldsa65Verify} onChange={() => undefined} />
+                        <p className="text-xs text-ui-muted">{uiT("mldsa65VerifyHelp")}</p>
+                    </div>}
                     <SwitchCard label={uiT("debug")} checked={value.reality.debug} onCheckedChange={(debug) => onChange({ ...value, reality: { ...value.reality, debug } })} />
                 </div>
             );
@@ -1155,7 +1164,7 @@ const TransportConfigEditor: FC<{
             return (
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <SettingInputVertical label={uiT("password")} value={value.aead.password} onChange={(password) => onChange({ ...value, aead: { ...value.aead, password } })} />
-                    <SettingInputVertical label={uiT("cryptoMethod")} value={value.aead.cryptoMethod} onChange={(cryptoMethod) => onChange({ ...value, aead: { ...value.aead, cryptoMethod } })} />
+                    <AEADMethodSelect value={value.aead.cryptoMethod} onChange={(cryptoMethod) => onChange({ ...value, aead: { ...value.aead, cryptoMethod } })} />
                 </div>
             );
     }

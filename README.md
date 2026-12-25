@@ -79,6 +79,15 @@ limitations remain unchanged. Certificate pinning, ECH and HTTP/3 are not bypass
 
 Backend details: https://github.com/yuhaiin/yuhaiin/tree/main/docs/gateway
 
+## Post-quantum settings
+
+The editors expose the post-quantum options of the backend: a mode for IKEv2,
+MASQUE and HTTP Gateway TLS, REALITY and preshared-key requirements, hybrid AEAD
+methods, and post-quantum backup recipients. They need a Core that reports the
+`post-quantum.v1` capability; older Cores would ignore a requirement, so the
+settings stay hidden there unless they already have a value.
+See the [backend guide](https://github.com/yuhaiin/yuhaiin/blob/main/docs/post-quantum.md).
+
 ## Enterprise reliability
 
 The existing application exposes the reliability features in one

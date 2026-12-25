@@ -14,6 +14,7 @@ import {
   ConditionEditor,
   Field,
   OutboundField,
+  PostQuantumChoice,
   TextField,
   Toggle,
 } from "./fields";
@@ -62,12 +63,13 @@ export function GatewayEditor({
           value,
           label: t(value),
         }))}
-        onChange={(tlsMode) => change({ ...item, tlsMode, acmeHttp01: false, ...(tlsMode === 'off' ? { managedCertificateIds: undefined } : {}) })}
+        onChange={(tlsMode) => change({ ...item, tlsMode, acmeHttp01: false, ...(tlsMode === 'off' ? { managedCertificateIds: undefined, pqMode: undefined } : {}) })}
       />
       {item.tlsMode !== 'termination' && <Toggle label={t('acmeHttp01')} value={item.acmeHttp01 ?? false} onChange={acmeHttp01 => change({ ...item, acmeHttp01 })} />}
       {item.acmeHttp01 && <p className="text-sm text-ui-secondary">{t('acmeHttp01Help')}</p>}
       {item.tlsMode === "termination" && (
         <>
+        <PostQuantumChoice value={item.pqMode} onChange={(pqMode) => change({ ...item, pqMode })} />
         <Choice label={t('certificateSource')} value={item.managedCertificateIds !== undefined ? 'managed' : 'files'} values={[{ value: 'files', label: t('fileCertificate') }, { value: 'managed', label: t('managedCertificate') }]} onChange={source => change({ ...item, managedCertificateIds: source === 'managed' ? [] : undefined, certificateFile: '', keyFile: '' })} />
         {item.managedCertificateIds !== undefined ? <CertificatePicker ids={item.managedCertificateIds} change={managedCertificateIds => change({ ...item, managedCertificateIds })} /> :
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -299,6 +301,9 @@ export function UpstreamEditor({
         value={item.trustPem}
         onChange={(trustPem) => change({ ...item, trustPem })}
       />
+      {(item.pqMode || item.backends.some((backend) => backend.url.startsWith("https:"))) && (
+        <PostQuantumChoice value={item.pqMode} onChange={(pqMode) => change({ ...item, pqMode })} />
+      )}
       <TextField
         label={t("healthPath")}
         value={item.healthPath}
@@ -397,6 +402,9 @@ export function InterceptionEditor({ item, change }: {
         }))}
         onChange={(unknownTls) => change({ ...item, unknownTls })}
       />
+      {(item.pqMode || item.mode === "https_mitm") && (
+        <PostQuantumChoice value={item.pqMode} onChange={(pqMode) => change({ ...item, pqMode })} />
+      )}
       <p className="text-sm text-ui-secondary">{t("protocolLimits")}</p>
     </div>
   );

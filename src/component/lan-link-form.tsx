@@ -89,6 +89,7 @@ export function LANLinkRuntimeInfo({ nodeId }: { nodeId: string }) {
         <div className="flex flex-wrap items-center gap-2">
             <h3 className="mb-0 text-base font-semibold">{t("lanLink.status")}</h3>
             {link && <Badge variant={variant} dot>{t(`lanLink.linkState.${link.state}`, { defaultValue: link.state })}</Badge>}
+            {link?.postQuantum && <Badge variant="success">{t("lanLink.postQuantum")}</Badge>}
         </div>
         {!link && (error || data) && <p role="status" className="text-sm text-ui-muted">{t("lanLink.statusUnavailable")}</p>}
         {link && <dl className="grid gap-x-3 gap-y-1 text-sm sm:grid-cols-[auto_minmax(0,1fr)]">

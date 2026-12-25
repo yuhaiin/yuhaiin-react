@@ -736,6 +736,9 @@
   "restoreVersionStarted": "選択したバージョンを復元しています。サービスの再起動を確認します。",
   "rollbackBinaryOnly": "復元するのは実行ファイルのみです。設定やデータベースの変更は元に戻りません。",
   "recoveryBackup": {
+    "classicalRecipient": "この受信者では、将来の量子コンピューターからバックアップを守れません。下のコマンドで age1pq1 の受信者を生成してください。",
+    "requirePostQuantum": "耐量子の受信者を必須にする",
+    "requirePostQuantumHint": "age1pq1 で始まる受信者だけを受け付けます。",
     "title": "完全な災害復旧",
     "description": "暗号化された展開バックアップには認証情報、証明書、マシンIDが含まれます。設定移行のエクスポートとは用途が異なります。",
     "recipient": "バックアップの公開受信者",
@@ -1203,6 +1206,7 @@
     }
   },
   "lanLink": {
+    "postQuantum": "耐量子",
     "networks": "LAN ネットワーク",
     "networksHelp": "このゲートウェイが共有するネットワークを選択します。IPv4 と IPv6 のネットワークを混在できます。選択するまで何も共有されません。",
     "detectedNetworks": "検出されたネットワーク",
@@ -1585,6 +1589,14 @@
   "sshHostLoopbackDuplicate": "Mapping {{other}} と重複",
   "pqMode": "耐量子モード",
   "pqModePrefer": "優先（互換）",
+  "pqModeOff": "オフ",
+  "aeadPostQuantum": "{{method}}（耐量子、推奨）",
+  "aeadMethodHelp": "両端で同じ方式を設定してください。",
+  "realityRequirePQ": "耐量子を必須にする",
+  "realityRequirePQHelp": "耐量子の鍵交換に対応しないサーバーには接続しません。ML-DSA-65 の検証鍵が必要です。",
+  "mldsa65VerifyHelp": "クライアントの MLDSA65 検証鍵の欄にコピーしてください。保存すると更新されます。",
+  "requirePreSharedKey": "事前共有鍵を必須にする",
+  "requirePreSharedKeyHelp": "事前共有鍵のない Peer を拒否します。鍵があれば、記録された通信を将来の量子コンピューターから守れます。",
   "pqModeRequire": "必須（厳格）",
   "caAlgorithm": "CA アルゴリズム",
   "primaryCa": "プライマリ CA",
