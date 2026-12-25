@@ -736,6 +736,9 @@
   "restoreVersionStarted": "Restoring the selected version. Waiting for the service to restart.",
   "rollbackBinaryOnly": "Restoration changes the executable only. It does not roll back configuration or database migrations.",
   "recoveryBackup": {
+    "classicalRecipient": "This recipient does not protect backups against future quantum computers. Generate an age1pq1 recipient with the command below.",
+    "requirePostQuantum": "Require a post-quantum recipient",
+    "requirePostQuantumHint": "Only accept recipients that start with age1pq1.",
     "title": "Full disaster recovery",
     "description": "Encrypted deployment backups include credentials, certificates and machine identities. Configuration migration exports serve a different purpose.",
     "recipient": "Public backup recipient",
@@ -1203,6 +1206,7 @@
     }
   },
   "lanLink": {
+    "postQuantum": "Post-quantum",
     "networks": "LAN networks",
     "networksHelp": "Choose the networks this gateway shares; IPv4 and IPv6 networks can be mixed. Nothing is shared until you select it.",
     "detectedNetworks": "Detected networks",
@@ -1585,6 +1589,14 @@
   "sshHostLoopbackDuplicate": "Duplicates mapping {{other}}",
   "pqMode": "Post-Quantum Mode",
   "pqModePrefer": "Prefer (Compatible)",
+  "pqModeOff": "Off",
+  "aeadPostQuantum": "{{method}} (post-quantum, recommended)",
+  "aeadMethodHelp": "Both ends must use the same method.",
+  "realityRequirePQ": "Require post-quantum",
+  "realityRequirePQHelp": "Refuse servers without a post-quantum key exchange. Needs the ML-DSA-65 verify key.",
+  "mldsa65VerifyHelp": "Copy this to the client's MLDSA65 Verify field. It is updated when you save.",
+  "requirePreSharedKey": "Require preshared keys",
+  "requirePreSharedKeyHelp": "Refuse peers without a preshared key. The key protects recorded traffic against future quantum computers.",
   "pqModeRequire": "Require (Strict)",
   "caAlgorithm": "CA Algorithm",
   "primaryCa": "Primary CA",

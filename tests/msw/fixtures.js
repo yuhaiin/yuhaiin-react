@@ -526,7 +526,7 @@ const worker=setupWorker(
     // Frontend OTA panel; the check waits a moment so its pending state is visible.
     else if(op==='frontend.status'||op==='frontend.check'){
       const build=(version)=>({version,buildNumber:Number(version.split('-')[2]),apiContract:1});
-      const status={source:'downloaded',active:build('ui-v2-2000000000547-8f1ed6dd0fba'),embedded:build('ui-v2-2000000000544-38574a76b4cd'),installed:build('ui-v2-2000000000547-8f1ed6dd0fba'),capabilities:['ota']};
+      const status={source:'downloaded',active:build('ui-v2-2000000000547-8f1ed6dd0fba'),embedded:build('ui-v2-2000000000544-38574a76b4cd'),installed:build('ui-v2-2000000000547-8f1ed6dd0fba'),capabilities:['ota','post-quantum.v1']};
       if(op==='frontend.check'){await new Promise(r=>setTimeout(r,900));result={status,release:{...build('ui-v2-2000000000552-0123456789ab'),url:'https://example.invalid/ui.zip',sha256:'a'.repeat(64),size:1048576},available:true,compatible:true};}
       else result=status;
     }

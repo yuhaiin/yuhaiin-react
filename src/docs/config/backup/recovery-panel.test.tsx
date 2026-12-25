@@ -7,7 +7,7 @@ import { defaultRecoveryPolicy, RecoveryBackupPanel } from './recovery-panel';
 
 const mocked = vi.hoisted(() => ({ status: { supported: true, items: [] } as RecoveryBackupStatus, mutate: vi.fn(async () => undefined) }));
 vi.mock('react-i18next', () => ({ useTranslation: () => ({ t: (key: string, options?: { defaultValue?: string }) => key.includes('private-') ? options?.defaultValue ?? key : key }) }));
-vi.mock('swr', () => ({ default: () => ({ data: mocked.status, error: undefined, mutate: mocked.mutate }) }));
+vi.mock('swr', () => ({ default: (key: string) => ({ data: key === '/api/v2/backup/recovery' ? mocked.status : { capabilities: ['post-quantum.v1'] }, error: undefined, mutate: mocked.mutate }) }));
 vi.mock('@/api/backup', () => ({ createRecoveryBackup: vi.fn(), deleteRecoveryBackup: vi.fn(), getRecoveryBackups: vi.fn(), retryRecoveryBackup: vi.fn(), verifyRecoveryBackup: vi.fn(), retrieveRecoveryBackup: vi.fn() }));
 const roots: ReturnType<typeof createRoot>[] = [];
 afterEach(() => {
@@ -132,4 +132,13 @@ it('separates ciphertext verification, recovery requirements and structured capt
     expect(host.textContent).not.toContain('private-marker');
     expect(host.textContent).not.toContain('private-log-marker');
     expect(host.textContent).not.toContain('recoveryBackup.archiveCheck.passed');
+});
+
+it('points out classical recipients and saves the post-quantum requirement', async () => {
+    const change = vi.fn();
+    const host = await mount(false, change);
+    expect(host.textContent).toContain('recoveryBackup.classicalRecipient');
+    const control = [...host.querySelectorAll<HTMLButtonElement>('[role="switch"]')].find(item => item.textContent?.includes('recoveryBackup.requirePostQuantum'))!;
+    await act(async () => control.click());
+    expect(change).toHaveBeenLastCalledWith(expect.objectContaining({ requirePostQuantum: true }));
 });

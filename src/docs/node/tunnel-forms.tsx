@@ -2,6 +2,7 @@ import { base64ToBytes, bytesToBase64 } from "@/common/base64";
 
 import { StringField, NumberField, BoolField, MoreOptions, stringValue, numberValue } from "./fields";
 
+import { PostQuantumSetting } from "@/component/post-quantum";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/component/v2/accordion";
 import { Input } from "@/component/v2/input";
 
@@ -163,6 +164,10 @@ const WireguardForm: FC<{
                 disabled={!editable}
                 onChange={(reserved) => onChange({ reserved: bytesToBase64(reserved) })}
             />}
+            <PostQuantumSetting active={!!config.requirePreSharedKey}>
+                <BoolField label={uiT("requirePreSharedKey")} description={uiT("requirePreSharedKeyHelp")} value={config.requirePreSharedKey} disabled={!editable}
+                    onChange={(requirePreSharedKey) => onChange({ requirePreSharedKey: requirePreSharedKey || undefined })} />
+            </PostQuantumSetting>
             <InputList title={uiT("localAddress")} data={config.endpoint ?? []} disabled={!editable} onChange={(endpoint) => onChange({ endpoint })} />
 
             <div>

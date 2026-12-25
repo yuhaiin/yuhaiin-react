@@ -1,3 +1,4 @@
+import { PostQuantumSetting } from "@/component/post-quantum";
 import { RouteTargetPicker } from "@/component/route-target-picker";
 import { Button } from "@/component/v2/button";
 import { Input, Textarea } from "@/component/v2/input";
@@ -80,6 +81,29 @@ export function Choice({
         onValueChange={onChange}
       />
     </Field>
+  );
+}
+/** Prefer is the default and is saved as unset. */
+export function PostQuantumChoice({
+  value,
+  onChange,
+}: {
+  value?: string;
+  onChange: (value: string | undefined) => void;
+}) {
+  const { t } = useTranslation("ui");
+  return (
+    <PostQuantumSetting active={!!value}>
+      <Choice
+        label={t("pqMode")}
+        value={value || "prefer"}
+        values={[
+          { value: "prefer", label: t("pqModePrefer") },
+          { value: "require", label: t("pqModeRequire") },
+        ]}
+        onChange={(mode) => onChange(mode === "prefer" ? undefined : mode)}
+      />
+    </PostQuantumSetting>
   );
 }
 export function Toggle({

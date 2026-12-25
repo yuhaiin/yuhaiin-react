@@ -1,4 +1,5 @@
 import { LANLinkOutboundForm, LANLinkRuntimeInfo } from "@/component/lan-link-form";
+import { AEADMethodSelect, PostQuantumModeSelect, PostQuantumSetting } from "@/component/post-quantum";
 import { OutboundTCPSettings } from './tcp-settings';
 import { base64ToBytes, bytesToBase64 } from "@/common/base64";
 import { WireguardForm, FixedForm, FixedV2Form } from "./tunnel-forms";
@@ -494,6 +495,11 @@ function ProtocolForm({ protocol, onChange, editable }: { protocol: NodeProtocol
                         <StringField label={uiT("mldsa65Verify")} value={protocol.reality.mldsa65_verify} disabled={!editable} onChange={(mldsa65_verify) => patch(protocol, { mldsa65_verify })} />
                         <StringField secret label={uiT("shortId")} value={protocol.reality.short_id} disabled={!editable} onChange={(short_id) => patch(protocol, { short_id })} />
                     </div>
+                    <PostQuantumSetting active={!!protocol.reality.require_pq}>
+                        <BoolField label={uiT("realityRequirePQ")} description={uiT("realityRequirePQHelp")} value={protocol.reality.require_pq}
+                            disabled={!editable || (!protocol.reality.mldsa65_verify && !protocol.reality.require_pq)}
+                            onChange={(require_pq) => patch(protocol, { require_pq: require_pq || undefined })} />
+                    </PostQuantumSetting>
                     <BoolField label={uiT("debug")} value={protocol.reality.debug} disabled={!editable} onChange={(debug) => patch(protocol, { debug })} />
                 </div>
             );
@@ -553,7 +559,7 @@ function ProtocolForm({ protocol, onChange, editable }: { protocol: NodeProtocol
             return (
                 <div className="grid grid-cols-1 gap-4 @xl:grid-cols-2">
                     {!protocol.credentialRef && <StringField secret label={uiT("password")} value={protocol.aead.password} disabled={!editable} onChange={(password) => patch(protocol, { password })} />}
-                    <StringField label={uiT("cryptoMethod")} value={protocol.aead.crypto_method} disabled={!editable} onChange={(crypto_method) => patch(protocol, { crypto_method })} />
+                    <AEADMethodSelect value={protocol.aead.crypto_method} disabled={!editable} onChange={(crypto_method) => patch(protocol, { crypto_method })} />
                 </div>
             );
         case "http2":
@@ -594,6 +600,7 @@ function ProtocolForm({ protocol, onChange, editable }: { protocol: NodeProtocol
                     <StringField label={uiT("nodeForm.customCaPem")} value={protocol.masque.ca_cert_pem} disabled={!editable} onChange={(ca_cert_pem) => patch(protocol, { ca_cert_pem })} />
                     <StringField label={uiT("nodeForm.clientCertPem")} value={protocol.masque.client_cert_pem} disabled={!editable} onChange={(client_cert_pem) => patch(protocol, { client_cert_pem })} />
                     <StringField secret label={uiT("nodeForm.clientKeyPem")} value={protocol.masque.client_key_pem} disabled={!editable} onChange={(client_key_pem) => patch(protocol, { client_key_pem })} />
+                    <PostQuantumModeSelect value={protocol.masque.pq_mode} disabled={!editable} onChange={(pq_mode) => patch(protocol, { pq_mode })} />
                     <BoolField label={uiT("nodeForm.skipTlsVerifyUnsafe")} value={protocol.masque.insecure_skip_verify} disabled={!editable} onChange={(insecure_skip_verify) => patch(protocol, { insecure_skip_verify })} />
                 </div>
             );
@@ -608,6 +615,7 @@ function ProtocolForm({ protocol, onChange, editable }: { protocol: NodeProtocol
                     <InputList title={uiT("nodeForm.endpoints")} data={protocol.cloudflare_warp_masque.endpoint ?? []} disabled={!editable} onChange={(endpoint) => patch(protocol, { endpoint })} />
                     <InputList title={uiT("localAddresses")} data={protocol.cloudflare_warp_masque.local_addresses ?? []} disabled={!editable} onChange={(local_addresses) => patch(protocol, { local_addresses })} />
                     <NumberField label="MTU" value={protocol.cloudflare_warp_masque.mtu} disabled={!editable} onChange={(mtu) => patch(protocol, { mtu })} />
+                    <PostQuantumModeSelect value={protocol.cloudflare_warp_masque.pq_mode} disabled={!editable} onChange={(pq_mode) => patch(protocol, { pq_mode })} />
                 </div>
             );
         case "tls_termination":

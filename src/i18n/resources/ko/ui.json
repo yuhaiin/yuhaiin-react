@@ -736,6 +736,9 @@
   "restoreVersionStarted": "선택한 버전을 복원 중입니다. 서비스 재시작을 확인합니다.",
   "rollbackBinaryOnly": "실행 파일만 복원됩니다. 설정과 데이터베이스 마이그레이션은 되돌려지지 않습니다.",
   "recoveryBackup": {
+    "classicalRecipient": "이 수신자는 미래의 양자 컴퓨터로부터 백업을 보호하지 못합니다. 아래 명령으로 age1pq1 수신자를 생성하세요.",
+    "requirePostQuantum": "양자내성 수신자 필수",
+    "requirePostQuantumHint": "age1pq1로 시작하는 수신자만 허용합니다.",
     "title": "전체 재해 복구",
     "description": "암호화된 배포 백업에는 자격 증명, 인증서, 시스템 ID가 포함됩니다. 설정 이전용 내보내기와 용도가 다릅니다.",
     "recipient": "공개 백업 수신자",
@@ -1203,6 +1206,7 @@
     }
   },
   "lanLink": {
+    "postQuantum": "양자내성",
     "networks": "LAN 네트워크",
     "networksHelp": "이 게이트웨이가 공유할 네트워크를 선택합니다. IPv4와 IPv6 네트워크를 함께 쓸 수 있습니다. 선택하기 전에는 아무것도 공유되지 않습니다.",
     "detectedNetworks": "감지된 네트워크",
@@ -1585,6 +1589,14 @@
   "sshHostLoopbackDuplicate": "매핑 {{other}}와 중복",
   "pqMode": "양자내성 모드",
   "pqModePrefer": "선호 (호환)",
+  "pqModeOff": "끄기",
+  "aeadPostQuantum": "{{method}} (양자내성, 권장)",
+  "aeadMethodHelp": "양쪽에 같은 방식을 설정하세요.",
+  "realityRequirePQ": "양자내성 필수",
+  "realityRequirePQHelp": "양자내성 키 교환을 지원하지 않는 서버에는 연결하지 않습니다. ML-DSA-65 검증 키가 필요합니다.",
+  "mldsa65VerifyHelp": "클라이언트의 MLDSA65 검증 키 필드에 복사하세요. 저장하면 갱신됩니다.",
+  "requirePreSharedKey": "사전 공유 키 필수",
+  "requirePreSharedKeyHelp": "사전 공유 키가 없는 피어를 거부합니다. 키가 있으면 기록된 트래픽을 미래의 양자 컴퓨터로부터 보호할 수 있습니다.",
   "pqModeRequire": "필수 (엄격)",
   "caAlgorithm": "CA 알고리즘",
   "primaryCa": "기본 CA",
