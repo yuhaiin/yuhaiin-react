@@ -23,9 +23,9 @@ vi.mock('react-i18next', () => ({
     useTranslation: () => ({ t: (key: string, o?: Record<string, unknown>) => o ? `${key}:${JSON.stringify(o)}` : key, i18n: { language: 'en', resolvedLanguage: 'en' } }),
 }));
 // The real debounce timer can fire after jsdom is torn down and call setState without a window.
-vi.mock('usehooks-ts', () => ({ useDebounceValue: <T,>(value: T) => [value] }));
+vi.mock('@/hooks/use-debounced-value', () => ({ useDebouncedValue: <T,>(value: T) => value }));
 const confirm = vi.hoisted(() => ({ confirmAction: vi.fn() }));
-vi.mock('@/component/v2/confirmation', () => confirm);
+vi.mock('@/ui/confirmation', () => confirm);
 vi.mock('@/auth/context', () => ({ usePermission: () => true, useSession: () => ({ principal: { permissions: ['settings:write'] } }) }));
 
 const linux: SystemNetworkCapabilities = { platform: 'linux', routeManagement: true, multipleTargets: true, externalInterfaces: true, gateways: true,

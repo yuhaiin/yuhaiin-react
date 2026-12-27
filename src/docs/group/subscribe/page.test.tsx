@@ -1,5 +1,5 @@
 import { authorizeTest, resetTestAuth } from '@/test/auth';
-import { confirmAction } from '@/component/v2/confirmation';
+import { confirmAction } from '@/ui/confirmation';
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { SWRConfig } from 'swr';
@@ -63,6 +63,6 @@ it('shows only a source summary for HTTP and encoded subscription links', () => 
     expect(subscriptionSource('invalid encoded secret')).toBe('—');
 });
 
-vi.mock('@/component/v2/confirmation', () => ({ confirmAction: vi.fn(async () => true) }));
+vi.mock('@/ui/confirmation', () => ({ confirmAction: vi.fn(async () => true) }));
 
 afterEach(resetTestAuth);

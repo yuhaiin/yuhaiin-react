@@ -2,7 +2,7 @@ import { keys } from '@/api/keys';
 import { useSession } from '@/auth/context';
 import { authScope } from '@/auth/session';
 import { authorizedFetch } from '@/auth/transport';
-import { Button } from '@/component/v2/button';
+import { Button } from '@/ui/button';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import useSWR from 'swr';

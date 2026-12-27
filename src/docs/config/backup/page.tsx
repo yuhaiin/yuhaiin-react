@@ -3,21 +3,21 @@ import { SecretValues } from "@/component/secret-values";
 import { RecoveryBackupPanel } from './recovery-panel';
 import { RecoveryImportPanel } from './import-panel';
 import { RecoveryResultPanel } from './result-panel';
-import { PageHeader } from '@/component/v2/page-header';
+import { PageHeader } from '@/ui/page-header';
 import { useAsyncAction, useCloseGuard, useEditorDraft } from '@/hooks/use-editor-draft';
 import { useTranslation } from 'react-i18next';
 
 import { getBackupConfig, getBackupSecrets, restoreBackup, runBackup, saveBackupConfig } from "@/api/backup"
-import { Button } from "@/component/v2/button"
-import { Card, CardBody, CardFooter, CardHeader, MainContainer } from "@/component/v2/card";
-import { IconBox } from "@/component/v2/icon-box";
-import { ListItem } from "@/component/v2/list-item";
-import { SettingLabel } from "@/component/v2/setting-label";
-import { ConfirmModal } from "@/component/v2/confirm"
-import { SettingInputVertical, SettingPasswordVertical, SwitchCard } from "@/component/v2/forms"
-import Loading from "@/component/v2/loading"
-import { Spinner } from "@/component/v2/spinner"
-import { GlobalToastContext } from "@/component/v2/toast"
+import { Button } from "@/ui/button"
+import { Card, CardBody, CardFooter, CardHeader, MainContainer } from "@/ui/card";
+import { IconBox } from "@/ui/icon-box";
+import { ListItem } from "@/ui/list-item";
+import { SettingLabel } from "@/ui/setting-label";
+import { ConfirmModal } from "@/ui/confirm"
+import { SettingInputVertical, SettingPasswordVertical, SwitchCard } from "@/ui/forms"
+import Loading from "@/ui/loading"
+import { Spinner } from "@/ui/spinner"
+import { GlobalToastContext } from "@/ui/toast"
 import type { BackupOption } from "@/contract/backup"
 import { createRestoreAll } from "@/contract/backup"
 import { CloudUpload, Hash, Info, RotateCw, Save, ShieldCheck } from "lucide-react"

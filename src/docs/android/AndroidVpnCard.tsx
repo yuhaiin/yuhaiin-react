@@ -1,8 +1,8 @@
 import { AndroidAPIError, nativeActionURL, setAndroidVpn, userActionCodes, vpnActive, type AndroidStatus, type PlatformVpnState } from '@/api/android';
-import { Badge } from '@/component/v2/badge';
-import { Button } from '@/component/v2/button';
-import { Card, CardBody } from '@/component/v2/card';
-import { iconToneStyles, type IconTone } from '@/component/v2/styles';
+import { Badge } from '@/ui/badge';
+import { Button } from '@/ui/button';
+import { Card, CardBody } from '@/ui/card';
+import { iconToneStyles, type IconTone } from '@/ui/styles';
 import { haptic } from '@/common/haptics';
 import { useAndroidStatus } from '@/hooks/use-android-platform';
 import { Cpu, ShieldAlert, ShieldCheck, ShieldOff } from 'lucide-react';

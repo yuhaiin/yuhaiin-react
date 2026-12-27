@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import useSWR from 'swr';
 import { getCertificates } from '@/api/certificates';
 import { usePermission } from '@/auth/context';
-import Switch from '@/component/v2/switch';
+import Switch from '@/ui/switch';
 
 export function CertificatePicker({ ids, change }: { ids: string[]; change: (ids: string[]) => void }) {
   const { t } = useTranslation('certificates');

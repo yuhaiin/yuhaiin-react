@@ -1,9 +1,9 @@
 import { keys } from '@/api/keys';
-import { ui } from '@/component/v2/styles';
+import { ui } from '@/ui/styles';
 import { formatBytes } from '@/common/format';
 import { getTrafficStatus } from '@/api/traffic-control';
-import { Button } from '@/component/v2/button';
-import { Card, CardBody, CardHeader } from '@/component/v2/card';
+import { Button } from '@/ui/button';
+import { Card, CardBody, CardHeader } from '@/ui/card';
 import type {
     ResourceCounters,
     QueueCounters,

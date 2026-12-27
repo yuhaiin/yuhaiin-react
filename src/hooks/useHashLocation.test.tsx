@@ -1,4 +1,4 @@
-import { confirmAction } from '@/component/v2/confirmation';
+import { confirmAction } from '@/ui/confirmation';
 import { act } from 'react';
 import { createRoot } from 'react-dom/client';
 import { expect, it, vi } from 'vitest';
@@ -43,4 +43,4 @@ it('matches a hash route with query parameters and keeps rejected navigation fro
     }
 });
 
-vi.mock('@/component/v2/confirmation', () => ({ confirmAction: vi.fn(async () => true) }));
+vi.mock('@/ui/confirmation', () => ({ confirmAction: vi.fn(async () => true) }));

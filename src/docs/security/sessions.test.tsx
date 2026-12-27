@@ -6,7 +6,7 @@ import { Sessions } from './sessions';
 import { clearSession, establishSession, getSession } from '@/auth/session';
 import { setApiUrl } from '@/common/apiurl';
 vi.mock('react-i18next', () => ({ useTranslation: () => ({ t: (key: string) => key }) }));
-vi.mock('@/component/v2/confirmation', () => ({ confirmAction: vi.fn(async () => true) }));
+vi.mock('@/ui/confirmation', () => ({ confirmAction: vi.fn(async () => true) }));
 afterEach(() => { clearSession(); localStorage.clear(); vi.unstubAllGlobals(); });
 it('marks the current session and lets a user revoke another session or sign themselves out', async () => {
     setApiUrl('https://controller.example'); establishSession('test', { userId: 'reader', credentialType: 'session', permissions: ['identity:read'] }, Math.floor(Date.now() / 1000) + 600, 'https://controller.example');

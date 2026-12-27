@@ -1,10 +1,10 @@
 import { keys } from '@/api/keys';
-import { confirmAction } from '@/component/v2/confirmation';
+import { confirmAction } from '@/ui/confirmation';
 import { getAndroidPrivacy, withdrawAndroidConsent } from '@/api/android';
-import { Badge } from '@/component/v2/badge';
-import { Button } from '@/component/v2/button';
-import { Card, CardBody, CardHeader } from '@/component/v2/card';
-import Loading from '@/component/v2/loading';
+import { Badge } from '@/ui/badge';
+import { Button } from '@/ui/button';
+import { Card, CardBody, CardHeader } from '@/ui/card';
+import Loading from '@/ui/loading';
 import { useState, type FC } from 'react';
 import { useTranslation } from 'react-i18next';
 import useSWR from 'swr';

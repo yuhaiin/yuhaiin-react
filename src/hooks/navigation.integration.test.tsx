@@ -1,7 +1,7 @@
-import { confirmAction } from '@/component/v2/confirmation';
+import { confirmAction } from '@/ui/confirmation';
 import { ResourceEditorFrame, ResourceWorkspace, useResourceSelection } from '@/component/resource-workspace';
-import { Modal, ModalContent, ModalTitle } from '@/component/v2/modal';
-import { PageTabs } from '@/component/v2/page-tabs';
+import { Modal, ModalContent, ModalTitle } from '@/ui/modal';
+import { PageTabs } from '@/ui/page-tabs';
 import { act, useState } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -13,7 +13,7 @@ import { useHashLocation } from './useHashLocation';
 const viewport = vi.hoisted(() => ({ desktop: false }));
 vi.mock('@/hooks/use-media-query', () => ({ useMediaQuery: () => viewport.desktop }));
 vi.mock('react-i18next', () => ({ useTranslation: () => ({ t: (key: string) => key }) }));
-vi.mock('@/component/v2/confirmation', () => ({ confirmAction: vi.fn(async () => true) }));
+vi.mock('@/ui/confirmation', () => ({ confirmAction: vi.fn(async () => true) }));
 vi.mock('motion/react', async importOriginal => {
     const actual = await importOriginal<typeof import('motion/react')>();
     return { ...actual, animate: () => ({ stop() {} }) };

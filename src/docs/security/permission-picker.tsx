@@ -1,4 +1,4 @@
-import { MultiSelectChips } from '@/component/v2/multi-select';
+import { MultiSelectChips } from '@/ui/multi-select';
 import { useTranslation } from 'react-i18next';
 
 /** Groups `resource:action` permissions by resource and offers each action as a chip. */

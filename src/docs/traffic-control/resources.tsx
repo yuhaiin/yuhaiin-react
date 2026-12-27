@@ -1,14 +1,14 @@
 import { keys } from '@/api/keys';
-import Switch from '@/component/v2/switch';
+import Switch from '@/ui/switch';
 import { StageChangeButton } from "@/component/configuration-change";
 import type { Go } from '@/api/generated-contracts';
 import { authAPI } from '@/auth/api';
 import { usePermission } from '@/auth/context';
 import { authScope } from '@/auth/session';
 import { createID } from '@/common/id';
-import { Button } from '@/component/v2/button';
-import { Card, CardBody, CardHeader } from '@/component/v2/card';
-import { confirmAction } from '@/component/v2/confirmation';
+import { Button } from '@/ui/button';
+import { Card, CardBody, CardHeader } from '@/ui/card';
+import { confirmAction } from '@/ui/confirmation';
 import { blankProfile } from '@/contract/traffic-control';
 import { ChevronRight, Plus } from 'lucide-react';
 import { useRef, useState, type ReactNode } from 'react';

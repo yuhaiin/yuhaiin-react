@@ -1,9 +1,9 @@
 import { keys } from '@/api/keys';
 import { getGatewayConfig, gatewayStatistics, gatewayStatus, resetGatewayStatistics } from "@/api/gateway";
-import { Button } from "@/component/v2/button";
-import { MainContainer } from "@/component/v2/card";
-import Loading from "@/component/v2/loading";
-import { PageHeader } from "@/component/v2/page-header";
+import { Button } from "@/ui/button";
+import { MainContainer } from "@/ui/card";
+import Loading from "@/ui/loading";
+import { PageHeader } from "@/ui/page-header";
 import type { Config } from "@/contract/gateway";
 import { errorMessage } from "@/common/error";
 import { formatBytes } from "@/common/format";
@@ -11,7 +11,7 @@ import { ArrowLeft } from "lucide-react";
 import { Fragment, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import useSWR from "swr";
-import { StatTile } from "@/component/v2/stats/charts";
+import { StatTile } from "@/ui/stats/charts";
 import { BarList, LatencyChart, LatencyHistogram, RequestsChart, TrafficChart } from "./charts";
 import {
   aggregateHistory, formatCount, formatMs, formatPercent, latencyPercentile, ratio, type GatewayStatistics,

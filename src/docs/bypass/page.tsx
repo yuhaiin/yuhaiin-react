@@ -1,6 +1,6 @@
 import { keys } from '@/api/keys';
 import { StageChangeButton } from "@/component/configuration-change";
-import { PageHeader } from '@/component/v2/page-header';
+import { PageHeader } from '@/ui/page-header';
 import { useHashSearch } from "@/hooks/useHashLocation";
 import { useWorkspaceNavigation } from "@/hooks/use-workspace-navigation";
 import { connectionRuleDraft } from "@/docs/connections/actions";
@@ -19,18 +19,18 @@ import { useAsyncAction, useCloseGuard, useEditorDraft } from "@/hooks/use-edito
 import { listInbounds } from "@/api/inbounds";
 import { listResolvers } from "@/api/resolvers";
 import { applyRouteChanges, changeRulePriority, getRouteActivationStatus, getRouteConfig, listRouteLists, listRules, saveRouteConfig } from "@/api/route";
-import { Button } from "@/component/v2/button";
-import { FilterSearch } from "@/component/v2/filter-search";
-import { MainContainer } from "@/component/v2/card";
-import { SettingLabel } from "@/component/v2/setting-label";
-import { SettingSelectVertical, SwitchCard } from "@/component/v2/forms";
+import { Button } from "@/ui/button";
+import { FilterSearch } from "@/ui/filter-search";
+import { MainContainer } from "@/ui/card";
+import { SettingLabel } from "@/ui/setting-label";
+import { SettingSelectVertical, SwitchCard } from "@/ui/forms";
 
-import Loading from "@/component/v2/loading";
-import { Pagination } from "@/component/v2/pagination";
-import { RouteActivationProgress } from "@/component/v2/route-activation-progress";
+import Loading from "@/ui/loading";
+import { Pagination } from "@/ui/pagination";
+import { RouteActivationProgress } from "@/ui/route-activation-progress";
 import { WorkspaceDetail, WorkspaceDirectory, WorkspaceLayout } from "@/component/workspace-layout";
-import { Spinner } from "@/component/v2/spinner";
-import { GlobalToastContext } from "@/component/v2/toast";
+import { Spinner } from "@/ui/spinner";
+import { GlobalToastContext } from "@/ui/toast";
 import type { RuleDraft, RuleItem } from "@/contract/route";
 import { RuleList } from "./rule-list";
 import type { RuleDrop } from "./rule-drag";

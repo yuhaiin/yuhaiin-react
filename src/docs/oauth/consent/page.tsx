@@ -1,7 +1,7 @@
 import { followRedirect, oauthServer, type AuthorizationDetails } from '@/auth/oauth-server';
-import { Badge } from '@/component/v2/badge';
-import { Button } from '@/component/v2/button';
-import { Card, CardBody, CardFooter, CardHeader, CardTitle } from '@/component/v2/card';
+import { Badge } from '@/ui/badge';
+import { Button } from '@/ui/button';
+import { Card, CardBody, CardFooter, CardHeader, CardTitle } from '@/ui/card';
 import { ShieldCheck } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';

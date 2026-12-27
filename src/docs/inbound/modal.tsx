@@ -1,19 +1,19 @@
 import { keys } from '@/api/keys';
 import { errorOf } from "@/common/error";
-import { confirmAction } from '@/component/v2/confirmation';
+import { confirmAction } from '@/ui/confirmation';
 import { ResourceEditorFrame, EditorDeleteButton, editorActionsClass } from '@/component/resource-workspace';
 import { useAsyncAction, useCloseGuard, useEditorDraft } from "@/hooks/use-editor-draft";
 import { LANLinkClients } from "./lan-link-clients";
 import { InboundRuntimePanel } from "./runtime";
 import { InboundTaskEditor } from "./task-editor";
 import { initialInbound, presetInbound, type InboundPreset } from "./presets";
-import { SettingSelectVertical } from "@/component/v2/forms";
+import { SettingSelectVertical } from "@/ui/forms";
 
 import { useTranslation } from 'react-i18next';
 import { createInbound, getInbound, getInboundCapabilities, InboundRuntimeStatus, listInboundEvents, saveInbound } from "@/api/inbounds";
 import { APIError } from "@/api/client";
-import { Button } from "@/component/v2/button";
-import { FormSection } from "@/component/v2/form-section";
+import { Button } from "@/ui/button";
+import { FormSection } from "@/ui/form-section";
 
 
 
@@ -22,8 +22,8 @@ import { isSecretReferenceConflict, refreshSecretReferences } from "@/auth/secre
 import { Check } from "lucide-react";
 import { FC, useContext, useState } from "react";
 import useSWR from "swr";
-import Loading from "../../component/v2/loading";
-import { GlobalToastContext } from "../../component/v2/toast";
+import Loading from "@/ui/loading";
+import { GlobalToastContext } from "@/ui/toast";
 import { inboundSSHIDProblems } from "./ssh-environment";
 import { inboundHostLoopbackProblems } from "./ssh-host-loopback";
 

@@ -3,9 +3,9 @@ import { changeAPI, type ConfigurationChange } from '@/api/configuration-changes
 import { useSession } from '@/auth/context';
 import { authScope } from '@/auth/session';
 import { ChangeReview } from '@/component/configuration-change';
-import { Button } from '@/component/v2/button';
-import { Card, CardBody, CardHeader } from '@/component/v2/card';
-import { Select } from '@/component/v2/select';
+import { Button } from '@/ui/button';
+import { Card, CardBody, CardHeader } from '@/ui/card';
+import { Select } from '@/ui/select';
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import useSWR from 'swr';

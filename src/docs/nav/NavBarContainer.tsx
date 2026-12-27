@@ -1,7 +1,7 @@
 import { navigationLabel } from './navigation';
 import { useLocation } from 'wouter';
 
-import { Button } from '@/component/v2/button';
+import { Button } from '@/ui/button';
 import { ArrowLeft, Menu, RotateCw } from 'lucide-react';
 import { useAndroidPlatform } from '@/hooks/use-android-platform';
 import React, { useCallback, useLayoutEffect, useRef, useState } from 'react';

@@ -1,5 +1,5 @@
 import type { DNSHistoryFilter, DNSHistoryRecord } from "@/api/dns-history";
-import type { HistoryTone } from "@/component/v2/history-list";
+import type { HistoryTone } from "@/ui/history-list";
 
 /** Every outcome the backend reports; `other_rcode` covers FORMERR, NOTIMP and the like. */
 export const outcomes = ["success", "nxdomain", "nodata", "servfail", "refused", "other_rcode", "timeout", "canceled", "rejected", "dropped", "malformed", "write_error", "internal_error"] as const;

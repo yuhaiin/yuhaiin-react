@@ -6,7 +6,7 @@ import { InboundEditor } from './editor';
 
 vi.mock('react-i18next', () => ({ useTranslation: () => ({ t: (key: string) => key }) }));
 const confirm = vi.hoisted(() => vi.fn(async () => true));
-vi.mock('@/component/v2/confirmation', () => ({ confirmAction: confirm }));
+vi.mock('@/ui/confirmation', () => ({ confirmAction: confirm }));
 
 let cleanup: (() => void) | undefined;
 afterEach(() => { cleanup?.(); cleanup = undefined; confirm.mockClear(); });

@@ -1,11 +1,11 @@
-import { FormSection } from '@/component/v2/form-section';
+import { FormSection } from '@/ui/form-section';
 import { useTranslation } from 'react-i18next';
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/component/v2/accordion";
-import { Button } from "@/component/v2/button";
-import { SettingInputVertical, SwitchCard } from "@/component/v2/forms";
-import { Dropdown, DropdownContent, DropdownItem, DropdownTrigger } from "@/component/v2/dropdown";
-import { Textarea } from "@/component/v2/input";
-import { InputList } from "@/component/v2/listeditor";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/ui/accordion";
+import { Button } from "@/ui/button";
+import { SettingInputVertical, SwitchCard } from "@/ui/forms";
+import { Dropdown, DropdownContent, DropdownItem, DropdownTrigger } from "@/ui/dropdown";
+import { Textarea } from "@/ui/input";
+import { InputList } from "@/ui/listeditor";
 import { createDefaultTransport, Inbound, InboundTransport, normalizeInbound } from "@/contract/inbound";
 import { ArrowDown, ArrowUp, ChevronRight, Plus, Trash } from "lucide-react";
 import { FC } from "react";

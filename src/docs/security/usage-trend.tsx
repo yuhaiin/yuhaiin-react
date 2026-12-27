@@ -1,4 +1,4 @@
-import { cn } from '@/component/v2/styles';
+import { cn } from '@/ui/styles';
 import { useState, type KeyboardEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { usageBytes, type UsageReport } from './usage-api';

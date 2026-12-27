@@ -2,7 +2,7 @@ import { act } from 'react';
 import { createRoot } from 'react-dom/client';
 import { afterEach, expect, it, vi } from 'vitest';
 import { PagePermissions } from './policy';
-import { Button } from '@/component/v2/button';
+import { Button } from '@/ui/button';
 import { clearSession, establishSession, updatePrincipal } from './session';
 import { setApiUrl } from '@/common/apiurl';
 vi.mock('react-i18next', () => ({ useTranslation: () => ({ t: (key: string) => key }) }));

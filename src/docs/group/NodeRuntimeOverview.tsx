@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { Badge } from "@/component/v2/badge";
+import { Badge } from "@/ui/badge";
 import { NodeRuntimeError } from '@/component/node-runtime-error';
 import type { OutboundRuntimeStatus, OutboundState } from "@/api/node-observability";
 

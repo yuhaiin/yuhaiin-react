@@ -1,10 +1,10 @@
 import { keys } from '@/api/keys';
 import { androidUpdateAction, getAndroidApp, getAndroidUpdate, type AndroidUpdate } from '@/api/android';
-import { Button } from '@/component/v2/button';
-import { Card, CardBody, CardHeader } from '@/component/v2/card';
-import { IconBox } from '@/component/v2/icon-box';
-import Loading from '@/component/v2/loading';
-import { Select } from '@/component/v2/select';
+import { Button } from '@/ui/button';
+import { Card, CardBody, CardHeader } from '@/ui/card';
+import { IconBox } from '@/ui/icon-box';
+import Loading from '@/ui/loading';
+import { Select } from '@/ui/select';
 import { useState, type FC } from 'react';
 import { useTranslation } from 'react-i18next';
 import useSWR from 'swr';

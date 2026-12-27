@@ -3,9 +3,9 @@ import { changeAPI, type ConfigurationChange, type StageRequest } from '@/api/co
 import { authAPI } from '@/auth/api';
 import { useSession } from '@/auth/context';
 import { authScope, updatePrincipal, type Principal } from '@/auth/session';
-import { Button } from '@/component/v2/button';
-import { confirmAction } from '@/component/v2/confirmation';
-import { Modal, ModalBody, ModalContent, ModalHeader, ModalTitle } from '@/component/v2/modal';
+import { Button } from '@/ui/button';
+import { confirmAction } from '@/ui/confirmation';
+import { Modal, ModalBody, ModalContent, ModalHeader, ModalTitle } from '@/ui/modal';
 import { FileDiff } from 'lucide-react';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';

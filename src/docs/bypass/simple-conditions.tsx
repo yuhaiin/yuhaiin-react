@@ -1,9 +1,9 @@
-import { ToggleGroup, ToggleItem } from '@/component/v2/togglegroup';
+import { ToggleGroup, ToggleItem } from '@/ui/togglegroup';
 import { GeoIPCountrySelect } from '@/component/geoip-country-select';
-import { Button } from '@/component/v2/button';
-import { SettingLabel } from '@/component/v2/setting-label';
-import { DropdownSelect, SettingSelectVertical, SettingInputVertical } from '@/component/v2/forms';
-import { Textarea } from '@/component/v2/input';
+import { Button } from '@/ui/button';
+import { SettingLabel } from '@/ui/setting-label';
+import { DropdownSelect, SettingSelectVertical, SettingInputVertical } from '@/ui/forms';
+import { Textarea } from '@/ui/input';
 import { ProcessPatternHelp, ProcessPatternIssues, routeListPatternIssues } from '@/component/process-patterns';
 import { createDefaultRouteList, type RuleDraft, type RuleExpr, type RouteListDetail } from '@/contract/route';
 import { Plus, X } from 'lucide-react';

@@ -1,6 +1,6 @@
 import { authorizedFetch } from '@/auth/transport';
-import { Button } from "@/component/v2/button";
-import { Input } from "@/component/v2/input";
+import { Button } from "@/ui/button";
+import { Input } from "@/ui/input";
 import { ChevronLeft, Minus, Plus, RotateCcw } from "lucide-react";
 import { useCallback, useEffect, useRef, useState, type PointerEvent } from "react";
 import {

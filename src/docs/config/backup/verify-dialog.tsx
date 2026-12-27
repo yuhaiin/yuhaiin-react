@@ -5,10 +5,10 @@ import { useTranslation } from 'react-i18next';
 import { verifyRecoveryBackup } from '@/api/backup';
 import type { RecoveryBackup } from '@/api/backup';
 import { useAsyncAction } from '@/hooks/use-editor-draft';
-import { Button } from '@/component/v2/button';
-import { SettingPasswordVertical } from '@/component/v2/forms';
-import { Modal, ModalBody, ModalContent, ModalFooter, ModalHeader, ModalTitle } from '@/component/v2/modal';
-import { GlobalToastContext } from '@/component/v2/toast';
+import { Button } from '@/ui/button';
+import { SettingPasswordVertical } from '@/ui/forms';
+import { Modal, ModalBody, ModalContent, ModalFooter, ModalHeader, ModalTitle } from '@/ui/modal';
+import { GlobalToastContext } from '@/ui/toast';
 
 type Props = { item: RecoveryBackup | undefined; onClose: () => void; onVerified: () => void };
 

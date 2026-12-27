@@ -1,7 +1,7 @@
 import { keys } from '@/api/keys';
 import { getConnections } from "@/api/connections";
 import { AuthenticatedEventSource } from "@/auth/event-stream";
-import { usePageVisible } from "@/common/hooks";
+import { usePageVisible } from "@/hooks/use-page-visible";
 import type { Connection, Connections } from "@/contract/connection";
 import { useCallback, useEffect, useRef, useState } from "react";
 import useSWR from "swr";

@@ -1,11 +1,11 @@
 import { keys } from '@/api/keys';
 import { numberValue } from "@/common/number";
-import { FormSection } from '@/component/v2/form-section';
+import { FormSection } from '@/ui/form-section';
 import { timezoneOptions } from '@/common/timezones';
 import { useTranslation } from 'react-i18next';
-import { SettingInputVertical, SwitchCard } from "@/component/v2/forms";
-import { Textarea } from "@/component/v2/input";
-import { InputList } from "@/component/v2/listeditor";
+import { SettingInputVertical, SwitchCard } from "@/ui/forms";
+import { Textarea } from "@/ui/input";
+import { InputList } from "@/ui/listeditor";
 import { InboundProtocol } from "@/contract/inbound";
 import { FC, useMemo } from "react";
 import { formatSSHIDRanges, SSHEnvironmentPanel, sshIDProblemKey, sshIDProblems } from "./ssh-environment";

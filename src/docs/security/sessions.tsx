@@ -1,9 +1,9 @@
 import { keys } from '@/api/keys';
 import { authAPI } from '@/auth/api';
 import { authScope, clearSession, getSession } from '@/auth/session';
-import { Button } from '@/component/v2/button';
-import { Card, CardBody, CardHeader } from '@/component/v2/card';
-import { confirmAction } from '@/component/v2/confirmation';
+import { Button } from '@/ui/button';
+import { Card, CardBody, CardHeader } from '@/ui/card';
+import { confirmAction } from '@/ui/confirmation';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import useSWR from 'swr';

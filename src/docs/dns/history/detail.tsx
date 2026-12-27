@@ -1,11 +1,11 @@
 import { keys } from '@/api/keys';
 import { getDNSHistoryRecord, type DNSHistoryRecord, type DNSResourceRecord } from "@/api/dns-history";
 import { can } from "@/auth/session";
-import { Badge } from "@/component/v2/badge";
-import { Button } from "@/component/v2/button";
-import { DataListCustomItem, DataListItem, DataSection } from "@/component/v2/datalist";
-import Loading from "@/component/v2/loading";
-import { Modal, ModalBody, ModalContent, ModalFooter, ModalHeader, ModalTitle } from "@/component/v2/modal";
+import { Badge } from "@/ui/badge";
+import { Button } from "@/ui/button";
+import { DataListCustomItem, DataListItem, DataSection } from "@/ui/datalist";
+import Loading from "@/ui/loading";
+import { Modal, ModalBody, ModalContent, ModalFooter, ModalHeader, ModalTitle } from "@/ui/modal";
 import { navigation } from "@/hooks/navigation";
 import { ExternalLink } from "lucide-react";
 import { useTranslation } from "react-i18next";

@@ -1,8 +1,8 @@
 import { RouteTargetPicker } from "@/component/route-target-picker";
-import { Button } from "@/component/v2/button";
-import { Input, Textarea } from "@/component/v2/input";
-import { Select } from "@/component/v2/select";
-import Switch from "@/component/v2/switch";
+import { Button } from "@/ui/button";
+import { Input, Textarea } from "@/ui/input";
+import { Select } from "@/ui/select";
+import Switch from "@/ui/switch";
 import type { Action, Condition, Headers, Upstream } from "@/contract/gateway";
 import { newAction } from "@/contract/gateway";
 import type { RouteTarget } from "@/contract/route";

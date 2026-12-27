@@ -3,10 +3,10 @@ import { listLANLinkNetworks } from "@/api/inbounds";
 import { getNodeExtraInfo } from "@/api/nodes";
 import type { Go } from "@/api/generated-contracts";
 import { TCPSettingsEditor } from "@/component/tcp-settings";
-import { Badge } from "@/component/v2/badge";
-import { FormSection } from "@/component/v2/form-section";
-import { SettingInputVertical, SettingValue, SwitchCard } from "@/component/v2/forms";
-import { InputList } from "@/component/v2/listeditor";
+import { Badge } from "@/ui/badge";
+import { FormSection } from "@/ui/form-section";
+import { SettingInputVertical, SettingValue, SwitchCard } from "@/ui/forms";
+import { InputList } from "@/ui/listeditor";
 import { useTranslation } from "react-i18next";
 import useSWR from "swr";
 

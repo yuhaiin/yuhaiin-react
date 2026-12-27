@@ -1,4 +1,4 @@
-import { Button } from "@/component/v2/button";
+import { Button } from "@/ui/button";
 import type {
   Config,
   Gateway,

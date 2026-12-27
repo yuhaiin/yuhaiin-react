@@ -1,12 +1,12 @@
-import { DetailBack } from '@/component/v2/detail-back';
+import { DetailBack } from '@/ui/detail-back';
 import { useTranslation } from 'react-i18next';
 import { type OutboundRuntimeStatus } from "@/api/node-observability";
 import { NodeRuntimeOverview } from "./NodeRuntimeOverview";
 import { type NodeLatencyType } from "@/api/nodes";
-import { Badge } from "@/component/v2/badge";
-import { Button } from "@/component/v2/button";
-import { Dropdown, DropdownContent, DropdownItem, DropdownTrigger } from "@/component/v2/dropdown";
-import { Spinner } from "@/component/v2/spinner";
+import { Badge } from "@/ui/badge";
+import { Button } from "@/ui/button";
+import { Dropdown, DropdownContent, DropdownItem, DropdownTrigger } from "@/ui/dropdown";
+import { Spinner } from "@/ui/spinner";
 import { type Node } from "@/contract/node";
 import clsx from "clsx";
 import { ChevronDown, Gauge, Power } from "lucide-react";

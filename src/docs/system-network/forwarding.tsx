@@ -1,10 +1,10 @@
-import { Button } from '@/component/v2/button';
-import { Card, CardBody, CardHeader } from '@/component/v2/card';
-import { confirmAction } from '@/component/v2/confirmation';
-import { SettingInputVertical, SettingSelectVertical, SwitchCard } from '@/component/v2/forms';
-import { Modal, ModalBody, ModalContent, ModalFooter, ModalHeader, ModalTitle } from '@/component/v2/modal';
-import Switch from '@/component/v2/switch';
-import { cn, ui } from '@/component/v2/styles';
+import { Button } from '@/ui/button';
+import { Card, CardBody, CardHeader } from '@/ui/card';
+import { confirmAction } from '@/ui/confirmation';
+import { SettingInputVertical, SettingSelectVertical, SwitchCard } from '@/ui/forms';
+import { Modal, ModalBody, ModalContent, ModalFooter, ModalHeader, ModalTitle } from '@/ui/modal';
+import Switch from '@/ui/switch';
+import { cn, ui } from '@/ui/styles';
 import { forwardRuleError, newID, type ForwardRule, type SystemNetworkCapabilities, type SystemNetworkConfig, type SystemNetworkInterfaces, type SystemNetworkStatus } from '@/contract/system-network';
 import { ArrowRight, CircleAlert, Info, Pencil, Plus, Trash2 } from 'lucide-react';
 import { useState } from 'react';

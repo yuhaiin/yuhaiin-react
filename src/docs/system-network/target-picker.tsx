@@ -1,5 +1,5 @@
-import { SettingInputVertical, SettingSelectVertical } from '@/component/v2/forms';
-import { ToggleGroup, ToggleItem } from '@/component/v2/togglegroup';
+import { SettingInputVertical, SettingSelectVertical } from '@/ui/forms';
+import { ToggleGroup, ToggleItem } from '@/ui/togglegroup';
 import type { RouteTarget, SystemNetworkInterfaces } from '@/contract/system-network';
 import { useTranslation } from 'react-i18next';
 

@@ -3,20 +3,20 @@
 import { keys } from '@/api/keys';
 import { errorOf } from "@/common/error";
 import { clearResolverCache, getResolverCache } from "@/api/resolvers";
-import { Badge } from "@/component/v2/badge";
-import { Button } from "@/component/v2/button";
-import { Card, CardBody, CardHeader } from "@/component/v2/card";
-import { IconBox } from "@/component/v2/icon-box";
-import { ConfirmModal } from "@/component/v2/confirm";
-import { Input } from "@/component/v2/input";
-import { Select } from "@/component/v2/select";
-import { GlobalToastContext } from "@/component/v2/toast";
+import { Badge } from "@/ui/badge";
+import { Button } from "@/ui/button";
+import { Card, CardBody, CardHeader } from "@/ui/card";
+import { IconBox } from "@/ui/icon-box";
+import { ConfirmModal } from "@/ui/confirm";
+import { Input } from "@/ui/input";
+import { Select } from "@/ui/select";
+import { GlobalToastContext } from "@/ui/toast";
 import type { DNSCacheEntry, DNSCacheRecord } from "@/contract/resolver";
 import { Database, RefreshCw, Search, Trash2 } from "lucide-react";
 import { useFillViewport } from "@/hooks/use-fill-viewport";
 import { useContext, useMemo, useState } from "react";
 import useSWR from "swr";
-import Loading from "../../../component/v2/loading";
+import Loading from "@/ui/loading";
 
 function cacheKey(resolver: string, domain: string) {
     return `${resolver}\u0000${domain}`;

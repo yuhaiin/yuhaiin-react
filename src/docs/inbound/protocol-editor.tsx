@@ -1,10 +1,10 @@
 import { numberValue } from "@/common/number";
 import { LANLinkInboundForm } from "@/component/lan-link-form";
 import { useTranslation } from 'react-i18next';
-import { Select, SettingInputVertical, SwitchCard } from "@/component/v2/forms";
-import { confirmAction } from "@/component/v2/confirmation";
-import { Tooltip } from "@/component/v2/tooltip";
-import { InputList } from "@/component/v2/listeditor";
+import { Select, SettingInputVertical, SwitchCard } from "@/ui/forms";
+import { confirmAction } from "@/ui/confirmation";
+import { Tooltip } from "@/ui/tooltip";
+import { InputList } from "@/ui/listeditor";
 import { selectInboundProtocol, Inbound, InboundProtocol, normalizeInbound } from "@/contract/inbound";
 import { FC, useId } from "react";
 import { useTypeLabels } from "./editor-controls";

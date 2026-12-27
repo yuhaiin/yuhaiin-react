@@ -12,16 +12,16 @@ import { L2TPForm, L2TPv3Form } from "./l2tp-forms";
 import { OpenVPNForm } from "./openvpn-forms";
 import { TLSConfigForm, TLSTerminationForm } from "./tls-forms";
 import { StringField, NumberField, BoolField, MoreOptions, numberValue } from "./fields";
-import { SettingLabel } from "@/component/v2/setting-label";
-import { SettingInputBytes, SettingInputVertical, SettingSelectVertical, SwitchCard } from "@/component/v2/forms";
-import { InputList } from "@/component/v2/listeditor";
+import { SettingLabel } from "@/ui/setting-label";
+import { SettingInputBytes, SettingInputVertical, SettingSelectVertical, SwitchCard } from "@/ui/forms";
+import { InputList } from "@/ui/listeditor";
 import type { NodeProtocol, NodeProtocolConfig, NodeProtocolType } from "@/contract/node";
 import { createDefaultProtocol, normalizeProtocol, patchProtocolConfig, protocolTypes } from "@/contract/node";
 import NodePicker from "@/component/node-picker";
 import React, { FC, createContext, useContext } from "react";
 import { useTranslation } from "react-i18next";
 import { OutboundCredential } from "./credential";
-import { Textarea } from "@/component/v2/input";
+import { Textarea } from "@/ui/input";
 
 export const EditingNodeID = createContext('');
 

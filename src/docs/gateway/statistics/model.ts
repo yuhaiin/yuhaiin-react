@@ -1,5 +1,5 @@
 import type { Go } from "@/api/generated-contracts";
-import { bucketLabel } from "@/component/v2/stats/format";
+import { bucketLabel } from "@/ui/stats/format";
 
 export type GatewayStatistics = Go.gateway.GatewayStatistics;
 export type LatencyBucket = Go.gateway.LatencyBucket;
@@ -47,7 +47,7 @@ export function aggregateHistory(history: Go.gateway.StatisticsHistory, bucketMs
   return points.reverse();
 }
 
-export { bucketPercentile as latencyPercentile, formatCount, formatMs, formatPercent, ratio } from "@/component/v2/stats/format";
+export { bucketPercentile as latencyPercentile, formatCount, formatMs, formatPercent, ratio } from "@/ui/stats/format";
 
 export function latencyBucketLabel(bucket: LatencyBucket, previous?: LatencyBucket): string {
   return bucketLabel(bucket, previous);

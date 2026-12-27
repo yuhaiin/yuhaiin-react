@@ -1,6 +1,6 @@
 import { keys } from '@/api/keys';
 import { getGatewayConfig } from '@/api/gateway';
-import { Select } from '@/component/v2/select';
+import { Select } from '@/ui/select';
 import type { RouteTarget } from '@/contract/route';
 import { useTranslation } from 'react-i18next';
 import useSWR from 'swr';

@@ -1,5 +1,5 @@
 import type { Go } from '@/api/generated-contracts';
-import { Textarea } from '@/component/v2/input';
+import { Textarea } from '@/ui/input';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 

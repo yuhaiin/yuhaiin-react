@@ -1,8 +1,8 @@
 import { keys } from '@/api/keys';
 import { getNode, listNodeGroups, type NodeGroup } from '@/api/nodes';
 import { NodeSelectionDialog } from '@/component/node-select';
-import { Button } from '@/component/v2/button';
-import { Modal, ModalBody, ModalContent, ModalFooter, ModalHeader, ModalTitle } from '@/component/v2/modal';
+import { Button } from '@/ui/button';
+import { Modal, ModalBody, ModalContent, ModalFooter, ModalHeader, ModalTitle } from '@/ui/modal';
 import type { ShareFeedEntry, ShareFeedEntryKind, ShareFeedPreview } from '@/contract/subscription';
 import clsx from 'clsx';
 import { AlertTriangle, ArrowDown, ArrowUp, Check, ChevronDown, Folder, Plus, Server, X } from 'lucide-react';

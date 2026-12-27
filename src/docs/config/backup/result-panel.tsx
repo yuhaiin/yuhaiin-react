@@ -3,10 +3,10 @@ import { useTranslation } from 'react-i18next';
 import useSWR, { useSWRConfig } from 'swr';
 import { History, RefreshCw } from 'lucide-react';
 import { getRecoveryRestoreStatus } from '@/api/backup';
-import { Badge } from '@/component/v2/badge';
-import { Button } from '@/component/v2/button';
-import { Card, CardBody, CardHeader } from '@/component/v2/card';
-import { IconBox } from '@/component/v2/icon-box';
+import { Badge } from '@/ui/badge';
+import { Button } from '@/ui/button';
+import { Card, CardBody, CardHeader } from '@/ui/card';
+import { IconBox } from '@/ui/icon-box';
 
 export function RecoveryResultPanel() {
     const { t } = useTranslation('ui');

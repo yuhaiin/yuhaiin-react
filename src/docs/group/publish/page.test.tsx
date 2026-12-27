@@ -2,7 +2,7 @@ import { authorizeTest } from '@/test/auth';
 import { operationPermissions } from '@/auth/operations';
 import { establishSession } from '@/auth/session';
 import { getApiUrl } from '@/common/apiurl';
-import { confirmAction } from '@/component/v2/confirmation';
+import { confirmAction } from '@/ui/confirmation';
 import { secretPlaceholder } from '@/auth/secret-fields';
 import type { ShareFeed } from '@/contract/subscription';
 import { act } from 'react';
@@ -21,7 +21,7 @@ vi.mock('@/api/subscriptions', () => api);
 vi.mock('@/api/nodes', () => nodes);
 vi.mock('react-i18next', () => ({ useTranslation: () => ({ t: (key: string) => key, i18n: { language: 'en' } }) }));
 vi.mock('@/hooks/use-media-query', () => ({ useMediaQuery: () => true }));
-vi.mock('@/component/v2/confirmation', () => ({ confirmAction: vi.fn(async () => true) }));
+vi.mock('@/ui/confirmation', () => ({ confirmAction: vi.fn(async () => true) }));
 
 let root: Root, host: HTMLDivElement;
 let items: ShareFeed[];

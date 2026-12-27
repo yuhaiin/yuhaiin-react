@@ -1,13 +1,13 @@
 import { base64ToBytes, bytesToBase64 } from "@/common/base64";
 import { StringField, BoolField } from "./fields";
 
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/component/v2/accordion";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/ui/accordion";
 
-import { Button } from "@/component/v2/button";
+import { Button } from "@/ui/button";
 
-import { SettingInputBytes, SettingInputVertical, SettingSelectVertical } from "@/component/v2/forms";
+import { SettingInputBytes, SettingInputVertical, SettingSelectVertical } from "@/ui/forms";
 
-import { InputBytesList, InputList } from "@/component/v2/listeditor";
+import { InputBytesList, InputList } from "@/ui/listeditor";
 import type { NodeProtocolConfig } from "@/contract/node";
 
 import { Plus, Trash } from "lucide-react";

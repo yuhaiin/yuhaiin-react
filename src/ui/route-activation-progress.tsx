@@ -1,10 +1,10 @@
 import { useTranslation } from 'react-i18next';
 
 import { applyRouteChanges } from "@/api/route";
-import { Button } from "@/component/v2/button";
-import { Card, CardBody } from "@/component/v2/card";
-import { Spinner } from "@/component/v2/spinner";
-import { GlobalToastContext } from "@/component/v2/toast";
+import { Button } from "@/ui/button";
+import { Card, CardBody } from "@/ui/card";
+import { Spinner } from "@/ui/spinner";
+import { GlobalToastContext } from "@/ui/toast";
 import type { RouteActivationStatus } from "@/contract/route";
 import { Zap } from "lucide-react";
 import { useContext, useEffect, useState } from "react";

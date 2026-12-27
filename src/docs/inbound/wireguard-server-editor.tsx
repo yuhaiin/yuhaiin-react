@@ -1,9 +1,9 @@
 import { numberValue } from "@/common/number";
 import { useTranslation } from 'react-i18next';
-import { Button } from "@/component/v2/button";
-import { SettingLabel } from "@/component/v2/setting-label";
-import { SettingInputVertical } from "@/component/v2/forms";
-import { InputList } from "@/component/v2/listeditor";
+import { Button } from "@/ui/button";
+import { SettingLabel } from "@/ui/setting-label";
+import { SettingInputVertical } from "@/ui/forms";
+import { InputList } from "@/ui/listeditor";
 import { InboundProtocol } from "@/contract/inbound";
 import { Plus, Trash } from "lucide-react";
 import { FC } from "react";

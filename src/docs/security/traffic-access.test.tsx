@@ -7,7 +7,7 @@ import { setApiUrl } from '@/common/apiurl';
 import { TrafficAccess } from './traffic-access';
 
 vi.mock('react-i18next', () => { const t = (key: string) => key; return { useTranslation: () => ({ t }) }; });
-vi.mock('@/component/v2/confirmation', () => ({ confirmAction: vi.fn(async () => true) }));
+vi.mock('@/ui/confirmation', () => ({ confirmAction: vi.fn(async () => true) }));
 afterEach(() => { clearSession(); localStorage.clear(); vi.unstubAllGlobals(); });
 const initial = { revision: 7, enabled: true, scope: { allInbounds: true, inbounds: [] }, defaultAction: 'deny', rules: [
     { id: 'one', name: 'First', action: 'deny', disabled: false, conditions: [{ type: 'always', always: {} }] },

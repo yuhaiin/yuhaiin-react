@@ -1,6 +1,6 @@
-import { SettingLabel } from "@/component/v2/setting-label";
-import { SettingInputVertical } from "@/component/v2/forms";
-import { Textarea } from "@/component/v2/input";
+import { SettingLabel } from "@/ui/setting-label";
+import { SettingInputVertical } from "@/ui/forms";
+import { Textarea } from "@/ui/input";
 import type { NodeProtocolConfig } from "@/contract/node";
 import { FC, useId } from "react";
 import { useTranslation } from "react-i18next";

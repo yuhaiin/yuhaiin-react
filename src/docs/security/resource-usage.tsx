@@ -2,7 +2,7 @@ import { keys } from '@/api/keys';
 import type { Go } from '@/api/generated-contracts';
 import { authAPI } from '@/auth/api';
 import { authScope } from '@/auth/session';
-import { Button } from '@/component/v2/button';
+import { Button } from '@/ui/button';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import useSWR from 'swr';

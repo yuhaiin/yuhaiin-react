@@ -1,5 +1,5 @@
 import type { Go } from '@/api/generated-contracts';
-import { SettingSelectVertical } from '@/component/v2/forms';
+import { SettingSelectVertical } from '@/ui/forms';
 import { useTranslation } from 'react-i18next';
 
 export type TCPSettings = Go.transport.TCPSettings;

@@ -1,10 +1,10 @@
 import { useState, type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { Go } from '@/api/generated-contracts';
-import { Button } from '@/component/v2/button';
-import { Input, Textarea } from '@/component/v2/input';
-import { Select } from '@/component/v2/select';
-import Switch from '@/component/v2/switch';
+import { Button } from '@/ui/button';
+import { Input, Textarea } from '@/ui/input';
+import { Select } from '@/ui/select';
+import Switch from '@/ui/switch';
 import { createID } from '@/common/id';
 import { Field, TextField } from '@/docs/gateway/fields';
 

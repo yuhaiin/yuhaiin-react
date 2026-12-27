@@ -1,12 +1,12 @@
 import { authorizeTest, resetTestAuth } from '@/test/auth';
-import { confirmAction } from '@/component/v2/confirmation';
+import { confirmAction } from '@/ui/confirmation';
 import { clearHashSearch, useHashLocation } from '@/hooks/useHashLocation';
 import { act, type ReactNode } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { SWRConfig } from 'swr';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { normalizeNode, type Node } from '@/contract/node';
-import { GlobalToastContext } from '@/component/v2/toast';
+import { GlobalToastContext } from '@/ui/toast';
 import Group from './page';
 
 const api = vi.hoisted(() => ({ listPeerTunnelPeers: vi.fn(), listNodeGroups: vi.fn(), listNodes: vi.fn(), getNode: vi.fn(), saveNode: vi.fn(), createNode: vi.fn(), deleteNode: vi.fn(), useNode: vi.fn(), selectedNodes: vi.fn(), latencyNode: vi.fn() }));
@@ -206,7 +206,7 @@ describe('initial group', () => {
     });
 });
 
-vi.mock('@/component/v2/confirmation', () => ({ confirmAction: vi.fn(async () => true) }));
+vi.mock('@/ui/confirmation', () => ({ confirmAction: vi.fn(async () => true) }));
 
 afterEach(() => { clearHashSearch(); resetTestAuth(); });
 

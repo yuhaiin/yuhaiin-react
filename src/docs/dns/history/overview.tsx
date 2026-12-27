@@ -1,5 +1,5 @@
 import type { DNSHistoryStats } from "@/api/dns-history";
-import { ToggleGroup, ToggleItem } from "@/component/v2/togglegroup";
+import { ToggleGroup, ToggleItem } from "@/ui/togglegroup";
 import { clsx } from "clsx";
 import { useTranslation } from "react-i18next";
 import { formatLatency, timeRanges, type TimeRangeKey } from "./format";

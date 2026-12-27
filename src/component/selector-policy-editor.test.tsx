@@ -12,8 +12,8 @@ vi.mock('@/api/client', () => api);
 vi.mock('@/api/node-observability', () => api);
 vi.mock('react-i18next', () => ({ useTranslation: () => ({ t: (key: string) => key }) }));
 vi.mock('./node-select', () => ({ NodeSelect: ({ onChange, label }: { onChange: (node: { id: string }) => void; label: string }) => <button onClick={() => onChange({ id: 'b' })}>{label}</button> }));
-vi.mock('./v2/forms', async importOriginal => {
-    const original = await importOriginal<typeof import('./v2/forms')>();
+vi.mock('@/ui/forms', async importOriginal => {
+    const original = await importOriginal<typeof import('@/ui/forms')>();
     return { ...original, Select: ({ value, onValueChange, items, ariaLabel }: { value: string; onValueChange: (value: string) => void; items: { value: string; label: string }[]; ariaLabel: string }) => <select aria-label={ariaLabel} value={value} onChange={e => onValueChange(e.target.value)}>{items.map(item => <option key={item.value} value={item.value}>{item.label}</option>)}</select> };
 });
 let host: HTMLDivElement;

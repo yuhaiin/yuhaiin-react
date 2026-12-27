@@ -1,8 +1,8 @@
-import { Button } from '@/component/v2/button';
-import { Card, CardBody, CardHeader } from '@/component/v2/card';
-import { confirmAction } from '@/component/v2/confirmation';
-import Switch from '@/component/v2/switch';
-import { cn, ui } from '@/component/v2/styles';
+import { Button } from '@/ui/button';
+import { Card, CardBody, CardHeader } from '@/ui/card';
+import { confirmAction } from '@/ui/confirmation';
+import Switch from '@/ui/switch';
+import { cn, ui } from '@/ui/styles';
 import { moveRule, newRouteRule, orderedRules, matchError, targetError, type RouteRule, type SystemNetworkCapabilities, type SystemNetworkInterfaces, type SystemNetworkPreview, type SystemNetworkStatus } from '@/contract/system-network';
 import { ArrowDown, ArrowRight, ArrowUp, CircleAlert, Info, Pencil, Plus, Trash2 } from 'lucide-react';
 import { useState } from 'react';

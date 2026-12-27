@@ -4,7 +4,7 @@ import { Check } from 'lucide-react';
 import { RadioGroup } from 'radix-ui';
 import type { KeyboardEvent } from 'react';
 import { useTranslation } from 'react-i18next';
-import { cn, ui } from './v2/styles';
+import { cn, ui } from '@/ui/styles';
 
 /** Immediate, keyboard-accessible preview of the shared accent palette. */
 export function AccentPicker() {

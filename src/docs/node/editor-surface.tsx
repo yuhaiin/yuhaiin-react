@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Modal, ModalBody, ModalContent, ModalFooter, ModalHeader, ModalTitle } from '@/component/v2/modal';
+import { Modal, ModalBody, ModalContent, ModalFooter, ModalHeader, ModalTitle } from '@/ui/modal';
 
 /** Keep the node form's workflow independent of whether it is shown in a dialog or workspace. */
 export function NodeEditorSurface({ presentation, show, title, dirty, onClose, children, footer }: {

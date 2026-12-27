@@ -1,4 +1,4 @@
-import { confirmAction } from '@/component/v2/confirmation';
+import { confirmAction } from '@/ui/confirmation';
 export const NAVIGATION_ATTEMPT = 'yuhaiin:navigation-attempt';
 export type NavigationAttempt = { message?: string };
 

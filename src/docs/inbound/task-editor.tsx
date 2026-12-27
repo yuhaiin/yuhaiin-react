@@ -1,5 +1,5 @@
-import { Button } from '@/component/v2/button';
-import { SettingInputVertical, SwitchCard } from '@/component/v2/forms';
+import { Button } from '@/ui/button';
+import { SettingInputVertical, SwitchCard } from '@/ui/forms';
 import type { Inbound } from '@/contract/inbound';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';

@@ -1,9 +1,9 @@
 import { analyzeCidrs, cidrLines } from '@/common/cidr';
 import { GeoIPCountrySelect } from '@/component/geoip-country-select';
-import { Badge } from '@/component/v2/badge';
-import { SwitchCard } from '@/component/v2/forms';
-import { Textarea } from '@/component/v2/input';
-import { cn, ui } from '@/component/v2/styles';
+import { Badge } from '@/ui/badge';
+import { SwitchCard } from '@/ui/forms';
+import { Textarea } from '@/ui/input';
+import { cn, ui } from '@/ui/styles';
 import { nonPrivateExclusions, type MatchMode, type RouteMatch } from '@/contract/system-network';
 import { Check, CircleAlert, Globe2, House, Info, SlidersHorizontal } from 'lucide-react';
 import { RadioGroup } from 'radix-ui';

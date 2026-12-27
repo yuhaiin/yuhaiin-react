@@ -7,7 +7,7 @@ import { GatewayPicker } from './gateway-picker';
 const getConfig=vi.hoisted(()=>vi.fn());
 vi.mock('@/api/gateway',()=>({getGatewayConfig:getConfig}));
 vi.mock('react-i18next',()=>({useTranslation:()=>({t:(key:string)=>key})}));
-vi.mock('@/component/v2/select',()=>({Select:({items,onValueChange}: {items:{value:string;label:string}[];onValueChange:(value:string)=>void})=><select onChange={event=>onValueChange(event.target.value)}>{items.map(item=><option key={item.value} value={item.value}>{item.label}</option>)}</select>}));
+vi.mock('@/ui/select',()=>({Select:({items,onValueChange}: {items:{value:string;label:string}[];onValueChange:(value:string)=>void})=><select onChange={event=>onValueChange(event.target.value)}>{items.map(item=><option key={item.value} value={item.value}>{item.label}</option>)}</select>}));
 it('loads named Gateways and returns a Gateway destination',async()=>{
  getConfig.mockResolvedValue({gateways:[{id:'g',name:'Spotify Filter',enabled:true}]});
  const host=document.createElement('div');document.body.append(host);const root=createRoot(host);const changed=vi.fn();

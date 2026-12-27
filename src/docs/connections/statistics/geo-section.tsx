@@ -1,9 +1,9 @@
 import { useCountryNames } from "@/common/country-names";
 import { CountryFlag } from "@/component/country-flag";
-import { BarList } from "@/component/v2/stats/bar-list";
-import { formatCount } from "@/component/v2/stats/format";
-import { WorldMap } from "@/component/v2/stats/world-map";
-import { ToggleGroup, ToggleItem } from "@/component/v2/togglegroup";
+import { BarList } from "@/ui/stats/bar-list";
+import { formatCount } from "@/ui/stats/format";
+import { WorldMap } from "@/ui/stats/world-map";
+import { ToggleGroup, ToggleItem } from "@/ui/togglegroup";
 import { formatBytes } from "@/common/format";
 import { navigation } from "@/hooks/navigation";
 import { useMemo, useState } from "react";

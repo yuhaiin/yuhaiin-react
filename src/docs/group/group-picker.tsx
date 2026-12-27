@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
-import { Button } from "@/component/v2/button";
-import { Dropdown, DropdownContent, DropdownItem, DropdownTrigger } from "@/component/v2/dropdown";
-import { Input } from "@/component/v2/input";
+import { Button } from "@/ui/button";
+import { Dropdown, DropdownContent, DropdownItem, DropdownTrigger } from "@/ui/dropdown";
+import { Input } from "@/ui/input";
 import clsx from "clsx";
 import { Check, ChevronDown, Layers, Search } from "lucide-react";
 import { FC, useState } from "react";
