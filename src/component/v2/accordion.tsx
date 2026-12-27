@@ -1,4 +1,4 @@
-import * as AccordionPrimitive from '@radix-ui/react-accordion';
+import { Accordion as AccordionPrimitive } from 'radix-ui';
 import { clsx } from 'clsx';
 import { ChevronDown } from 'lucide-react';
 import React from 'react';

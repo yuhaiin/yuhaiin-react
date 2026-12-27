@@ -1,3 +1,4 @@
+import { keys } from '@/api/keys';
 import { getNode } from '@/api/nodes';
 import { NodeSelectionDialog } from './node-select';
 import { listSelectors } from '@/api/selectors';
@@ -17,8 +18,8 @@ export function RouteTargetPicker({ value, onChange, compact = false }: { value:
     const [creatingSelector, setCreatingSelector] = useState(false);
     const [choosingNode, setChoosingNode] = useState(false);
     const { mutate } = useSWRConfig();
-    const { data: node, error: nodeError } = useSWR(value.type === 'node' && value.id ? ['/api/v2/nodes/detail', value.id] : null, () => getNode(value.id!), { revalidateOnFocus: false });
-    const { data: selectors, error: selectorError, mutate: refreshSelectors } = useSWR('/api/v2/outbound/selectors', listSelectors);
+    const { data: node, error: nodeError } = useSWR(value.type === 'node' && value.id ? keys.nodes.detail(value.id) : null, () => getNode(value.id!), { revalidateOnFocus: false });
+    const { data: selectors, error: selectorError, mutate: refreshSelectors } = useSWR(keys.selectors.list, listSelectors);
     const selected = value.type === 'node' || value.type === 'selector' ? `${value.type}:${value.id ?? ''}` : 'default';
     const items: SelectItem[] = [
         { value: 'default', label: t('defaultProxy') },
@@ -27,7 +28,7 @@ export function RouteTargetPicker({ value, onChange, compact = false }: { value:
     ];
     if (!items.some(item => item.value === selected)) items.push({ value: selected, label: node?.name || (value.type === 'node' && !nodeError ? value.id ?? '' : `${t('unavailableDestination')}: ${value.id}`) });
     const chooseNode = (node: Awaited<ReturnType<typeof getNode>>) => {
-        void mutate(['/api/v2/nodes/detail', node.id], node, { revalidate: false });
+        void mutate(keys.nodes.detail(node.id), node, { revalidate: false });
         onChange({ type: 'node', id: node.id });
     };
     return <div className="space-y-2">

@@ -1,3 +1,4 @@
+import { keys } from '@/api/keys';
 import type { Go } from "@/api/generated-contracts";
 import { LANLinkPath } from "@/component/lan-link-form";
 import { createLANLinkInvitation, listLANLinkClients, renameLANLinkClient, revokeLANLinkClient, updateLANLinkClient } from "@/api/inbounds";
@@ -32,7 +33,7 @@ export function LANLinkClients({ id }: { id: string }) {
     const reveal = usePermission("secrets:read");
     const local = useSession()?.principal.credentialType === "local";
     const { pending, run } = useAsyncAction(() => setFailed(true));
-    const { data, error, mutate } = useSWR(["lan-link-clients", id], () => listLANLinkClients(id),
+    const { data, error, mutate } = useSWR(keys.lanLink.clients(id), () => listLANLinkClients(id),
         { refreshInterval: 5_000, revalidateOnFocus: false, shouldRetryOnError: false });
     const total = data?.items.length ?? 0;
     const page = clampPage(requestedPage, total, PAGE_SIZE);

@@ -1,3 +1,5 @@
+import { keys, under } from '@/api/keys';
+import { errorOf } from "@/common/error";
 import { FormSection } from './v2/form-section';
 import { ResolverTestPanel } from './resolver-test-panel';
 import { ResourceEditorFrame } from '@/component/resource-workspace';
@@ -14,11 +16,6 @@ import { useTranslation } from 'react-i18next';
 import useSWR, { useSWRConfig } from 'swr';
 
 const resolverTypes: ResolverType[] = ['udp', 'tcp', 'doh', 'dot', 'doq', 'doh3', 'system'];
-function errorOf(error: unknown): { code: number; msg: string } | undefined {
-    if (!error) return;
-    return { code: Number((error as { code?: number })?.code ?? 500), msg: error instanceof Error ? error.message : String((error as { msg?: string })?.msg ?? error) };
-}
-
 export const ResolverModal: FC<{
     id: string,
     show: boolean,
@@ -43,7 +40,7 @@ export const ResolverModal: FC<{
     const { mutate: refreshCaches } = useSWRConfig();
     const shouldFetch = show && id !== "" && !isNew;
     const { data, error, isLoading, mutate } = useSWR(
-        shouldFetch ? `/api/v2/resolvers/${id}` : null,
+        shouldFetch ? keys.resolvers.detail(id) : null,
         () => getResolver(id),
         { shouldRetryOnError: false, keepPreviousData: false, revalidateOnFocus: false },
     );
@@ -66,7 +63,7 @@ export const ResolverModal: FC<{
             await mutate(saved, { revalidate: false });
             commit(saved);
             onSaved?.(saved);
-            await refreshCaches(key => typeof key === "string" && key.startsWith("/api/v2/resolvers"));
+            await refreshCaches(under("/api/v2/resolvers"));
             if (presentation === "modal") onHide(true);
         });
     };

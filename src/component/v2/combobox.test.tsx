@@ -3,12 +3,12 @@ import { createRoot } from 'react-dom/client';
 import { expect, it, vi } from 'vitest';
 import { Combobox } from './combobox';
 
-vi.mock('@radix-ui/react-popover', () => ({
+vi.mock('radix-ui', async importOriginal => ({ ...await importOriginal<typeof import('radix-ui')>(), Popover: {
     Root: ({ children }: { children: React.ReactNode }) => <div>{children}</div>,
     Anchor: ({ children }: { children: React.ReactNode }) => <>{children}</>,
     Portal: ({ children }: { children: React.ReactNode }) => <>{children}</>,
     Content: ({ children }: { children: React.ReactNode }) => <div>{children}</div>,
-}));
+} }));
 
 it('keeps the highlighted option across parent option-array re-renders', () => {
     const originalScroll = Element.prototype.scrollIntoView;

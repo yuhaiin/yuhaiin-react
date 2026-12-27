@@ -2,8 +2,10 @@ import { act } from "react";
 import { createRoot } from "react-dom/client";
 import { expect, it } from "vitest";
 import type { NodeProtocolConfig } from "@/contract/node";
-import i18n from "@/i18n";
+import i18n, { i18nReady } from "@/i18n";
 import { ZeroTierForm } from "./zerotier-form";
+
+await i18nReady;
 
 it("translates ZeroTier settings and Moon fields when the language changes", async () => {
     const previousLanguage = i18n.language;

@@ -1,3 +1,4 @@
+import { keys } from '@/api/keys';
 import type { Go } from '@/api/generated-contracts';
 import { authAPI, type User } from '@/auth/api';
 import { useSession } from '@/auth/context';
@@ -21,11 +22,11 @@ export function ResourceID({ kind, value, onChange, disabled }: { kind: 'user' |
     const session = useSession();
     const permissions = session?.principal.permissions ?? [];
     const usersAllowed = permissions.includes('users:manage');
-    const { data: users } = useSWR(usersAllowed && kind !== 'group' ? [authScope(), 'resource-users'] : null, () => authAPI<User[]>('GET', '/users'));
-    const { data: groups } = useSWR(usersAllowed && kind === 'group' ? [authScope(), 'resource-groups'] : null, () => authAPI<TrafficGroup[]>('GET', '/groups'));
+    const { data: users } = useSWR(usersAllowed && kind !== 'group' ? keys.auth.users(authScope()) : null, () => authAPI<User[]>('GET', '/users'));
+    const { data: groups } = useSWR(usersAllowed && kind === 'group' ? keys.auth.groups(authScope()) : null, () => authAPI<TrafficGroup[]>('GET', '/groups'));
     const [owner, setOwner] = useState(session?.principal.userId ?? '');
     const canReadCredentials = permissions.includes('proxy-credentials:manage') || permissions.includes('proxy-credentials:own') && owner === session?.principal.userId;
-    const { data: credentials } = useSWR(kind === 'credential' && canReadCredentials ? [authScope(), 'resource-credentials', owner] : null, () => authAPI<ProxyCredential[]>('GET', `/proxy-credentials?owner=${encodeURIComponent(owner)}`));
+    const { data: credentials } = useSWR(kind === 'credential' && canReadCredentials ? keys.auth.proxyCredentials(authScope(), owner) : null, () => authAPI<ProxyCredential[]>('GET', `/proxy-credentials?owner=${encodeURIComponent(owner)}`));
     const choices = kind === 'user' ? users?.map(user => ({ value: user.id, label: user.login })) : kind === 'group' ? groups?.map(group => ({ value: group.id, label: group.name })) : credentials?.map(credential => ({ value: credential.id, label: credential.name }));
     return <div className="min-w-0 space-y-2">
         {kind === 'credential' && users && <Select ariaLabel={t('resources.credentialOwner')} value={owner} disabled={disabled} items={users.map(user => ({ value: user.id, label: user.login }))} onValueChange={setOwner} />}

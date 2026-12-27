@@ -1,11 +1,12 @@
 import { useActionAllowed } from '@/auth/policy';
-import { Slot } from "@radix-ui/react-slot";
+import { Slot as SlotPrimitive } from "radix-ui";
 import { clsx } from "clsx";
 import { HTMLMotionProps, motion, useReducedMotion } from 'motion/react';
 import * as React from "react";
 import { Spinner } from "./spinner";
 import { cn, ui } from "./styles";
 
+const Slot = SlotPrimitive.Root;
 const MotionSlot = motion.create(Slot);
 
 export interface ButtonProps

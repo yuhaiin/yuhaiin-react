@@ -1,3 +1,4 @@
+import { keys } from '@/api/keys';
 import { PageHeader } from '@/component/v2/page-header';
 import { activeNodes, closeNode } from '@/api/nodes';
 import { Button } from '@/component/v2/button';
@@ -20,7 +21,7 @@ export default function Activates({ showFooter = true }: { showFooter?: boolean 
     const { t } = useTranslation('routing');
     const { t: commonT } = useTranslation('common');
     const ctx = useContext(GlobalToastContext);
-    const { data, error, isLoading, mutate } = useSWR('/api/v2/nodes/active', activeNodes, { revalidateOnFocus: false, refreshInterval: showFooter ? 0 : 15000 });
+    const { data, error, isLoading, mutate } = useSWR(keys.nodes.active, activeNodes, { revalidateOnFocus: false, refreshInterval: showFooter ? 0 : 15000 });
     const [confirm, setConfirm] = useState<Node>();
     const [details, setDetails] = useState<Node>();
     const [query, setQuery] = useState('');

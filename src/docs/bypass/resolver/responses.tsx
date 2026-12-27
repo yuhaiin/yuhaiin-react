@@ -1,6 +1,8 @@
+import { keys } from '@/api/keys';
 import { getResponseRules, listDNSQueryTypes, saveResponseRules, type ResponseRule } from '@/api/resolvers';
 import { Button } from '@/component/v2/button';
-import { Card, CardBody, CardFooter, CardHeader, IconBox } from '@/component/v2/card';
+import { Card, CardBody, CardFooter, CardHeader } from '@/component/v2/card';
+import { IconBox } from '@/component/v2/icon-box';
 import { SettingInputVertical } from '@/component/v2/forms';
 import { Textarea } from '@/component/v2/input';
 import Loading from '@/component/v2/loading';
@@ -20,8 +22,8 @@ export function CustomResponses() {
     const { t } = useTranslation('routing');
     const { t: uiT } = useTranslation('ui');
     const toast = useContext(GlobalToastContext);
-    const { data: server, error, isLoading, mutate } = useSWR('/api/v2/resolver/responses', getResponseRules, { revalidateOnFocus: false });
-    const { data: types } = useSWR('/api/v2/resolvers/query-types', listDNSQueryTypes);
+    const { data: server, error, isLoading, mutate } = useSWR(keys.resolver.responses, getResponseRules, { revalidateOnFocus: false });
+    const { data: types } = useSWR(keys.resolvers.queryTypes, listDNSQueryTypes);
     const { value: draft, setValue, dirty, commit } = useEditorDraft('dns-responses', server, () => undefined);
     const { pending, run } = useAsyncAction(error => toast.Error(String((error as { msg?: string })?.msg ?? error)));
     useCloseGuard(dirty, pending, () => undefined);

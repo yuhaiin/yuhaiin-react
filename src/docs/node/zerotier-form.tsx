@@ -3,7 +3,7 @@ import type { FC } from "react";
 import { useTranslation } from "react-i18next";
 import type { NodeProtocolConfig } from "@/contract/node";
 import { Button } from "@/component/v2/button";
-import { SettingLabel } from "@/component/v2/card";
+import { SettingLabel } from "@/component/v2/setting-label";
 import { BoolField, StringField } from "./fields";
 
 // Network and Moon IDs must stay strings: JS numbers cannot represent a

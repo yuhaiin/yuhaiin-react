@@ -1,7 +1,10 @@
+import { keys, under } from '@/api/keys';
+import { errorMessage, errorRaw } from "@/common/error";
 import { hasSecretPlaceholder } from "@/auth/secret-fields";
 import { confirmAction } from '@/component/v2/confirmation';
 import { useAsyncAction, useCloseGuard } from "@/hooks/use-editor-draft";
-import { NodeEditor, NodeProtocolChain } from "./NodeEditor";
+import { NodeEditor } from "./NodeEditor";
+import { NodeProtocolChain } from "./protocol-chain";
 
 import { createNode, getNode, saveNode, useNode } from "@/api/nodes";
 import { useSWRConfig } from 'swr';
@@ -45,24 +48,6 @@ type APIError = {
     msg?: string;
     raw?: unknown;
 };
-
-function errorMessage(error: unknown) {
-    if (error && typeof error === "object" && "msg" in error && typeof (error as APIError).msg === "string") {
-        return (error as APIError).msg ?? "request failed";
-    }
-    if (error instanceof Error) return error.message;
-    return String(error);
-}
-
-function errorRaw(raw: unknown): string | undefined {
-    if (raw === undefined || raw === null) return undefined;
-    if (typeof raw === "string") return raw;
-    try {
-        return JSON.stringify(raw);
-    } catch {
-        return String(raw);
-    }
-}
 
 function cloneNode(value: Node) {
     return normalizeNode(JSON.parse(JSON.stringify(value)) as Node);
@@ -209,9 +194,9 @@ const NodeModalComponent: FC<NodeModalProps> = ({
             if (isNew) created.current = true;
             const fresh = cloneNode(saved);
             setEditor({ draft: fresh, baseline: JSON.stringify(fresh) });
-            void refreshCache(['/api/v2/nodes/detail', saved.id], saved, { revalidate: false });
-            void refreshCache('/api/v2/nodes/groups');
-            void refreshCache(key => Array.isArray(key) && key[0] === '/api/v2/nodes/group-page');
+            void refreshCache(keys.nodes.detail(saved.id), saved, { revalidate: false });
+            void refreshCache(keys.nodes.groups);
+            void refreshCache(under('/api/v2/nodes/list'));
             onChanged?.(saved);
             if (makeDefault) await useNode(saved.id);
             setMakeDefault(false);

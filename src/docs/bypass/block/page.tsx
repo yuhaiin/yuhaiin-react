@@ -1,3 +1,4 @@
+import { keys } from '@/api/keys';
 import { PageHeader } from '@/component/v2/page-header';
 import { useTranslation } from 'react-i18next';
 import { usePagination } from "@/hooks/use-pagination";
@@ -63,7 +64,7 @@ function BypassBlockHistory() {
     const [filter, setFilter] = useState("");
     const [info, setInfo] = useState<{ data?: BlockHistory, show: boolean }>({ show: false });
 
-    const { data, error, isLoading, isValidating, mutate } = useSWR("/api/v2/route/rules/block-history", blockHistory);
+    const { data, error, isLoading, isValidating, mutate } = useSWR(keys.route.blockHistory, blockHistory);
 
     const values = useMemo(() => {
         if (!data?.items) return []

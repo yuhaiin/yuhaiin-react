@@ -4,7 +4,7 @@ import { BarList } from "@/component/v2/stats/bar-list";
 import { formatCount } from "@/component/v2/stats/format";
 import { WorldMap } from "@/component/v2/stats/world-map";
 import { ToggleGroup, ToggleItem } from "@/component/v2/togglegroup";
-import { formatBytes } from "@/docs/home/format";
+import { formatBytes } from "@/common/format";
 import { navigation } from "@/hooks/navigation";
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";

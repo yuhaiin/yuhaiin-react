@@ -1,3 +1,4 @@
+import { keys } from '@/api/keys';
 import { SecretValues } from "@/component/secret-values";
 import { RecoveryBackupPanel } from './recovery-panel';
 import { RecoveryImportPanel } from './import-panel';
@@ -8,7 +9,10 @@ import { useTranslation } from 'react-i18next';
 
 import { getBackupConfig, getBackupSecrets, restoreBackup, runBackup, saveBackupConfig } from "@/api/backup"
 import { Button } from "@/component/v2/button"
-import { Card, CardBody, CardFooter, CardHeader, IconBox, ListItem, MainContainer, SettingLabel } from "@/component/v2/card"
+import { Card, CardBody, CardFooter, CardHeader, MainContainer } from "@/component/v2/card";
+import { IconBox } from "@/component/v2/icon-box";
+import { ListItem } from "@/component/v2/list-item";
+import { SettingLabel } from "@/component/v2/setting-label";
 import { ConfirmModal } from "@/component/v2/confirm"
 import { SettingInputVertical, SettingPasswordVertical, SwitchCard } from "@/component/v2/forms"
 import Loading from "@/component/v2/loading"
@@ -25,7 +29,7 @@ function BackupPage() {
 
     const ctx = useContext(GlobalToastContext);
     const [showConfirmModal, setShowConfirmModal] = useState(false);
-    const { data: server, error, isLoading, mutate } = useSWR("/api/v2/backup/config", getBackupConfig, {
+    const { data: server, error, isLoading, mutate } = useSWR(keys.backup.config, getBackupConfig, {
         revalidateOnFocus: false,
     });
 

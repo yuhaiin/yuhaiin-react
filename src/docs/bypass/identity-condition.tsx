@@ -1,3 +1,5 @@
+import { keys } from '@/api/keys';
+import { authScope } from '@/auth/session';
 import { authAPI, type User } from '@/auth/api';
 import { useSession } from '@/auth/context';
 import { DropdownSelect } from '@/component/v2/forms';
@@ -21,8 +23,8 @@ export function IdentityCondition({ kind, ids, onChange }: { kind: IdentityCondi
     const { t } = useTranslation('auth');
     const session = useSession();
     const canRead = session?.principal.permissions.includes('users:manage');
-    const { data: users, error: usersError } = useSWR(canRead && kind === 'user' ? 'auth-users' : null, () => authAPI<User[]>('GET', '/users'));
-    const { data: groups, error: groupsError } = useSWR(canRead && kind === 'group' ? 'auth-groups' : null, () => authAPI<TrafficGroup[]>('GET', '/groups'));
+    const { data: users, error: usersError } = useSWR(canRead && kind === 'user' ? keys.auth.users(authScope()) : null, () => authAPI<User[]>('GET', '/users'));
+    const { data: groups, error: groupsError } = useSWR(canRead && kind === 'group' ? keys.auth.groups(authScope()) : null, () => authAPI<TrafficGroup[]>('GET', '/groups'));
     const choices = kind === 'user' ? users?.map(user => ({ id: user.id, name: user.login })) : groups;
     const source = ids.join(',');
     const [edit, setEdit] = useState({ source, text: source });

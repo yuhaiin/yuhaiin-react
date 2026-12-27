@@ -1,5 +1,6 @@
 import { Button } from '@/component/v2/button';
-import { SettingLabel, SettingsBox } from '@/component/v2/card';
+import { SettingLabel } from '@/component/v2/setting-label';
+import { SettingsBox } from '@/component/v2/card';
 import { SettingInputVertical, SettingSelectVertical } from '@/component/v2/forms';
 import { Input, Textarea } from '@/component/v2/input';
 import SwitchComponent from '@/component/v2/switch';

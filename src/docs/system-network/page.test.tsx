@@ -16,7 +16,6 @@ const api = vi.hoisted(() => ({
     previewSystemNetwork: vi.fn(),
     getSystemNetworkRoutes: vi.fn(),
     getSystemNetworkOutbound: vi.fn(),
-    systemNetworkKeys: { config: 'sn/config', status: 'sn/status', interfaces: 'sn/interfaces', routes: 'sn/routes', outbound: 'sn/outbound' },
 }));
 vi.mock('@/api/system-network', () => api);
 vi.mock('@/api/route', () => ({ listGeoIPCountries: vi.fn().mockResolvedValue({ codes: ['JP', 'US'], loaded: true }) }));

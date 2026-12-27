@@ -7,7 +7,7 @@ import { ResolverPicker } from "@/component/resolver-picker";
 import { GatewayPicker } from "@/component/gateway-picker";
 import { RouteTargetPicker } from "@/component/route-target-picker";
 import { Button } from "@/component/v2/button";
-import { SettingLabel } from "@/component/v2/card";
+import { SettingLabel } from "@/component/v2/setting-label";
 import { DropdownSelect, SettingInputVertical, SettingSelectVertical, SwitchCard } from "@/component/v2/forms";
 import { Input } from "@/component/v2/input";
 

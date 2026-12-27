@@ -1,6 +1,6 @@
 import { expect, it, vi } from 'vitest';
 import type { NodeProtocol } from '@/contract/node';
-import { protocolSummary } from './NodeEditor';
+import { protocolSummary } from './protocol-summary';
 
 vi.mock('react-i18next', () => ({ useTranslation: () => ({ t: (key: string) => key }) }));
 

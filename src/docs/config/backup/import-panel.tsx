@@ -1,3 +1,4 @@
+import { keys } from '@/api/keys';
 import { RecoveryRequirements } from './requirements';
 import { useContext, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -7,7 +8,9 @@ import { discardRecoveryImport, getRecoveryImports, previewRecoveryImport, uploa
 import type { RecoveryImport } from '@/api/backup-import';
 import type { RecoveryRestoreStatus } from '@/api/backup';
 import { Button } from '@/component/v2/button';
-import { Card, CardBody, CardHeader, IconBox, SettingLabel } from '@/component/v2/card';
+import { Card, CardBody, CardHeader } from '@/component/v2/card';
+import { IconBox } from '@/component/v2/icon-box';
+import { SettingLabel } from '@/component/v2/setting-label';
 import { ConfirmModal } from '@/component/v2/confirm';
 import { Select, SettingPasswordVertical } from '@/component/v2/forms';
 import { Input } from '@/component/v2/input';
@@ -18,7 +21,7 @@ import { RecoveryActivationDialog } from './activation-dialog';
 export function RecoveryImportPanel() {
     const { t } = useTranslation('ui');
     const toast = useContext(GlobalToastContext);
-    const { data = [], error, mutate } = useSWR('/api/v2/backup/recovery/imports', getRecoveryImports, { revalidateOnFocus: false });
+    const { data = [], error, mutate } = useSWR(keys.backup.imports, getRecoveryImports, { revalidateOnFocus: false });
     const { mutate: mutateCache } = useSWRConfig();
     const [restore, setRestore] = useState<RecoveryImport>();
     const [uncertain, setUncertain] = useState('');
@@ -68,7 +71,7 @@ export function RecoveryImportPanel() {
             {restore && <RecoveryActivationDialog key={restore.previewId} item={restore} onClose={() => setRestore(undefined)} onAdmitted={unknown => {
                 setUncertain(unknown ? restore.previewId ?? '' : '');
                 void mutate(data.map(item => item.id === restore.id ? { ...item, state: 'activating' } : item), { revalidate: false });
-                void mutateCache('/api/v2/backup/recovery/restore', { pendingImportId: restore.id, pendingPreviewId: restore.previewId }, { revalidate: false });
+                void mutateCache(keys.backup.restore, { pendingImportId: restore.id, pendingPreviewId: restore.previewId }, { revalidate: false });
             }} />}
             {uncertain && <p role="status" className="mb-4 text-sm text-ui-muted">{t('recoveryActivation.uncertain')}</p>}
             <ConfirmModal show={discard !== undefined} title={t('recoveryImport.discard')} content={<p>{t('recoveryImport.discardWarning')}</p>}
@@ -86,7 +89,7 @@ export function RecoveryImportPanel() {
                     <Button onClick={upload} disabled={!file}><Upload size={16} /><span>{t('recoveryImport.upload')}</span></Button>
                     <Button onClick={() => void action.run(async () => {
                         await mutate();
-                        const status = await mutateCache<RecoveryRestoreStatus>('/api/v2/backup/recovery/restore');
+                        const status = await mutateCache<RecoveryRestoreStatus>(keys.backup.restore);
                         if (status?.result?.transactionId === uncertain) setUncertain('');
                     })}><RefreshCw size={16} /><span>{t('recoveryBackup.refresh')}</span></Button>
                 </div>

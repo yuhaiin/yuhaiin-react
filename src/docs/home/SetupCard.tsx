@@ -1,3 +1,4 @@
+import { keys } from '@/api/keys';
 import { listInbounds } from '@/api/inbounds';
 import { getRouteActivationStatus } from '@/api/route';
 import { listSelectors } from '@/api/selectors';
@@ -15,15 +16,15 @@ export default function SetupCard() {
     const { t } = useTranslation('routing');
     const [, navigate] = useLocation();
     const [editingDefault, setEditingDefault] = useState(false);
-    const { data: selection } = useSWR('/api/v2/nodes/selected', selectedNodes);
-    const { data: routing } = useSWR('/api/v2/route/activation', getRouteActivationStatus, { refreshInterval: 5000 });
+    const { data: selection } = useSWR(keys.nodes.selected, selectedNodes);
+    const { data: routing } = useSWR(keys.route.activation, getRouteActivationStatus, { refreshInterval: 5000 });
     const target = routing?.runningConfig?.defaultTarget;
     const mode = routing?.runningConfig?.defaultMode;
-    const { data: node } = useSWR(target?.type === 'node' && target.id ? ['/api/v2/nodes/detail', target.id] : null, () => getNode(target!.id!), { revalidateOnFocus: false });
-    const { data: selectors } = useSWR(target?.type === 'selector' ? '/api/v2/outbound/selectors' : null, listSelectors);
+    const { data: node } = useSWR(target?.type === 'node' && target.id ? keys.nodes.detail(target.id) : null, () => getNode(target!.id!), { revalidateOnFocus: false });
+    const { data: selectors } = useSWR(target?.type === 'selector' ? keys.selectors.list : null, listSelectors);
     const destination = target?.type === 'node' ? node?.name
         : target?.type === 'selector' ? selectors?.items.find(item => item.id === target.id)?.name : t('defaultProxy');
-    const { data: inbounds } = useSWR('/api/v2/inbounds', () => listInbounds());
+    const { data: inbounds } = useSWR(keys.inbounds.list(), () => listInbounds());
     const hasDefault = Boolean(selection?.tcp && selection?.udp);
     const hasInbound = Boolean(inbounds?.items.some(item => item.enabled));
     const configured = Boolean(selection && inbounds && hasDefault && hasInbound);

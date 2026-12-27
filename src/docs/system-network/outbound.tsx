@@ -1,4 +1,5 @@
-import { getSystemNetworkOutbound, systemNetworkKeys } from '@/api/system-network';
+import { keys } from '@/api/keys';
+import { getSystemNetworkOutbound } from '@/api/system-network';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/component/v2/accordion';
 import { Badge } from '@/component/v2/badge';
 import { Button } from '@/component/v2/button';
@@ -25,7 +26,7 @@ const knownPlatform = (p: string) => ['linux', 'darwin', 'windows', 'android'].i
  */
 export function OutboundTab() {
     const { t } = useTranslation('systemNetwork');
-    const outbound = useSWR(systemNetworkKeys.outbound, getSystemNetworkOutbound, { refreshInterval: 10000, revalidateOnFocus: false });
+    const outbound = useSWR(keys.systemNetwork.outbound, getSystemNetworkOutbound, { refreshInterval: 10000, revalidateOnFocus: false });
     const data = outbound.data;
     const error = outbound.error ? String((outbound.error as { msg?: string })?.msg ?? outbound.error) : undefined;
     return <div className="grid min-w-0 gap-5">

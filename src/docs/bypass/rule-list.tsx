@@ -1,3 +1,4 @@
+import { keys } from '@/api/keys';
 import { StageChangeButton } from "@/component/configuration-change";
 import { WorkspaceSelectionMarker } from '@/component/workspace-layout';
 import type { RuleItem } from '@/contract/route';
@@ -99,6 +100,6 @@ export function RuleList({ items, selectedId, onOpen, onMove, onDrop, destinatio
 }
 
 function NodeName({ id }: { id: string }) {
-    const { data } = useSWR(['/api/v2/nodes/detail', id], () => getNode(id), { revalidateOnFocus: false });
+    const { data } = useSWR(keys.nodes.detail(id), () => getNode(id), { revalidateOnFocus: false });
     return <span title={data?.name ?? id}>{data?.name ?? id}</span>;
 }

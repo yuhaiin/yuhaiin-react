@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { forwardRef, useImperativeHandle, useRef } from "react";
 import { createPortal } from "react-dom";
-import { formatBytes } from "./format";
+import { formatBytes } from "@/common/format";
 
 export type ChartTooltipHandle = {
     show: (payload: {

@@ -1,3 +1,4 @@
+import { keys } from '@/api/keys';
 import Switch from '@/component/v2/switch';
 import { StageChangeButton } from "@/component/configuration-change";
 import type { Go } from '@/api/generated-contracts';
@@ -20,8 +21,8 @@ import { authScope } from '@/auth/session';
 const options: RuleEditorOptions = { lists: [], inbounds: [], resolvers: [], rawInboundIDs: true, allowedTypes: ['user', 'group', 'credential', 'inbound', 'destination', 'network', 'port', 'all', 'any', 'not', 'always'] };
 export function TrafficAccess({ writable }: { writable: boolean }) {
     const { t } = useTranslation('auth');
-    const { data, error, mutate } = useSWR([authScope(), 'traffic-access'], () => authAPI<Go.access.Config>('GET', '/traffic-access'));
-    const { data: status } = useSWR([authScope(), 'traffic-access-status'], () => authAPI<Go.access.Status>('GET', '/traffic-access/status'), { refreshInterval: 5000 });
+    const { data, error, mutate } = useSWR(keys.auth.trafficAccess(authScope()), () => authAPI<Go.access.Config>('GET', '/traffic-access'));
+    const { data: status } = useSWR(keys.auth.trafficAccessStatus(authScope()), () => authAPI<Go.access.Status>('GET', '/traffic-access/status'), { refreshInterval: 5000 });
     const [generation, setGeneration] = useState(0);
     const [reloadFailed, setReloadFailed] = useState(false);
     return <Card><CardHeader><h2 className="font-medium">{t('access.title')}</h2><Button onClick={() => { void (async () => { if (await confirmAction(t('access.reloadConfirm'))) { setReloadFailed(false); try { await mutate(); setGeneration(value => value + 1); } catch { setReloadFailed(true); } } })(); }}>{t('refresh')}</Button></CardHeader><CardBody className="space-y-4">

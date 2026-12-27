@@ -1,7 +1,8 @@
+import { keys } from '@/api/keys';
 import { Badge } from '@/component/v2/badge';
 import { SwitchCard } from '@/component/v2/switch';
 import { authAPI, type Issued, type User } from '@/auth/api';
-import { clearSession, getSession, setPendingEnrollment, updatePrincipal, type Principal } from '@/auth/session';
+import { authScope, clearSession, getSession, setPendingEnrollment, updatePrincipal, type Principal } from '@/auth/session';
 import { Button } from '@/component/v2/button';
 import { Card, CardBody, CardHeader } from '@/component/v2/card';
 import { confirmAction } from '@/component/v2/confirmation';
@@ -15,7 +16,7 @@ import { IssuedSecret } from './secret';
 import { LOGIN_NAME_PATTERN } from '@/auth/login-name';
 export function Users() {
     const { t } = useTranslation('auth');
-    const { data: users, error: loadError, mutate } = useSWR('auth-users', () => authAPI<User[]>('GET', '/users'));
+    const { data: users, error: loadError, mutate } = useSWR(keys.auth.users(authScope()), () => authAPI<User[]>('GET', '/users'));
     const [name, setName] = useState('');
     const [role, setRole] = useState('read-only');
     const [busy, setBusy] = useState(false);

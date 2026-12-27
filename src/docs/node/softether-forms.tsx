@@ -1,4 +1,4 @@
-import { SettingLabel } from "@/component/v2/card";
+import { SettingLabel } from "@/component/v2/setting-label";
 import { SettingInputVertical } from "@/component/v2/forms";
 import { Textarea } from "@/component/v2/input";
 import type { NodeProtocolConfig } from "@/contract/node";

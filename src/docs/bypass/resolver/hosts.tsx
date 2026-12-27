@@ -1,3 +1,4 @@
+import { keys, under } from '@/api/keys';
 import { confirmAction } from '@/component/v2/confirmation';
 import { deleteHostEntry, listHostEntries, saveHostEntry, type HostEntry } from '@/api/resolvers';
 import { ResourceEditorFrame } from '@/component/resource-workspace';
@@ -48,11 +49,11 @@ export function Hosts() {
     const { t: commonT } = useTranslation('common');
     const ctx = useContext(GlobalToastContext);
     const { mutate: mutatePages } = useSWRConfig();
-    const refreshPages = () => mutatePages(key => Array.isArray(key) && key[0] === '/api/v2/resolver/hosts/entries', undefined, { revalidate: true });
+    const refreshPages = () => mutatePages(under('/api/v2/resolver/hosts'), undefined, { revalidate: true });
     const [page, setPage] = useState(1);
     const [query, setQuery] = useState('');
     const [editor, setEditor] = useState<{ item?: HostEntry; creating: boolean }>();
-    const { data, error, isLoading, isValidating, mutate } = useSWR(['/api/v2/resolver/hosts/entries', page, query], () => listHostEntries(page, PAGE_SIZE, query), { keepPreviousData: true, revalidateOnFocus: false });
+    const { data, error, isLoading, isValidating, mutate } = useSWR(keys.resolver.hosts({ page, query }), () => listHostEntries(page, PAGE_SIZE, query), { keepPreviousData: true, revalidateOnFocus: false });
     useServerPageClamp(data?.page, page, setPage);
     const { pending, run } = useAsyncAction(error => ctx.Error(String((error as { msg?: string })?.msg ?? error)));
     useCloseGuard(false, pending, () => undefined);

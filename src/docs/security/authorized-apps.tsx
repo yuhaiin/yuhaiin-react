@@ -1,3 +1,5 @@
+import { keys } from '@/api/keys';
+import { authScope } from '@/auth/session';
 import { grantActive, oauthServer, type OAuthGrant } from '@/auth/oauth-server';
 import { Badge } from '@/component/v2/badge';
 import { Button } from '@/component/v2/button';
@@ -21,7 +23,7 @@ export function ScopeList({ scopes }: { scopes: string[] }) {
 /** Applications the signed-in user has authorized through the Yuhaiin Authorization Server. */
 export function AuthorizedApplications() {
     const { t } = useTranslation('auth');
-    const { data, error: loadError, mutate } = useSWR('oauth-own-grants', () => oauthServer.grants());
+    const { data, error: loadError, mutate } = useSWR(keys.auth.oauthOwnGrants(authScope()), () => oauthServer.grants());
     const [busy, setBusy] = useState(false); const [error, setError] = useState('');
     const [showInactive, setShowInactive] = useState(false);
     const revoke = async (grant: OAuthGrant) => {

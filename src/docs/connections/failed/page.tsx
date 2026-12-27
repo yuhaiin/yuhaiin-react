@@ -1,3 +1,4 @@
+import { keys } from '@/api/keys';
 import { PageHeader } from '@/component/v2/page-header';
 import { ConnectionActions } from '../connection-actions';
 import { useTranslation } from 'react-i18next';
@@ -5,7 +6,7 @@ import { usePagination } from "@/hooks/use-pagination";
 
 import { getFailedHistory } from "@/api/connections"
 import { Button } from "@/component/v2/button"
-import { MainContainer } from "@/component/v2/card"
+import { MainContainer } from "@/component/v2/card";
 import { DataListItem, DataSection } from "@/component/v2/datalist"
 import { HistoryList, HistoryListSkeleton, HistoryTitle, HistoryToolbar, formatHistoryTime, formatProtocolLabel, matchesHistorySearch, nextHistorySort, type HistoryColumn } from "@/component/v2/history-list"
 import { Modal, ModalBody, ModalContent, ModalFooter, ModalHeader, ModalTitle } from "@/component/v2/modal"
@@ -36,7 +37,7 @@ function FailedHistory() {
     const [sortOrder, setSortOrder] = useState<"asc" | "desc">("desc");
     const [filter, setFilter] = useState("");
     const [info, setInfo] = useState<{ data?: FailedHistoryItem, show: boolean }>({ show: false });
-    const { data, error, isLoading, isValidating, mutate } = useSWR("/api/v2/connections/failed-history", getFailedHistory);
+    const { data, error, isLoading, isValidating, mutate } = useSWR(keys.connections.failed, getFailedHistory);
 
     const values = useMemo(() => {
         const items = (data?.items ?? []).filter(v => matchesHistorySearch(filter, v.host, v.error, v.process));

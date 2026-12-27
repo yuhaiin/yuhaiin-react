@@ -1,3 +1,4 @@
+import { keys } from '@/api/keys';
 import { getAndroidApps } from "@/api/android";
 import { listInbounds, listInboundStatuses } from "@/api/inbounds";
 import { activeNodes, getNode } from "@/api/nodes";
@@ -35,12 +36,12 @@ export function useTopologyCatalog(connectionNodeIds: string[], live: boolean): 
     const canNodes = usePermission("nodes:read");
     const interval = live ? 15_000 : 0;
 
-    const { data: inbounds } = useSWR(canInbounds ? "topology:inbounds" : null, () => listInbounds({ page: 1, pageSize: 200 }), { ...options, refreshInterval: interval * 2 });
-    const { data: inboundStatuses } = useSWR(canInbounds ? "topology:inbound-status" : null, listInboundStatuses, { ...options, refreshInterval: interval });
-    const { data: active } = useSWR(canNodes ? "topology:active-nodes" : null, activeNodes, { ...options, refreshInterval: interval });
+    const { data: inbounds } = useSWR(canInbounds ? keys.inbounds.list({ page: 1, pageSize: 200 }) : null, () => listInbounds({ page: 1, pageSize: 200 }), { ...options, refreshInterval: interval * 2 });
+    const { data: inboundStatuses } = useSWR(canInbounds ? keys.inbounds.statuses : null, listInboundStatuses, { ...options, refreshInterval: interval });
+    const { data: active } = useSWR(canNodes ? keys.nodes.active : null, activeNodes, { ...options, refreshInterval: interval });
     const android = useAndroidPlatform();
     // Installs during a visit are rare: refresh on the slow interval only.
-    const { data: androidApps } = useSWR(android ? "topology:android-apps" : null, getAndroidApps, { ...options, refreshInterval: live ? 300_000 : 0 });
+    const { data: androidApps } = useSWR(android ? keys.android.apps : null, getAndroidApps, { ...options, refreshInterval: live ? 300_000 : 0 });
     const apps = useMemo(() => new Map(androidApps?.map(app => [app.packageName, app.name])), [androidApps]);
 
     const [fetched, setFetched] = useState<Map<string, OutboundInfo>>(() => new Map());
@@ -77,7 +78,7 @@ export function useTopologyCatalog(connectionNodeIds: string[], live: boolean): 
         const ids = new Set([...(active?.items.map(node => node.id) ?? []), ...connectionNodeIds.filter(Boolean)]);
         return [...ids].sort().slice(0, 100);
     }, [active, connectionNodeIds]);
-    const { data: nodeStatus } = useSWR(canNodes && statusIds.length ? ["topology:node-status", statusIds.join(",")] : null,
+    const { data: nodeStatus } = useSWR(canNodes && statusIds.length ? keys.nodes.statuses(statusIds) : null,
         () => getNodeStatuses(statusIds), { ...options, refreshInterval: interval });
 
     return useMemo<TopologyCatalog>(() => {

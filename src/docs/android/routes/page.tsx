@@ -1,3 +1,4 @@
+import { keys } from '@/api/keys';
 import { confirmAction } from '@/component/v2/confirmation';
 import { createRouteProfile, deleteRouteProfile, getRouteProfiles, saveRouteProfile, type RouteProfile } from '@/api/android';
 import { Badge } from '@/component/v2/badge';
@@ -18,7 +19,7 @@ export default function AndroidRoutesPage() {
 
 const RouteProfiles: FC = () => {
     const { t } = useTranslation('android');
-    const { data, error, mutate } = useSWR('android/routes', getRouteProfiles);
+    const { data, error, mutate } = useSWR(keys.android.routes, getRouteProfiles);
     const [name, setName] = useState('');
     const [message, setMessage] = useState<string>();
     if (error) return <p className="text-sm text-ui-danger">{errorText(error)}</p>;

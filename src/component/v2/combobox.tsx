@@ -1,5 +1,5 @@
 
-import * as Popover from '@radix-ui/react-popover';
+import { Popover } from 'radix-ui';
 import { clsx } from 'clsx';
 import React, { FC, useState } from 'react';
 import { Input, InputProps } from './input';

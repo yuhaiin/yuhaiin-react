@@ -1,3 +1,4 @@
+import { keys } from '@/api/keys';
 import { getConnections } from "@/api/connections";
 import { AuthenticatedEventSource } from "@/auth/event-stream";
 import { usePageVisible } from "@/common/hooks";
@@ -28,7 +29,7 @@ export function useConnectionStream() {
     const [hydrated, setHydrated] = useState(false);
     const hasStreamSnapshot = useRef(false);
 
-    const { data: initial, error, isLoading, mutate } = useSWR("/api/v2/connections", getConnections, {
+    const { data: initial, error, isLoading, mutate } = useSWR(keys.connections.list, getConnections, {
         revalidateOnFocus: false,
     });
 

@@ -1,10 +1,12 @@
 "use client";
 
+import { keys } from '@/api/keys';
+import { errorOf } from "@/common/error";
 import { clearResolverCache, getResolverCache } from "@/api/resolvers";
-import { APIError } from "@/api/client";
 import { Badge } from "@/component/v2/badge";
 import { Button } from "@/component/v2/button";
-import { Card, CardBody, CardHeader, IconBox } from "@/component/v2/card";
+import { Card, CardBody, CardHeader } from "@/component/v2/card";
+import { IconBox } from "@/component/v2/icon-box";
 import { ConfirmModal } from "@/component/v2/confirm";
 import { Input } from "@/component/v2/input";
 import { Select } from "@/component/v2/select";
@@ -15,12 +17,6 @@ import { useFillViewport } from "@/hooks/use-fill-viewport";
 import { useContext, useMemo, useState } from "react";
 import useSWR from "swr";
 import Loading from "../../../component/v2/loading";
-
-function errorOf(error: unknown): APIError | undefined {
-    if (!error) return undefined;
-    if (typeof error === "object" && "code" in error && "msg" in error) return error as APIError;
-    return { code: 500, msg: error instanceof Error ? error.message : String(error) };
-}
 
 function cacheKey(resolver: string, domain: string) {
     return `${resolver}\u0000${domain}`;
@@ -60,7 +56,7 @@ export function DNSCache() {
     const [selectedResolver, setSelectedResolver] = useState("");
     const [confirm, setConfirm] = useState<{ resolver: string; domain: string } | null>(null);
     const [clearing, setClearing] = useState<string | null>(null);
-    const { data, error, isLoading, isValidating, mutate } = useSWR("/api/v2/resolver/cache", getResolverCache, {
+    const { data, error, isLoading, isValidating, mutate } = useSWR(keys.resolver.cache, getResolverCache, {
         revalidateOnFocus: false,
         shouldRetryOnError: false,
     });

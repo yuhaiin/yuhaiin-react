@@ -5,7 +5,8 @@ import type { TrafficSeries } from "@/contract/connection";
 import { Chart as ChartJS, CategoryScale, Filler, Legend, LinearScale, LineElement, PointElement, Tooltip, type TooltipItem } from "chart.js";
 import { FC, useMemo } from "react";
 import { Line } from "react-chartjs-2";
-import { formatBytes, formatTrafficTicks } from "./format";
+import { formatBytes } from "@/common/format";
+import { formatTrafficTicks } from "./format";
 
 ChartJS.register(CategoryScale, LinearScale, PointElement, LineElement, Tooltip, Legend, Filler);
 

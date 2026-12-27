@@ -10,7 +10,7 @@ No API, settings format, permission or history contract changed.
 
 ## Tokens
 
-All values live in `src/global.css` and are mapped by `tailwind.config.js` and
+All values live in `src/global.css` and are mapped by its `@theme` block and
 `src/component/v2/styles.ts`. Accent palettes (Olive default, Terracotta, Plum,
 Brass, Graphite) are unchanged.
 

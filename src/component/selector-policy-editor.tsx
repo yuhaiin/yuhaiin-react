@@ -1,3 +1,4 @@
+import { keys } from '@/api/keys';
 import { getSelectorStatus, measureNodeSpeed } from '@/api/selectors';
 import { getNodeStatuses } from '@/api/node-observability';
 import { getMonitoring } from '@/api/monitoring';
@@ -27,7 +28,7 @@ export function SelectorPolicyEditor({ value, onChange }: { value: Selector; onC
     const automatic = (policy.mode ?? 'manual') !== 'manual';
     const weighted = policy.mode === 'weighted';
     const update = (changes: Partial<Policy>) => onChange({ ...value, policy: { ...policy, ...changes } });
-    const { data: monitoring } = useSWR(automatic ? 'node-monitoring' : null, getMonitoring, { revalidateOnFocus: false });
+    const { data: monitoring } = useSWR(automatic ? keys.nodes.monitoring : null, getMonitoring, { revalidateOnFocus: false });
     const defaults = monitoring?.config;
     const probe = policy.probe ?? defaults?.probe;
     const candidates = policy.candidates ?? [];
@@ -81,8 +82,8 @@ export function SelectorLiveStatus({ value }: { value: Selector }) {
     const [network, setNetwork] = useState<'tcp' | 'udp'>('tcp');
     const [pending, setPending] = useState('');
     const [error, setError] = useState('');
-    const { data, error: loadError, mutate } = useSWR(value.id ? ['selector-status', value.id] : null, () => getSelectorStatus(value.id), { refreshInterval: 2500, revalidateOnFocus: false });
-    const { data: monitoring } = useSWR(value.policy && value.policy.mode !== 'manual' ? 'node-monitoring' : null, getMonitoring, { revalidateOnFocus: false });
+    const { data, error: loadError, mutate } = useSWR(value.id ? keys.selectors.status(value.id) : null, () => getSelectorStatus(value.id), { refreshInterval: 2500, revalidateOnFocus: false });
+    const { data: monitoring } = useSWR(value.policy && value.policy.mode !== 'manual' ? keys.nodes.monitoring : null, getMonitoring, { revalidateOnFocus: false });
     const savedProbe = value.policy?.probe ?? monitoring?.config?.probe;
     const speedTarget = value.policy?.speedTarget || value.policy?.speedTest?.url || (value.policy?.periodicSpeed ?? monitoring?.config?.speed)?.test.url || '';
     const uploadTarget = value.policy?.uploadTarget || value.policy?.uploadTest?.url || (value.policy?.periodicUpload ?? monitoring?.config?.uploadSpeed)?.test.url || '';
@@ -135,7 +136,7 @@ function NodeMeasurementHistory({ nodeId }: { nodeId: string }) {
 }
 function MeasurementHistoryData({ nodeId }: { nodeId: string }) {
     const { t } = useTranslation('routing');
-    const { data, error } = useSWR(['node-measurement-history', nodeId], () => getNodeStatuses([nodeId]), { revalidateOnFocus: false, refreshInterval: 5000 });
+    const { data, error } = useSWR(keys.nodes.statuses([nodeId]), () => getNodeStatuses([nodeId]), { revalidateOnFocus: false, refreshInterval: 5000 });
     if (error) return <p role="alert" className="mt-2 text-ui-danger">{t('loadFailed')}</p>;
     if (!data) return <p role="status" className="mt-2 text-ui-muted">{t('loading')}</p>;
     const samples = data[nodeId]?.throughputHistory ?? [];

@@ -1,5 +1,5 @@
 import '@/global.css';
-import '@/i18n';
+import { i18nReady } from '@/i18n';
 import { ThemeProvider, useTheme } from '@/common/ThemeProvider';
 import { AccentPicker } from '@/component/accent-picker';
 import { Button } from '@/component/v2/button';
@@ -15,13 +15,15 @@ import { SettingRangeVertical } from '@/component/v2/forms';
 import { Modal, ModalContent, ModalHeader, ModalTitle, ModalBody, ModalFooter } from '@/component/v2/modal';
 import { Tooltip } from '@/component/v2/tooltip';
 import { GlobalToastProvider, GlobalToastContext } from '@/component/v2/toast';
-import { ListItem } from '@/component/v2/card';
+import { ListItem } from '@/component/v2/list-item';
 import { Pagination } from '@/component/v2/pagination';
 import { ui } from '@/component/v2/styles';
 import { createRoot } from 'react-dom/client';
 import { useContext, useState } from 'react';
 import { MotionConfig } from 'motion/react';
 import { ChevronDown, Plus, Settings, Trash } from 'lucide-react';
+
+await i18nReady;
 
 function Gallery() {
     const { preference, setPreference } = useTheme();

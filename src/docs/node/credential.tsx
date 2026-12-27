@@ -1,3 +1,5 @@
+import { keys } from '@/api/keys';
+import { authScope } from '@/auth/session';
 import { authAPI } from '@/auth/api';
 import { usePermission } from '@/auth/context';
 import type { UpstreamCredential } from '@/auth/proxy';
@@ -28,7 +30,7 @@ export function selectCredential(value: NodeProtocol, ref: string): NodeProtocol
 export function OutboundCredential({ value, editable, onChange }: { value: NodeProtocol; editable: boolean; onChange: (value: NodeProtocol) => void }) {
     const { t } = useTranslation('auth'); const permitted = usePermission('upstream-credentials:manage');
     const kind = credentialKind(value.type);
-    const { data, error } = useSWR(permitted && kind ? 'upstream-credentials' : null, () => authAPI<UpstreamCredential[]>('GET', '/upstream-credentials'));
+    const { data, error } = useSWR(permitted && kind ? keys.auth.upstreamCredentials(authScope()) : null, () => authAPI<UpstreamCredential[]>('GET', '/upstream-credentials'));
     if (!kind || !permitted && !value.credentialRef) return null;
     const items = [{ value: 'inline', label: t('inlineCredential') }, ...(data || []).filter(item => item.type === kind).map(item => ({ value: item.id, label: item.name }))];
     if (value.credentialRef && !items.some(item => item.value === value.credentialRef)) items.push({ value: value.credentialRef, label: value.credentialRef });

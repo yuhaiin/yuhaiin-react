@@ -1,3 +1,4 @@
+import { keys } from '@/api/keys';
 import { getNode, listNodeGroups, type NodeGroup } from '@/api/nodes';
 import { NodeSelectionDialog } from '@/component/node-select';
 import { Button } from '@/component/v2/button';
@@ -35,7 +36,7 @@ export function ShareEntriesEditor({ entries, onChange, preview, previewError, d
     const { t: routingT } = useTranslation('routing');
     const [dialog, setDialog] = useState<ShareFeedEntryKind>();
     const { mutate } = useSWRConfig();
-    const { data: groups } = useSWR('/api/v2/nodes/groups', listNodeGroups, { revalidateOnFocus: false });
+    const { data: groups } = useSWR(keys.nodes.groups, listNodeGroups, { revalidateOnFocus: false });
     const missing = (entry: ShareFeedEntry) => preview?.missing.some(item => sameEntry(item, entry)) ?? false;
     return <div className="grid min-w-0 grid-cols-1 gap-3">
         {entries.length ? <ol className="m-0 list-none divide-y divide-ui-border p-0">
@@ -53,7 +54,7 @@ export function ShareEntriesEditor({ entries, onChange, preview, previewError, d
         <NodeSelectionDialog open={dialog === 'node'} label={routingT('chooseNode')} value="" enabledOnly={false} disabled={disabled}
             multiple={entries.filter(entry => entry.kind === 'node').map(entry => entry.value)} onClose={() => setDialog(undefined)}
             onChange={node => {
-                void mutate(['/api/v2/nodes/detail', node.id], node, { revalidate: false });
+                void mutate(keys.nodes.detail(node.id), node, { revalidate: false });
                 onChange(toggleEntry(entries, { kind: 'node', value: node.id }));
             }} />
     </div>;
@@ -65,7 +66,7 @@ function EntryRow({ entry, index, last, group, missing, disabled, onMove, onRemo
 }) {
     const { t } = useTranslation('group');
     const node = entry.kind === 'node';
-    const { data } = useSWR(node ? ['/api/v2/nodes/detail', entry.value] : null, () => getNode(entry.value), { revalidateOnFocus: false, shouldRetryOnError: false });
+    const { data } = useSWR(node ? keys.nodes.detail(entry.value) : null, () => getNode(entry.value), { revalidateOnFocus: false, shouldRetryOnError: false });
     const name = node ? data?.name || entry.value : entry.value;
     const detail = missing ? t(node ? 'share.missingNode' : 'share.missingGroup')
         : node ? t('share.nodeEntry') : group ? t('share.groupEntry', { enabled: group.enabled, count: group.count }) : '';

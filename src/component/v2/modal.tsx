@@ -1,6 +1,6 @@
 import { X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import * as DialogPrimitive from "@radix-ui/react-dialog";
+import { Dialog as DialogPrimitive } from "radix-ui";
 import { clsx } from "clsx";
 import { AnimatePresence, motion, useDragControls, useReducedMotion, type DragControls, type PanInfo } from 'motion/react';
 import * as React from "react";
@@ -209,7 +209,7 @@ const ModalHeader = ({
 
         {closeButton && (
             <DialogPrimitive.Close className={clsx("flex items-center justify-center p-2 -m-2 ml-auto text-2xl leading-none text-ui-muted min-h-11 min-w-11 rounded-ui-sm transition-colors duration-150 bg-transparent hover:bg-ui-hover border-0 cursor-pointer hover:opacity-100 hover:text-ui-fg hover:no-underline", ui.focusRing)} aria-label={uiT("close")}>
-                {/* Use a standard multiplication sign, or replace with Cross2Icon from @radix-ui/react-icons */}
+                {/* A standard multiplication sign */}
                 <X size={16} aria-hidden="true" />
             </DialogPrimitive.Close>
         )}

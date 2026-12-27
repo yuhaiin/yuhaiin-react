@@ -1,3 +1,4 @@
+import { keys } from '@/api/keys';
 import { useSecretIsolation } from "@/component/secret-values";
 import { isValidTimezone, timezoneOptions } from "@/common/timezones";
 import { useSession } from "@/auth/context";
@@ -7,7 +8,9 @@ import { useTranslation } from 'react-i18next';
 
 import { saveSettings, loadSettings } from "@/api/settings";
 import { Button } from "@/component/v2/button";
-import { Card, CardBody, CardHeader, IconBox, MainContainer, SettingLabel } from "@/component/v2/card";
+import { Card, CardBody, CardHeader, MainContainer } from "@/component/v2/card";
+import { IconBox } from "@/component/v2/icon-box";
+import { SettingLabel } from "@/component/v2/setting-label";
 import { SettingInputVertical, SettingRangeVertical, SwitchCard } from "@/component/v2/forms";
 import { Textarea } from "@/component/v2/input";
 import Loading from "@/component/v2/loading";
@@ -41,7 +44,7 @@ function ConfigComponent() {
     const { t: uiT } = useTranslation('ui');
 
     const ctx = useContext(GlobalToastContext);
-    const { data: server, error, isLoading, mutate } = useSWR("/api/v2/settings", loadSettings, {
+    const { data: server, error, isLoading, mutate } = useSWR(keys.settings, loadSettings, {
         revalidateOnFocus: false,
     });
     const interfaces = useInterfaces();

@@ -1,5 +1,5 @@
 
-import * as ToastPrimitive from '@radix-ui/react-toast';
+import { Toast as ToastPrimitive } from 'radix-ui';
 import { clsx } from 'clsx';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import React, { createContext, useCallback, useState } from 'react';

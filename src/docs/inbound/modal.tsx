@@ -1,3 +1,5 @@
+import { keys } from '@/api/keys';
+import { errorOf } from "@/common/error";
 import { confirmAction } from '@/component/v2/confirmation';
 import { ResourceEditorFrame, EditorDeleteButton, editorActionsClass } from '@/component/resource-workspace';
 import { useAsyncAction, useCloseGuard, useEditorDraft } from "@/hooks/use-editor-draft";
@@ -25,22 +27,6 @@ import { GlobalToastContext } from "../../component/v2/toast";
 import { inboundSSHIDProblems } from "./ssh-environment";
 import { inboundHostLoopbackProblems } from "./ssh-host-loopback";
 
-function errorOf(error: unknown): APIError | undefined {
-    if (!error) return undefined;
-    if (typeof error === "object" && "code" in error && "msg" in error) return error as APIError;
-    return { code: 500, msg: error instanceof Error ? error.message : String(error) };
-}
-
-function errorRaw(raw: unknown): string | undefined {
-    if (raw === undefined || raw === null) return undefined;
-    if (typeof raw === "string") return raw;
-    try {
-        return JSON.stringify(raw);
-    } catch {
-        return String(raw);
-    }
-}
-
 const InboundModal: FC<{
     show: boolean;
     id: string;
@@ -63,18 +49,18 @@ const InboundModal: FC<{
         setPreset('local');
         setSaveError('');
     }
-    const { data: capabilities, error: capabilitiesError, mutate: refreshCapabilities } = useSWR(show ? '/api/v2/inbounds/capabilities' : null, getInboundCapabilities);
+    const { data: capabilities, error: capabilitiesError, mutate: refreshCapabilities } = useSWR(show ? keys.inbounds.capabilities : null, getInboundCapabilities);
 
     const ctx = useContext(GlobalToastContext);
     const shouldFetch = show && id !== "" && !isNew;
 
     const { data, error, isLoading, mutate } = useSWR(
-        shouldFetch ? `/api/v2/inbounds/${id}` : null,
+        shouldFetch ? keys.inbounds.detail(id) : null,
         () => getInbound(id),
         { shouldRetryOnError: false, keepPreviousData: false, revalidateOnFocus: false },
     );
     const { data: events = [], isLoading: eventsLoading } = useSWR(
-        shouldFetch ? `/api/v2/inbounds/${id}/events` : null,
+        shouldFetch ? keys.inbounds.events(id) : null,
         () => listInboundEvents(id),
         { refreshInterval: 3000, revalidateOnFocus: true, shouldRetryOnError: false },
     );
@@ -164,5 +150,3 @@ const InboundModal: FC<{
 };
 
 export { InboundModal };
-
-export { errorOf, errorRaw };

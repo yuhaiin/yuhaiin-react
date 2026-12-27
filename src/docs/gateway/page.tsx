@@ -1,3 +1,4 @@
+import { keys } from '@/api/keys';
 import { SecretValues } from "@/component/secret-values";
 import { PageHeader } from '@/component/v2/page-header';
 import { ChartColumn } from "lucide-react";
@@ -11,7 +12,7 @@ import { Button } from "@/component/v2/button";
 import { MainContainer } from "@/component/v2/card";
 import Loading from "@/component/v2/loading";
 import type { Config } from "@/contract/gateway";
-import { errorMessage } from "@/contract/gateway";
+import { errorMessage } from "@/common/error";
 import { useCloseGuard } from "@/hooks/use-editor-draft";
 import { useMediaQuery } from "@/hooks/use-media-query";
 import { useHashSearch } from "@/hooks/useHashLocation";
@@ -24,10 +25,10 @@ type Tool = "tester" | "authority" | null;
 export default function GatewayPage() {
   const { t } = useTranslation("gateway");
   const { data, error, isLoading, mutate } = useSWR(
-    "/api/v2/gateway/config", getGatewayConfig, { revalidateOnFocus: false },
+    keys.gateway.config, getGatewayConfig, { revalidateOnFocus: false },
   );
   const { data: status } = useSWR(
-    "/api/v2/gateway/status", gatewayStatus, { refreshInterval: 5000 },
+    keys.gateway.status, gatewayStatus, { refreshInterval: 5000 },
   );
   const phone = useMediaQuery("(max-width: 639px)");
   // The Routing Test links here with `?tool=tester&gateway=&url=`.

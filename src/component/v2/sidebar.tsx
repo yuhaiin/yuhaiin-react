@@ -1,8 +1,8 @@
 
-import * as CollapsiblePrimitive from "@radix-ui/react-collapsible";
+import { Collapsible as CollapsiblePrimitive } from "radix-ui";
 import { clsx } from "clsx";
 import { ChevronRight } from 'lucide-react';
-import * as DialogPrimitive from "@radix-ui/react-dialog";
+import { Dialog as DialogPrimitive } from "radix-ui";
 import { useHistoryLayer } from '@/hooks/use-history-layer';
 import { useMediaQuery } from "@/hooks/use-media-query";
 import { LayoutGroup, motion } from "motion/react";

@@ -1,3 +1,4 @@
+import { keys } from '@/api/keys';
 import { confirmAction } from '@/component/v2/confirmation';
 import { getAndroidPrivacy, withdrawAndroidConsent } from '@/api/android';
 import { Badge } from '@/component/v2/badge';
@@ -17,7 +18,7 @@ export default function AndroidPrivacyPage() {
 
 const Privacy: FC = () => {
     const { t } = useTranslation('android');
-    const { data, error, mutate } = useSWR('android/privacy', getAndroidPrivacy);
+    const { data, error, mutate } = useSWR(keys.android.privacy, getAndroidPrivacy);
     const [withdrawError, setWithdrawError] = useState<string>();
     const [withdrawn, setWithdrawn] = useState(false);
     if (error) return <p className="text-sm text-ui-danger">{errorText(error)}</p>;

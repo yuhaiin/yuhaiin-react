@@ -1,3 +1,4 @@
+import { keys } from '@/api/keys';
 import { listPeerTunnelPeers } from "@/api/nodes";
 import { Badge } from "@/component/v2/badge";
 import { Button } from "@/component/v2/button";
@@ -13,7 +14,7 @@ export function PeerTunnelPeers() {
     const [open, setOpen] = useState(false);
     const [page, setPage] = useState(1);
     const { data, error, isValidating, mutate } = useSWR(
-        open ? ["peer-tunnel-peers", page] : null, () => listPeerTunnelPeers(page),
+        open ? keys.nodes.peerTunnelPeers(page) : null, () => listPeerTunnelPeers(page),
         { revalidateOnFocus: false, refreshInterval: 15_000, shouldRetryOnError: false },
     );
 

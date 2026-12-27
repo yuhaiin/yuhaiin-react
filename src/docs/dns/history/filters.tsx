@@ -1,5 +1,5 @@
 import { Button } from "@/component/v2/button";
-import { SettingLabel } from "@/component/v2/card";
+import { SettingLabel } from "@/component/v2/setting-label";
 import { Input } from "@/component/v2/input";
 import { Modal, ModalBody, ModalContent, ModalFooter, ModalHeader, ModalTitle } from "@/component/v2/modal";
 import { Select } from "@/component/v2/select";

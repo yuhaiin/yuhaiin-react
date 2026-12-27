@@ -1,9 +1,9 @@
 
-import * as SelectPrimitive from '@radix-ui/react-select';
+import { Select as SelectPrimitive } from 'radix-ui';
 import { Check, ChevronDown } from 'lucide-react';
 import React, { CSSProperties, FC, useId, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
-import { SettingLabel } from './card';
+import { SettingLabel } from './setting-label';
 import {
     Dropdown,
     DropdownCheckboxItem,

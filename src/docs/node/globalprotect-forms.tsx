@@ -1,7 +1,7 @@
 import { getNodeExtraInfo } from "@/api/nodes";
 import { Button } from "@/component/v2/button";
 import { Textarea } from "@/component/v2/input";
-import { SettingLabel } from "@/component/v2/card";
+import { SettingLabel } from "@/component/v2/setting-label";
 import { SettingInputVertical } from "@/component/v2/forms";
 import type { GlobalProtectInfo, NodeProtocolConfig } from "@/contract/node";
 import { FC, useState } from "react";

@@ -1,5 +1,104 @@
 @import "tailwindcss";
-@config "../tailwind.config.js";
+
+/* Utility names for the tokens below. `inline` writes the token itself into each utility,
+   so a utility follows the theme of the element it is on; `reference` declares nothing on :root. */
+@theme inline reference {
+    --color-ui-bg: var(--color-bg);
+    --color-ui-fg: var(--color-fg);
+    --color-ui-muted: var(--color-muted);
+    --color-ui-heading: var(--color-heading);
+    --color-ui-surface: var(--color-surface);
+    --color-ui-surface-muted: var(--color-surface-muted);
+    --color-ui-list: var(--color-list-row);
+    --color-ui-list-hover: var(--color-list-row-hover);
+    --color-ui-list-border-hover: var(--color-list-row-border-hover);
+    --color-ui-border: var(--color-border);
+    --color-ui-border-strong: var(--color-border-strong);
+    --color-ui-tertiary: var(--color-tertiary);
+    --color-ui-surface-raised: var(--color-surface-raised);
+    --color-ui-hover: var(--color-hover);
+    --color-ui-menu-highlight: var(--color-menu-highlight);
+    --color-ui-primary: var(--color-primary);
+    --color-ui-primary-hover: var(--color-primary-hover);
+    --color-ui-primary-active: var(--color-primary-active);
+    --color-ui-primary-foreground: var(--color-primary-foreground);
+    --color-ui-danger-foreground: var(--color-danger-foreground);
+    --color-ui-primary-soft: var(--color-primary-soft);
+    --color-ui-danger: var(--color-danger);
+    --color-ui-danger-soft: var(--color-danger-soft);
+    --color-ui-success: var(--color-success);
+    --color-ui-success-soft: var(--color-success-soft);
+    --color-ui-warning: var(--color-warning);
+    --color-ui-warning-soft: var(--color-warning-soft);
+    --color-ui-info: var(--color-info);
+    --color-ui-info-soft: var(--color-info-soft);
+    --color-ui-chip: var(--color-chip);
+    --color-ui-chip-fg: var(--color-chip-fg);
+    --color-ui-focus: var(--color-focus);
+    --color-ui-selected: var(--color-selected);
+    --color-ui-readonly: var(--color-readonly);
+    --color-ui-disabled: var(--color-disabled);
+    --color-ui-disabled-border: var(--color-disabled-border);
+    --color-ui-disabled-fg: var(--color-disabled-fg);
+    --color-sidebar-bg: var(--sidebar-bg);
+    --color-sidebar-color: var(--sidebar-color);
+    --color-sidebar-header: var(--sidebar-header-color);
+    --color-sidebar-border: var(--sidebar-border-color);
+    --color-sidebar-hover: var(--sidebar-hover-bg);
+    --color-sidebar-active: var(--sidebar-active-color);
+    --color-sidebar-active-bg: var(--sidebar-active-bg);
+    --color-divider: var(--divider-color);
+
+    --spacing-sidebar-gap: var(--sidebar-gap);
+    --spacing-field: var(--height-field);
+    --spacing-field-sm: var(--height-field-sm);
+    --spacing-field-xs: var(--height-field-xs);
+    --spacing-touch: var(--height-touch);
+    --spacing-list-row: var(--height-list-row);
+    --spacing-icon-lg: var(--size-icon-lg);
+
+    --radius-sidebar-radius: var(--sidebar-radius);
+    --radius-ui-xs: var(--radius-ui-xs);
+    --radius-ui-sm: var(--radius-ui-sm);
+    --radius-ui-md: var(--radius-ui-md);
+    --radius-ui-lg: var(--radius-ui-lg);
+    --radius-ui-xl: var(--radius-ui-xl);
+
+    --shadow-sidebar: var(--sidebar-box-shadow);
+    --shadow-sidebar-active: var(--sidebar-active-glow);
+    --shadow-ui-card: var(--shadow-card);
+    --shadow-ui-control: var(--shadow-control);
+    --shadow-ui-elevated: var(--shadow-elevated);
+    --shadow-ui-focus: var(--shadow-focus);
+    --shadow-inner-subtle: var(--shadow-inner-subtle);
+
+    --animate-slideDown: slideDown var(--motion-slow) ease-out;
+    --animate-slideUp: slideUp var(--motion-slow) ease-out;
+    --animate-accordion-down: accordion-down var(--motion-slow) ease-out;
+    --animate-accordion-up: accordion-up var(--motion-slow) ease-out;
+    --animate-slideUpAndFade: slideUpAndFade var(--motion-normal) ease-out;
+    --animate-slideDownAndFade: slideDownAndFade var(--motion-normal) ease-out;
+    --animate-slideLeftAndFade: slideLeftAndFade var(--motion-normal) ease-out;
+    --animate-slideRightAndFade: slideRightAndFade var(--motion-normal) ease-out;
+    --animate-slideDownAndFadeIn: slideDownAndFadeIn var(--motion-normal) ease-out;
+    --animate-slideUpAndFadeIn: slideUpAndFadeIn var(--motion-normal) ease-out;
+    --animate-fadeOut: fadeOut var(--motion-fast) ease-out forwards;
+    --animate-dataUpdate: dataUpdate var(--motion-slow) ease-out;
+
+    @keyframes slideDown { from { height: 0; opacity: 0; } to { height: var(--radix-collapsible-content-height); opacity: 1; } }
+    @keyframes slideUp { from { height: var(--radix-collapsible-content-height); opacity: 1; } to { height: 0; opacity: 0; } }
+    /* Height only: opacity during collapse composites as a bright flash on dark UI. */
+    @keyframes accordion-down { from { height: 0; } to { height: var(--radix-accordion-content-height); } }
+    @keyframes accordion-up { from { height: var(--radix-accordion-content-height); } to { height: 0; } }
+    @keyframes slideUpAndFade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes slideDownAndFade { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes slideLeftAndFade { from { opacity: 0; transform: translateX(2px); } to { opacity: 1; transform: translateX(0); } }
+    @keyframes slideRightAndFade { from { opacity: 0; transform: translateX(-2px); } to { opacity: 1; transform: translateX(0); } }
+    @keyframes slideDownAndFadeIn { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes slideUpAndFadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes fadeOut { from { opacity: 1; transform: scale(1); } to { opacity: 0; transform: scale(0.98); } }
+    @keyframes dataUpdate { 0% { opacity: 0.6; transform: scale(0.98); } 100% { opacity: 1; transform: scale(1); } }
+}
 
 /* Accent and mode are independent. Descendant swatches use the same palette. */
 :root, [data-accent="olive"] {
@@ -133,9 +232,8 @@
     --height-field-sm: 32px;
     --height-list-row: 52px;
     --size-icon-lg: 34px;
+    --font-ui: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Noto Sans CJK SC", "Noto Sans CJK JP", "Noto Sans CJK KR", sans-serif;
     --shadow-inner-subtle: none;
-    --bs-font-sans-serif: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Noto Sans CJK SC", "Noto Sans CJK JP", "Noto Sans CJK KR", sans-serif;
-    --bs-body-font-family: var(--bs-font-sans-serif);
 }
 html[data-bs-theme="dark"] {
     color-scheme: dark;
@@ -232,13 +330,6 @@ html[data-bs-theme="dark"] {
     --metric-border: var(--border);
     --metric-label: var(--text-secondary);
     --metric-value: var(--text-primary);
-    --bs-body-bg: var(--canvas);
-    --bs-body-color: var(--text-primary);
-    --bs-heading-color: var(--text-primary);
-    --bs-secondary-color: var(--text-secondary);
-    --bs-link-color: var(--accent);
-    --bs-link-hover-color: var(--accent-hover);
-    --bs-primary: var(--accent);
     --shadow-focus: 0 0 0 3px var(--focus-ring);
 }
 html[data-bs-theme="dark"] { --color-danger-foreground: #311B20; }
@@ -252,9 +343,9 @@ html[data-bs-theme="dark"] .accent-swatch { background: var(--accent-dark); }
     body {
         overflow-x: hidden;
         width: 100%;
-        background-color: var(--bs-body-bg);
-        color: var(--bs-body-color);
-        font-family: var(--bs-body-font-family);
+        background-color: var(--canvas);
+        color: var(--text-primary);
+        font-family: var(--font-ui);
         font-size: var(--font-body);
         -webkit-font-smoothing: antialiased;
         text-rendering: optimizeLegibility;
@@ -288,7 +379,7 @@ html[data-bs-theme="dark"] .accent-swatch { background: var(--accent-dark); }
         margin-bottom: 0.5rem;
         font-weight: 500;
         line-height: 1.2;
-        color: var(--bs-heading-color);
+        color: var(--text-primary);
     }
 
     h1 {
@@ -311,12 +402,12 @@ html[data-bs-theme="dark"] .accent-swatch { background: var(--accent-dark); }
     }
 
     a {
-        color: var(--bs-link-color);
+        color: var(--accent);
         text-decoration: underline;
     }
 
     a:hover {
-        color: var(--bs-link-hover-color);
+        color: var(--accent-hover);
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -334,6 +425,16 @@ html[data-bs-theme="dark"] .accent-swatch { background: var(--accent-dark); }
 
 /* global scrollbar */
 
+@layer base {
+    * { scrollbar-width: thin; scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track); }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: var(--scrollbar-track); }
+    ::-webkit-scrollbar-thumb { background-color: var(--scrollbar-thumb); border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background-color: var(--scrollbar-thumb-hover); }
+    ::-webkit-scrollbar-thumb:active { background-color: var(--scrollbar-thumb-active); }
+    ::-webkit-scrollbar-corner { background: transparent; }
+}
+
 /* 1. Define defaults (Light Mode) */
 :root {
     /* Dark gray thumb for light backgrounds */
@@ -344,7 +445,6 @@ html[data-bs-theme="dark"] .accent-swatch { background: var(--accent-dark); }
 }
 
 /* 2. Override for Dark Mode */
-/* Bootstrap 5.3+ uses this attribute. If you use a different class, change this selector. */
 [data-bs-theme="dark"] {
     /* Light gray thumb for dark backgrounds */
     --scrollbar-thumb: rgba(255, 255, 255, 0.2);
