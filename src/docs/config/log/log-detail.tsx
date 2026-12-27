@@ -1,7 +1,7 @@
-import { useClipboard } from "@/component/v2/clipboard";
-import { Button } from "@/component/v2/button";
-import { DataListItem, DataSection } from "@/component/v2/datalist";
-import { Modal, ModalBody, ModalContent, ModalFooter, ModalHeader, ModalTitle } from "@/component/v2/modal";
+import { useClipboard } from "@/ui/clipboard";
+import { Button } from "@/ui/button";
+import { DataListItem, DataSection } from "@/ui/datalist";
+import { Modal, ModalBody, ModalContent, ModalFooter, ModalHeader, ModalTitle } from "@/ui/modal";
 import { clsx } from "clsx";
 import { Check, Copy } from "lucide-react";
 import { FC, useMemo } from "react";

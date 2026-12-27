@@ -9,13 +9,13 @@ import { createRecoveryBackup, deleteRecoveryBackup, getRecoveryBackups, retryRe
 import type { RecoveryBackup, RecoveryPolicy } from '@/api/backup';
 import { downloadRecoveryBackup, saveRecoveryMetadata } from '@/api/backup-download';
 import { useAsyncAction } from '@/hooks/use-editor-draft';
-import { Button } from '@/component/v2/button';
-import { Card, CardBody, CardHeader } from '@/component/v2/card';
-import { IconBox } from '@/component/v2/icon-box';
-import { SettingLabel } from '@/component/v2/setting-label';
-import { ConfirmModal } from '@/component/v2/confirm';
-import { Select, SettingInputVertical, SwitchCard } from '@/component/v2/forms';
-import { GlobalToastContext } from '@/component/v2/toast';
+import { Button } from '@/ui/button';
+import { Card, CardBody, CardHeader } from '@/ui/card';
+import { IconBox } from '@/ui/icon-box';
+import { SettingLabel } from '@/ui/setting-label';
+import { ConfirmModal } from '@/ui/confirm';
+import { Select, SettingInputVertical, SwitchCard } from '@/ui/forms';
+import { GlobalToastContext } from '@/ui/toast';
 
 export const defaultRecoveryPolicy: RecoveryPolicy = {
     enabled: false, target: 'local', recipient: '', intervalMinutes: 1440,

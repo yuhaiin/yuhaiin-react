@@ -1,10 +1,10 @@
 import { keys } from '@/api/keys';
 import { authScope } from '@/auth/session';
 import { addPasskey, listPasskeys, passkeySupported, removePasskey } from '@/auth/passkey';
-import { Button } from '@/component/v2/button';
-import { Card, CardBody, CardHeader } from '@/component/v2/card';
-import { Input } from '@/component/v2/input';
-import { confirmAction } from '@/component/v2/confirmation';
+import { Button } from '@/ui/button';
+import { Card, CardBody, CardHeader } from '@/ui/card';
+import { Input } from '@/ui/input';
+import { confirmAction } from '@/ui/confirmation';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import useSWR from 'swr';

@@ -1,9 +1,9 @@
 import { keys } from '@/api/keys';
 import { listNodes, type NodeGroup } from '@/api/nodes';
 import { nodeGroupName, type Node } from '@/contract/node';
-import { Button } from '@/component/v2/button';
-import { SettingSelectVertical } from '@/component/v2/forms';
-import { Input } from '@/component/v2/input';
+import { Button } from '@/ui/button';
+import { SettingSelectVertical } from '@/ui/forms';
+import { Input } from '@/ui/input';
 import { Check, ChevronLeft, ChevronRight, Search } from 'lucide-react';
 import clsx from 'clsx';
 import { useServerPageClamp } from '@/hooks/use-pagination';

@@ -6,7 +6,7 @@ import { Tokens } from './tokens';
 import { clearSession, establishSession } from '@/auth/session';
 import { setApiUrl } from '@/common/apiurl';
 vi.mock('react-i18next', () => ({ useTranslation: () => ({ t: (key: string) => key }) }));
-vi.mock('@/component/v2/confirmation', () => ({ confirmAction: vi.fn(async () => true) }));
+vi.mock('@/ui/confirmation', () => ({ confirmAction: vi.fn(async () => true) }));
 afterEach(() => { clearSession(); localStorage.clear(); vi.unstubAllGlobals(); });
 const setValue = (element: HTMLInputElement | HTMLTextAreaElement, value: string) => {
     const setter = Object.getOwnPropertyDescriptor(Object.getPrototypeOf(element), 'value')!.set!;

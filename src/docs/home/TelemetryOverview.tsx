@@ -3,7 +3,7 @@ import { createContext, useContext, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { AlertTriangle, Check, Copy } from "lucide-react";
 import type { TelemetryGroup, TelemetrySummary } from "@/contract/connection";
-import { useClipboard } from "@/component/v2/clipboard";
+import { useClipboard } from "@/ui/clipboard";
 import { formatBytes } from "@/common/format";
 
 type TelemetryItem = TelemetryGroup["items"][number];

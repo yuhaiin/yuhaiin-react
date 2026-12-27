@@ -1,9 +1,9 @@
-import { PageHeader } from '@/component/v2/page-header';
-import { DetailBack } from '@/component/v2/detail-back';
+import { PageHeader } from '@/ui/page-header';
+import { DetailBack } from '@/ui/detail-back';
 import { WorkspaceDetail, WorkspaceDirectory, WorkspaceLayout, WorkspaceSelectionMarker } from './workspace-layout';
-import { Button } from './v2/button';
-import { Input } from './v2/input';
-import { Modal, ModalBody, ModalContent, ModalFooter, ModalHeader, ModalTitle } from './v2/modal';
+import { Button } from '@/ui/button';
+import { Input } from '@/ui/input';
+import { Modal, ModalBody, ModalContent, ModalFooter, ModalHeader, ModalTitle } from '@/ui/modal';
 import { useWorkspaceNavigation } from '@/hooks/use-workspace-navigation';
 import clsx from 'clsx';
 import { ChevronLeft, ChevronRight, Plus, Search, Trash } from 'lucide-react';

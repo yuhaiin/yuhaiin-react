@@ -18,7 +18,7 @@ vi.mock('react-i18next', () => ({
     useTranslation: () => ({ t: (key: string, options?: { count?: number }) => options?.count === undefined ? key : `${key}:${options.count}` }),
 }));
 // The level picker is a Radix popover; a native select exercises the same handler.
-vi.mock('@/component/v2/select', async () => {
+vi.mock('@/ui/select', async () => {
     const { createElement } = await import('react');
     return {
         Select: ({ value, onValueChange, items }: { value: string; onValueChange: (value: string) => void; items: { value: string }[] }) =>

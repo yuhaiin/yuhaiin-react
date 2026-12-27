@@ -2,7 +2,7 @@ import { MatchTraceTree } from "./match-trace-view";
 import { ConnectionActions } from './connection-actions';
 import { resourceLink } from './actions';
 import { getConnectionMatchTrace } from "@/api/connections";
-import { DataListCustomItem, DataListItem, DataSection } from "@/component/v2/datalist";
+import { DataListCustomItem, DataListItem, DataSection } from "@/ui/datalist";
 import type { Connection, MatchHistoryEntry } from "@/contract/connection";
 import { clsx } from "clsx";
 import { Check, ChevronDown, ChevronRight, X } from "lucide-react";

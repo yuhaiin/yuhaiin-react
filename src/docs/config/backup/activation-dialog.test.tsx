@@ -3,7 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { afterEach, expect, it, vi } from 'vitest';
 import { activateRecoveryImport } from '@/api/backup-import';
 import type { RecoveryImport } from '@/api/backup-import';
-import { GlobalToastContext } from '@/component/v2/toast';
+import { GlobalToastContext } from '@/ui/toast';
 import { RecoveryActivationDialog } from './activation-dialog';
 
 vi.mock('react-i18next', () => ({ useTranslation: () => ({ t: (key: string) => key }) }));

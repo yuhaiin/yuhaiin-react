@@ -1,4 +1,4 @@
-import { cn } from "@/component/v2/styles";
+import { cn } from "@/ui/styles";
 import { ArrowDown, ArrowLeftRight, ArrowUp } from "lucide-react";
 import { memo } from "react";
 import { useTranslation } from "react-i18next";

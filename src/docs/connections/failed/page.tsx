@@ -1,20 +1,20 @@
 import { keys } from '@/api/keys';
-import { PageHeader } from '@/component/v2/page-header';
+import { PageHeader } from '@/ui/page-header';
 import { ConnectionActions } from '../connection-actions';
 import { useTranslation } from 'react-i18next';
 import { usePagination } from "@/hooks/use-pagination";
 
 import { getFailedHistory } from "@/api/connections"
-import { Button } from "@/component/v2/button"
-import { MainContainer } from "@/component/v2/card";
-import { DataListItem, DataSection } from "@/component/v2/datalist"
-import { HistoryList, HistoryListSkeleton, HistoryTitle, HistoryToolbar, formatHistoryTime, formatProtocolLabel, matchesHistorySearch, nextHistorySort, type HistoryColumn } from "@/component/v2/history-list"
-import { Modal, ModalBody, ModalContent, ModalFooter, ModalHeader, ModalTitle } from "@/component/v2/modal"
+import { Button } from "@/ui/button"
+import { MainContainer } from "@/ui/card";
+import { DataListItem, DataSection } from "@/ui/datalist"
+import { HistoryList, HistoryListSkeleton, HistoryTitle, HistoryToolbar, formatHistoryTime, formatProtocolLabel, matchesHistorySearch, nextHistorySort, type HistoryColumn } from "@/ui/history-list"
+import { Modal, ModalBody, ModalContent, ModalFooter, ModalHeader, ModalTitle } from "@/ui/modal"
 import type { FailedHistory as FailedHistoryItem } from "@/contract/connection"
 import { Bug } from "lucide-react"
 import { useMemo, useState } from "react"
 import useSWR from "swr"
-import Loading from "../../../component/v2/loading"
+import Loading from "@/ui/loading"
 
 export function sortFailedHistory(
     items: FailedHistoryItem[],

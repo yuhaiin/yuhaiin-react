@@ -1,6 +1,6 @@
-import { FormSection } from '@/component/v2/form-section';
+import { FormSection } from '@/ui/form-section';
 import { useTranslation } from 'react-i18next';
-import { SettingInputVertical, SwitchCard } from "@/component/v2/forms";
+import { SettingInputVertical, SwitchCard } from "@/ui/forms";
 import { Inbound, normalizeInbound } from "@/contract/inbound";
 import { FC } from "react";
 import { UserAuthentication } from "./authentication";

@@ -1,5 +1,5 @@
 import dynamic from '@/component/AsyncComponent';
-import Loading from '@/component/v2/loading';
+import Loading from '@/ui/loading';
 import type { ComponentType } from 'react';
 
 const loading = Loading;

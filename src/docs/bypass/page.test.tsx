@@ -1,11 +1,11 @@
 import { authorizeTest, resetTestAuth } from '@/test/auth';
-import { confirmAction } from '@/component/v2/confirmation';
+import { confirmAction } from '@/ui/confirmation';
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { SWRConfig } from 'swr';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { createDefaultRuleDraft, type RuleDraft } from '@/contract/route';
-import { GlobalToastContext } from '@/component/v2/toast';
+import { GlobalToastContext } from '@/ui/toast';
 import BypassComponent from './page';
 
 const api = vi.hoisted(() => ({
@@ -171,6 +171,6 @@ it('preserves the open draft while another directory page is loading', async () 
     expect(api.getRule).toHaveBeenCalledTimes(1);
 });
 
-vi.mock('@/component/v2/confirmation', () => ({ confirmAction: vi.fn(async () => true) }));
+vi.mock('@/ui/confirmation', () => ({ confirmAction: vi.fn(async () => true) }));
 
 afterEach(resetTestAuth);

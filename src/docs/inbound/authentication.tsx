@@ -1,12 +1,12 @@
 import { keys } from '@/api/keys';
 import { authScope } from '@/auth/session';
-import { MultiSelectChips } from '@/component/v2/multi-select';
+import { MultiSelectChips } from '@/ui/multi-select';
 import { authAPI, type User } from '@/auth/api';
 import { useSession } from '@/auth/context';
 import type { Inbound } from '@/contract/inbound';
-import { SwitchCard } from '@/component/v2/forms';
-import { FormSection } from '@/component/v2/form-section';
-import { Select } from '@/component/v2/select';
+import { SwitchCard } from '@/ui/forms';
+import { FormSection } from '@/ui/form-section';
+import { Select } from '@/ui/select';
 import { useTranslation } from 'react-i18next';
 import useSWR from 'swr';
 

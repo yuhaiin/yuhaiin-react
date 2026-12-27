@@ -1,15 +1,15 @@
 import { ApiCacheBoundary } from '@/common/ApiCacheBoundary';
 import { useSession, SessionMonitor } from '@/auth/context';
 import { PagePermissions } from '@/auth/policy';
-import { ConfirmationHost } from '@/component/v2/confirmation';
+import { ConfirmationHost } from '@/ui/confirmation';
 import { useSmartAnimation } from "@/hooks/useSmartAnimation";
 import { ThemeProvider } from '@/common/ThemeProvider';
-import { GlobalToastProvider } from '@/component/v2/toast';
+import { GlobalToastProvider } from '@/ui/toast';
 import NavBarContainer from '@/docs/nav/NavBarContainer';
 import { useHashLocation } from '@/hooks/useHashLocation';
 import clsx from 'clsx';
 import { MotionConfig, motion, useReducedMotion } from 'motion/react';
-import { motionEase, motionTiming } from '@/component/v2/styles';
+import { motionEase, motionTiming } from '@/ui/styles';
 import { useMediaQuery } from '@/hooks/use-media-query';
 import { useNavigationSnapshot } from '@/hooks/navigation';
 import { useEffect, useMemo, useState } from 'react';

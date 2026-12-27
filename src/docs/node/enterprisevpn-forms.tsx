@@ -1,9 +1,9 @@
 import type { NodeProtocolConfig } from "@/contract/node";
 import { FC } from "react";
 import { useTranslation } from "react-i18next";
-import { SettingLabel } from "@/component/v2/setting-label";
-import { SettingInputVertical } from "@/component/v2/forms";
-import { Textarea } from "@/component/v2/input";
+import { SettingLabel } from "@/ui/setting-label";
+import { SettingInputVertical } from "@/ui/forms";
+import { Textarea } from "@/ui/input";
 import { BoolField, StringField, NumberField } from "./fields";
 
 type Props<T extends "ikev2" | "anyconnect" | "sstp" | "fortinet"> = {

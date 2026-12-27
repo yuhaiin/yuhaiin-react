@@ -8,7 +8,7 @@ import { ChangeReview, StageChangeButton, configurationDiff } from './configurat
 import { ConfigurationChanges } from '@/docs/security/configuration-changes';
 import type { ConfigurationChange } from '@/api/configuration-changes';
 vi.mock('react-i18next', () => { const t = (key: string) => key; return { useTranslation: () => ({ t }) }; });
-vi.mock('@/component/v2/confirmation', () => ({ confirmAction: vi.fn(async () => true) }));
+vi.mock('@/ui/confirmation', () => ({ confirmAction: vi.fn(async () => true) }));
 let root: Root | undefined; let host: HTMLDivElement | undefined;
 afterEach(() => { if (root) act(() => root!.unmount()); host?.remove(); root = undefined; host = undefined; clearSession(); localStorage.clear(); vi.unstubAllGlobals(); vi.restoreAllMocks(); });
 const change: ConfigurationChange = { store: 'identity', id: 'draft', kind: 'group', resourceId: 'finance', state: 'staged', origin: 'staged', createdBy: 'actor', committedBy: '', createdAt: 100, committedAt: 0, expiresAt: Date.now() + 10000, revision: '2', rollbackOf: '', activation: 'staged', diff: { before: { name: 'Old', members: ['alice'] }, after: { name: 'Finance', members: ['alice', 'bob'] } } };

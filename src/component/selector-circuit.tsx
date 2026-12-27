@@ -1,6 +1,6 @@
 import type { Go } from '@/api/generated-contracts';
-import { SettingInputVertical } from './v2/forms';
-import SwitchComponent from './v2/switch';
+import { SettingInputVertical } from '@/ui/forms';
+import SwitchComponent from '@/ui/switch';
 import { useTranslation } from 'react-i18next';
 
 export function SelectorCircuitEditor({ value, recovery, cooldown, onChange }: {

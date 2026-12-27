@@ -1,31 +1,31 @@
 import { keys } from '@/api/keys';
 import { formatBytes } from "@/common/format";
-import { confirmAction } from '@/component/v2/confirmation';
+import { confirmAction } from '@/ui/confirmation';
 import { ProtectedUpdateDialog, UpdateRecoveryReadiness, UpdateOperationPanel, canInstallUpdate } from './protected-update';
 import { FrontendUpdatePanel } from './frontend-update';
 import { AndroidAppUpdate } from '@/docs/android/update/app-update';
 import { useAndroidPlatform } from '@/hooks/use-android-platform';
 import { createID } from '@/common/id';
 import { UpdateCompatibilityDetails } from './update-compatibility';
-import { PageHeader } from '@/component/v2/page-header';
+import { PageHeader } from '@/ui/page-header';
 import { useUpdateRecovery } from '@/hooks/use-update-recovery';
 import { usePermission } from '@/auth/context';
 import { useTranslation } from 'react-i18next';
 
 import { applyUpdate, checkUpdate, getUpdateHistory, rollbackUpdate, cancelUpdate } from "@/api/update";
 import { getInfo } from "@/api/settings";
-import { Card, CardBody, CardFooter, CardHeader, MainContainer } from '@/component/v2/card';
-import { IconBox, IconBoxRounded } from '@/component/v2/icon-box';
-import { ListItem } from '@/component/v2/list-item';
-import { SettingLabel } from '@/component/v2/setting-label';
-import { Button } from "@/component/v2/button";
-import { ToggleGroup, ToggleItem } from "@/component/v2/togglegroup";
-import { GlobalToastContext } from "@/component/v2/toast";
+import { Card, CardBody, CardFooter, CardHeader, MainContainer } from '@/ui/card';
+import { IconBox, IconBoxRounded } from '@/ui/icon-box';
+import { ListItem } from '@/ui/list-item';
+import { SettingLabel } from '@/ui/setting-label';
+import { Button } from "@/ui/button";
+import { ToggleGroup, ToggleItem } from "@/ui/togglegroup";
+import { GlobalToastContext } from "@/ui/toast";
 import type { UpdateChannel, UpdateCheck, UpdateHistoryEntry, UpdateConsent } from "@/contract/update";
 import { BadgeCheck, Calendar, Check, Code, Cpu, Download, ExternalLink, GitBranch, GitFork, Info, Laptop, Layers, LayoutGrid, RefreshCw, Rocket, Terminal, RotateCcw, History } from 'lucide-react';
 import React, { FC, useContext, useEffect, useState } from "react";
 import useSWR from "swr";
-import Loading, { Error } from "../../../component/v2/loading";
+import Loading, { Error } from "@/ui/loading";
 
 const updateChannelKey = "yuhaiin_update_channel";
 const updateChannels: Array<{ value: UpdateChannel; label: string }> = [

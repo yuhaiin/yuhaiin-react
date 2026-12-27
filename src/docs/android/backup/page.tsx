@@ -1,7 +1,7 @@
-import { confirmAction } from '@/component/v2/confirmation';
+import { confirmAction } from '@/ui/confirmation';
 import { exportAndroidBackup, previewAndroidBackup, restoreAndroidBackup, startDownload, type BackupPreview } from '@/api/android';
-import { Button } from '@/component/v2/button';
-import { Card, CardBody, CardHeader } from '@/component/v2/card';
+import { Button } from '@/ui/button';
+import { Card, CardBody, CardHeader } from '@/ui/card';
 import { useRef, useState, type FC } from 'react';
 import { useTranslation } from 'react-i18next';
 import { AndroidOnly, errorText } from '../AndroidOnly';

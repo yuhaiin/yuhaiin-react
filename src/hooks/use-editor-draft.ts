@@ -1,4 +1,4 @@
-import { confirmAction } from '@/component/v2/confirmation';
+import { confirmAction } from '@/ui/confirmation';
 import type { NavigationAttempt } from './navigation-guard';
 import { NAVIGATION_ATTEMPT } from './navigation-guard';
 import { useCallback, useEffect, useRef, useState, type SetStateAction } from 'react';

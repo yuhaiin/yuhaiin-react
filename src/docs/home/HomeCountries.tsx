@@ -1,7 +1,7 @@
 import { keys } from '@/api/keys';
 import { listGeoIPCountries } from "@/api/route";
-import { Card, CardBody, CardHeader } from "@/component/v2/card";
-import { IconBox } from "@/component/v2/icon-box";
+import { Card, CardBody, CardHeader } from "@/ui/card";
+import { IconBox } from "@/ui/icon-box";
 import type { TelemetrySummary } from "@/contract/connection";
 import { GeoSection } from "@/docs/connections/statistics/geo-section";
 import { telemetryCountries, type GeoDimension } from "@/docs/connections/statistics/model";

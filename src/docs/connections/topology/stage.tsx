@@ -1,7 +1,7 @@
 import { useMediaQuery } from "@/hooks/use-media-query";
 import { useTheme } from "@/common/ThemeProvider";
-import { cn } from "@/component/v2/styles";
-import { Tooltip } from "@/component/v2/tooltip";
+import { cn } from "@/ui/styles";
+import { Tooltip } from "@/ui/tooltip";
 import { Maximize, Minimize, Minus, Plus, RotateCcw, Scan } from "lucide-react";
 import { forwardRef, memo, useCallback, useEffect, useImperativeHandle, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";

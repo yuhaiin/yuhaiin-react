@@ -1,4 +1,4 @@
-import { Input } from '@/component/v2/input';
+import { Input } from '@/ui/input';
 import {
     fromMbps,
     toMbps,

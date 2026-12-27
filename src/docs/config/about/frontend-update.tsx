@@ -1,16 +1,16 @@
 import { keys } from '@/api/keys';
-import { confirmAction } from '@/component/v2/confirmation';
+import { confirmAction } from '@/ui/confirmation';
 import { useState, useContext } from 'react';
 import useSWR from 'swr';
 import { Download, RefreshCw, RotateCcw, PanelsTopLeft } from 'lucide-react';
 import { usePermission } from '@/auth/context';
 import { frontendStatus, frontendCheck, frontendApply, frontendRollback, type FrontendCheck } from '@/api/frontend';
-import { Card, CardBody, CardHeader } from '@/component/v2/card';
-import { IconBox } from '@/component/v2/icon-box';
-import { Button } from '@/component/v2/button';
-import { Badge } from '@/component/v2/badge';
-import { cn } from '@/component/v2/styles';
-import { GlobalToastContext } from '@/component/v2/toast';
+import { Card, CardBody, CardHeader } from '@/ui/card';
+import { IconBox } from '@/ui/icon-box';
+import { Button } from '@/ui/button';
+import { Badge } from '@/ui/badge';
+import { cn } from '@/ui/styles';
+import { GlobalToastContext } from '@/ui/toast';
 import { useTranslation } from 'react-i18next';
 
 function updateErrorMessage(error: unknown): string {

@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from 'react';
 import { navigationBlocker } from './navigation-guard';
-import { confirmAction } from '@/component/v2/confirmation';
+import { confirmAction } from '@/ui/confirmation';
 
 /**
  * One owner for the browser history of the hash router.

@@ -1,23 +1,23 @@
-import { PageHeader } from '@/component/v2/page-header';
+import { PageHeader } from '@/ui/page-header';
 import { AccentPicker } from '@/component/accent-picker';
 import { useSession } from '@/auth/context';
 
 import { useTheme } from '@/common/ThemeProvider';
 import type { ThemePreference } from '@/common/theme';
-import { Button } from '@/component/v2/button';
-import { Card, CardBody, CardHeader, MainContainer } from '@/component/v2/card';
-import { IconBox } from '@/component/v2/icon-box';
-import { SettingLabel } from '@/component/v2/setting-label';
-import { SettingInputVertical, SwitchCard } from "@/component/v2/forms";
-import { Input } from '@/component/v2/input';
-import { Select } from '@/component/v2/select';
+import { Button } from '@/ui/button';
+import { Card, CardBody, CardHeader, MainContainer } from '@/ui/card';
+import { IconBox } from '@/ui/icon-box';
+import { SettingLabel } from '@/ui/setting-label';
+import { SettingInputVertical, SwitchCard } from "@/ui/forms";
+import { Input } from '@/ui/input';
+import { Select } from '@/ui/select';
 import { useLanguage } from '@/i18n/LanguageProvider';
 import { languageOptions } from '@/i18n/languages';
 import clsx from 'clsx';
 import { ArrowLeft, Check, Gauge, Globe, Info, Languages, Link, MapPin, Network, Palette, Plus, Radio, Shield, Terminal, Trash } from 'lucide-react';
 import React, { useEffect, useMemo, useState } from "react";
 import { useTranslation } from 'react-i18next';
-import { useLocalStorage } from "usehooks-ts";
+import { useLocalStorage } from "@/hooks/use-local-storage";
 import {
     APIUrlDefault,
     APIUrlKey,

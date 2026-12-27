@@ -2,11 +2,11 @@ import { useContext, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { activateRecoveryImport } from '@/api/backup-import';
 import type { RecoveryImport } from '@/api/backup-import';
-import { Button } from '@/component/v2/button';
-import Switch from '@/component/v2/switch';
-import { Input } from '@/component/v2/input';
-import { Modal, ModalBody, ModalContent, ModalFooter, ModalHeader, ModalTitle } from '@/component/v2/modal';
-import { GlobalToastContext } from '@/component/v2/toast';
+import { Button } from '@/ui/button';
+import Switch from '@/ui/switch';
+import { Input } from '@/ui/input';
+import { Modal, ModalBody, ModalContent, ModalFooter, ModalHeader, ModalTitle } from '@/ui/modal';
+import { GlobalToastContext } from '@/ui/toast';
 
 export function RecoveryActivationDialog({ item, onClose, onAdmitted }: {
     item: RecoveryImport; onClose: () => void; onAdmitted: (uncertain: boolean) => void;

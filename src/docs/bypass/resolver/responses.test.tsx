@@ -2,7 +2,7 @@ import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { SWRConfig } from 'swr';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
-import { GlobalToastContext } from '@/component/v2/toast';
+import { GlobalToastContext } from '@/ui/toast';
 import { CustomResponses } from './responses';
 
 const api = vi.hoisted(() => ({ getResponseRules: vi.fn(), saveResponseRules: vi.fn(), listDNSQueryTypes: vi.fn() }));

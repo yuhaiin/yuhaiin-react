@@ -1,10 +1,10 @@
 import { keys } from '@/api/keys';
-import { PageHeader } from '@/component/v2/page-header';
+import { PageHeader } from '@/ui/page-header';
 
 import { getTelemetry } from "@/api/connections";
 import { activeNodes, selectedNodes } from "@/api/nodes";
-import { Card, CardBody, CardHeader, MainContainer } from "@/component/v2/card";
-import { IconBox } from "@/component/v2/icon-box";
+import { Card, CardBody, CardHeader, MainContainer } from "@/ui/card";
+import { IconBox } from "@/ui/icon-box";
 import type { Node } from "@/contract/node";
 import clsx from "clsx";
 import { Activity, Network } from "lucide-react";

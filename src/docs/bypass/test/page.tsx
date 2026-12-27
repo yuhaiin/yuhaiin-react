@@ -1,23 +1,23 @@
 import { keys } from '@/api/keys';
-import { PageHeader } from '@/component/v2/page-header';
+import { PageHeader } from '@/ui/page-header';
 import { useTranslation } from 'react-i18next';
 
 import { getGatewayConfig } from '@/api/gateway';
 import { testRule } from '@/api/route';
-import { Badge } from '@/component/v2/badge';
-import { Button } from '@/component/v2/button';
-import { Card, CardBody, CardHeader, MainContainer, SettingsBox } from '@/component/v2/card';
-import { IconBox } from '@/component/v2/icon-box';
-import { Input } from '@/component/v2/input';
-import { Spinner } from '@/component/v2/spinner';
-import { GlobalToastContext } from '@/component/v2/toast';
+import { Badge } from '@/ui/badge';
+import { Button } from '@/ui/button';
+import { Card, CardBody, CardHeader, MainContainer, SettingsBox } from '@/ui/card';
+import { IconBox } from '@/ui/icon-box';
+import { Input } from '@/ui/input';
+import { Spinner } from '@/ui/spinner';
+import { GlobalToastContext } from '@/ui/toast';
 import type { RuleTestResponse } from '@/contract/route';
 import { httpRuleTesterHref, routingTestQuery } from '@/docs/gateway/test-links';
 import { useHashSearch } from '@/hooks/useHashLocation';
 import { ArrowRight, CheckCircle2, Clipboard, ClipboardCheck, ClipboardList, GitBranch, Info, ListChecks, Network, Play, Tags, Terminal, XCircle } from 'lucide-react';
 import { type ElementType, type ReactNode, useCallback, useContext, useEffect, useState } from "react";
 import useSWR from 'swr';
-import { useClipboard } from "../../../component/v2/clipboard";
+import { useClipboard } from "@/ui/clipboard";
 
 function formatTestResponse(value: RuleTestResponse): string {
     return JSON.stringify(value, (_key, v) => {

@@ -8,7 +8,7 @@ import { getNodeStatuses } from '@/api/node-observability';
 import { TCPStackPanel } from './tcp-stack';
 
 vi.mock('react-i18next', () => ({ useTranslation: () => ({ t: (key: string, options?: { shown: number; total: number }) => options?.shown !== undefined ? `${key} (${options.shown} / ${options.total})` : key }) }));
-vi.mock('@/component/v2/button', () => ({ Button: ({ children, onClick, disabled }: React.ComponentProps<'button'>) => <button onClick={onClick} disabled={disabled}>{children}</button> }));
+vi.mock('@/ui/button', () => ({ Button: ({ children, onClick, disabled }: React.ComponentProps<'button'>) => <button onClick={onClick} disabled={disabled}>{children}</button> }));
 vi.mock('@/api/tools', () => ({ getTCPStackDiagnostics: async () => ({ startedAt: '2026-11-03T00:00:00Z', tcpStacks: [] }) }));
 vi.mock('@/api/connections', () => ({ getTotalFlow: vi.fn(), getConnections: vi.fn() }));
 vi.mock('@/api/inbounds', () => ({ listInboundStatuses: async () => [] }));

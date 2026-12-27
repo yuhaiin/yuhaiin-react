@@ -1,7 +1,7 @@
-import { Button } from '@/component/v2/button';
-import { SettingInputVertical, SwitchCard } from '@/component/v2/forms';
-import { Modal, ModalBody, ModalContent, ModalFooter, ModalHeader, ModalTitle } from '@/component/v2/modal';
-import { cn, ui } from '@/component/v2/styles';
+import { Button } from '@/ui/button';
+import { SettingInputVertical, SwitchCard } from '@/ui/forms';
+import { Modal, ModalBody, ModalContent, ModalFooter, ModalHeader, ModalTitle } from '@/ui/modal';
+import { cn, ui } from '@/ui/styles';
 import { matchError, targetError, type RouteRule, type SystemNetworkCapabilities, type SystemNetworkInterfaces } from '@/contract/system-network';
 import type { Go } from '@/api/generated-contracts';
 import { useState, type ReactNode } from 'react';

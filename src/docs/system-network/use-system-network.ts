@@ -4,7 +4,7 @@ import { blankSystemNetworkConfig, configHasErrors, type SystemNetworkConfig } f
 import { useAsyncAction, useCloseGuard, useEditorDraft } from '@/hooks/use-editor-draft';
 import { useState } from 'react';
 import useSWR from 'swr';
-import { useDebounceValue } from 'usehooks-ts';
+import { useDebouncedValue } from '@/hooks/use-debounced-value';
 
 /**
  * The saved configuration is edited as one draft and applied with one save.
@@ -43,7 +43,7 @@ export function useSystemNetwork() {
         setSaved('');
     };
     // The preview shows route counts and shadowing for the draft as typed.
-    const [debounced] = useDebounceValue(draft, 400);
+    const debounced = useDebouncedValue(draft, 400);
     const preview = useSWR(invalid ? null : keys.systemNetwork.preview(JSON.stringify(debounced.routes)),
         () => previewSystemNetwork({ ...debounced, forwarding: { ipv4: false, ipv6: false, rules: [] } }), { revalidateOnFocus: false, keepPreviousData: true });
     return { config, status, interfaces, preview: preview.data, draft, dirty, saving, saved, failure, invalid, patch, save, discard };

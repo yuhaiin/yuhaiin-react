@@ -1,10 +1,10 @@
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/component/v2/accordion";
-import { Button } from "@/component/v2/button";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/ui/accordion";
+import { Button } from "@/ui/button";
 import type { NodeProtocol, NodeProtocolType } from "@/contract/node";
 import { createDefaultProtocol, normalizeProtocol } from "@/contract/node";
 import { ArrowDown, ArrowUp, ChevronRight, Plus, Replace, Trash } from "lucide-react";
-import { confirmAction } from "@/component/v2/confirmation";
-import { Dropdown, DropdownContent, DropdownItem, DropdownLabel, DropdownTrigger } from "@/component/v2/dropdown";
+import { confirmAction } from "@/ui/confirmation";
+import { Dropdown, DropdownContent, DropdownItem, DropdownLabel, DropdownTrigger } from "@/ui/dropdown";
 import { protocolGroupOrder, protocolsByGroup, useProtocolLabels } from "./protocol-catalog";
 import { FC, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";

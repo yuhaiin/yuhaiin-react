@@ -6,7 +6,7 @@ import { Groups } from './groups';
 import { clearSession, establishSession } from '@/auth/session';
 import { setApiUrl } from '@/common/apiurl';
 vi.mock('react-i18next', () => { const t = (key: string) => key; return { useTranslation: () => ({ t }) }; });
-vi.mock('@/component/v2/confirmation', () => ({ confirmAction: vi.fn(async () => true) }));
+vi.mock('@/ui/confirmation', () => ({ confirmAction: vi.fn(async () => true) }));
 afterEach(() => { clearSession(); localStorage.clear(); vi.unstubAllGlobals(); });
 it('edits membership and preserves the group revision, then deletes with the current revision', async () => {
     setApiUrl('https://controller.example');

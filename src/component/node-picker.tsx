@@ -3,7 +3,7 @@ import { ArrowDown, ArrowUp, Plus, X } from 'lucide-react';
 import { getNode } from '@/api/nodes';
 import { nodeGroupName } from '@/contract/node';
 import { NodeSelectionDialog } from './node-select';
-import { Button } from '@/component/v2/button';
+import { Button } from '@/ui/button';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import useSWR, { useSWRConfig } from 'swr';

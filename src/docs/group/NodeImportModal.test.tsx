@@ -9,7 +9,7 @@ import NodeImportModal from './NodeImportModal';
 const api = vi.hoisted(() => ({ preview: vi.fn(), commit: vi.fn(), create: vi.fn(), use: vi.fn() }));
 vi.mock('@/api/nodes', () => ({ previewNodeImport: api.preview, commitNodeImport: api.commit, createNode: api.create, useNode: api.use }));
 vi.mock('react-i18next', () => ({ useTranslation: () => ({ t: (key: string) => key }) }));
-vi.mock('@/component/v2/forms', () => ({
+vi.mock('@/ui/forms', () => ({
     SettingInputVertical: ({ label, value, onChange }: { label: string; value: string; onChange: (value: string) => void }) => <input aria-label={label} value={value} onChange={event => onChange(event.target.value)} />,
     SettingSelectVertical: ({ label, value, values, onChange }: { label: string; value: string; values: [string, string][]; onChange: (value: string) => void }) => <select aria-label={label} value={value} onChange={event => onChange(event.target.value)}>{values.map(([label, value]) => <option key={value} value={value}>{label}</option>)}</select>,
 }));

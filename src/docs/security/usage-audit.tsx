@@ -1,8 +1,8 @@
 import { keys } from '@/api/keys';
 import { authScope } from '@/auth/session';
-import { Button } from '@/component/v2/button';
-import { Input } from '@/component/v2/input';
-import { Select } from '@/component/v2/select';
+import { Button } from '@/ui/button';
+import { Input } from '@/ui/input';
+import { Select } from '@/ui/select';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import useSWR from 'swr';

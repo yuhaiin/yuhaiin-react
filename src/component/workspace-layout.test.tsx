@@ -1,7 +1,7 @@
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
-import Loading from './v2/loading';
+import Loading from '@/ui/loading';
 import { WorkspaceDetail, WorkspaceDirectory } from './workspace-layout';
 
 vi.mock('react-i18next', () => ({ useTranslation: () => ({ t: (key: string) => key }) }));

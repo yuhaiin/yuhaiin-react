@@ -1,6 +1,6 @@
 import { keys } from '@/api/keys';
 import { SecretValues } from "@/component/secret-values";
-import { PageHeader } from '@/component/v2/page-header';
+import { PageHeader } from '@/ui/page-header';
 import { ChartColumn } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -8,9 +8,9 @@ import useSWR from "swr";
 import {
   getGatewayConfig, getGatewaySecrets, gatewayStatus, saveGatewayConfig, refreshGatewayFilter,
 } from "@/api/gateway";
-import { Button } from "@/component/v2/button";
-import { MainContainer } from "@/component/v2/card";
-import Loading from "@/component/v2/loading";
+import { Button } from "@/ui/button";
+import { MainContainer } from "@/ui/card";
+import Loading from "@/ui/loading";
 import type { Config } from "@/contract/gateway";
 import { errorMessage } from "@/common/error";
 import { useCloseGuard } from "@/hooks/use-editor-draft";

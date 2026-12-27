@@ -4,9 +4,9 @@ import { Dialog as DialogPrimitive } from "radix-ui";
 import { clsx } from "clsx";
 import { AnimatePresence, motion, useDragControls, useReducedMotion, type DragControls, type PanInfo } from 'motion/react';
 import * as React from "react";
-import { useLastClickPosition } from "../../hooks/use-last-click";
-import { useMediaQuery } from "../../hooks/use-media-query";
-import { useHistoryLayer } from "../../hooks/use-history-layer";
+import { useLastClickPosition } from "@/hooks/use-last-click";
+import { useMediaQuery } from "@/hooks/use-media-query";
+import { useHistoryLayer } from "@/hooks/use-history-layer";
 import { cn, motionEase, motionTiming, ui } from "./styles";
 
 // --- Context ---

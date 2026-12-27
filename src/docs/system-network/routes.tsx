@@ -1,11 +1,11 @@
 import { keys } from '@/api/keys';
 import { getSystemNetworkRoutes } from '@/api/system-network';
-import { Badge } from '@/component/v2/badge';
-import { Button } from '@/component/v2/button';
-import { Card, CardBody, CardHeader } from '@/component/v2/card';
-import { FilterSearch } from '@/component/v2/filter-search';
-import Switch from '@/component/v2/switch';
-import { cn, ui } from '@/component/v2/styles';
+import { Badge } from '@/ui/badge';
+import { Button } from '@/ui/button';
+import { Card, CardBody, CardHeader } from '@/ui/card';
+import { FilterSearch } from '@/ui/filter-search';
+import Switch from '@/ui/switch';
+import { cn, ui } from '@/ui/styles';
 import type { SystemRouteEntry, SystemRoutes } from '@/contract/system-network';
 import type { TFunction } from 'i18next';
 import { RefreshCw } from 'lucide-react';

@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { SettingInputVertical } from "@/component/v2/forms";
+import { SettingInputVertical } from "@/ui/forms";
 import { createDefaultNetwork, Inbound, InboundNetwork, normalizeInbound } from "@/contract/inbound";
 import { FC } from "react";
 import { ServerTLSConfigEditor } from "./certificate-editor";

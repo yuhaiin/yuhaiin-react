@@ -6,7 +6,7 @@ import {
   testGateway,
 } from "@/api/gateway";
 import type { Go } from "@/api/generated-contracts";
-import { Button } from "@/component/v2/button";
+import { Button } from "@/ui/button";
 import type { Config, Headers } from "@/contract/gateway";
 import { errorMessage } from "@/common/error";
 import { Choice, HeaderEditor, TextField } from "./fields";

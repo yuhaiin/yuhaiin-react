@@ -1,7 +1,7 @@
 import type { DNSHistoryRecord } from "@/api/dns-history";
 import type { Connection } from "@/contract/connection";
-import { Badge } from "@/component/v2/badge";
-import { cn } from "@/component/v2/styles";
+import { Badge } from "@/ui/badge";
+import { cn } from "@/ui/styles";
 import { ArrowDown, ArrowRight, ArrowUp, ExternalLink, X } from "lucide-react";
 import { useMemo, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";

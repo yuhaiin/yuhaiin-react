@@ -1,7 +1,7 @@
-import { FormSection } from '@/component/v2/form-section';
+import { FormSection } from '@/ui/form-section';
 import { useTranslation } from 'react-i18next';
-import { Button } from "@/component/v2/button";
-import { SettingInputVertical, SettingSelectVertical, SwitchCard } from "@/component/v2/forms";
+import { Button } from "@/ui/button";
+import { SettingInputVertical, SettingSelectVertical, SwitchCard } from "@/ui/forms";
 import { TLSAutoTransport } from "@/contract/inbound";
 import { Plus, Trash } from "lucide-react";
 import { FC, useState } from "react";

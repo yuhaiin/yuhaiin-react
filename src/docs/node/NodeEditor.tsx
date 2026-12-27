@@ -2,7 +2,7 @@ import { LANLinkRuntimeInfo } from "@/component/lan-link-form";
 import { GlobalProtectRuntimeInfo } from "./globalprotect-forms";
 import { L2TPRuntimeInfo } from "./l2tp-forms";
 import { OpenVPNRuntimeInfo } from "./openvpn-forms";
-import { SettingInputVertical, SettingSelectVertical, SwitchCard } from "@/component/v2/forms";
+import { SettingInputVertical, SettingSelectVertical, SwitchCard } from "@/ui/forms";
 import type { Node, NodeIPVersion, NodeProtocol, NodeProtocolType } from "@/contract/node";
 import { FC } from "react";
 import { useTranslation } from "react-i18next";

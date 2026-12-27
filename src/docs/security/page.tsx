@@ -1,10 +1,10 @@
-import { PageHeader } from '@/component/v2/page-header';
+import { PageHeader } from '@/ui/page-header';
 import { authAPI, logout, type Issued } from '@/auth/api';
 import { useSession } from '@/auth/context';
 import { clearSession, setPendingEnrollment } from '@/auth/session';
-import { Button } from '@/component/v2/button';
-import { Card, CardBody, MainContainer } from '@/component/v2/card';
-import { confirmAction } from '@/component/v2/confirmation';
+import { Button } from '@/ui/button';
+import { Card, CardBody, MainContainer } from '@/ui/card';
+import { confirmAction } from '@/ui/confirmation';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Sessions } from './sessions';

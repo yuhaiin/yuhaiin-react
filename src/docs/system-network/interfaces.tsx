@@ -1,7 +1,7 @@
-import { Badge } from '@/component/v2/badge';
-import { Button } from '@/component/v2/button';
-import { Card, CardBody, CardHeader } from '@/component/v2/card';
-import { cn, ui } from '@/component/v2/styles';
+import { Badge } from '@/ui/badge';
+import { Button } from '@/ui/button';
+import { Card, CardBody, CardHeader } from '@/ui/card';
+import { cn, ui } from '@/ui/styles';
 import type { SystemNetworkInterfaces } from '@/contract/system-network';
 import { RefreshCw } from 'lucide-react';
 import { useTranslation } from 'react-i18next';

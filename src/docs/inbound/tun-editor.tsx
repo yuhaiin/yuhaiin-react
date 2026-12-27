@@ -1,9 +1,9 @@
 import { numberValue } from "@/common/number";
 import { TCPSettingsEditor } from '@/component/tcp-settings';
-import { FormSection } from '@/component/v2/form-section';
+import { FormSection } from '@/ui/form-section';
 import { useTranslation } from 'react-i18next';
-import { SettingInputVertical, SettingSelectVertical, SwitchCard } from "@/component/v2/forms";
-import { InputList } from "@/component/v2/listeditor";
+import { SettingInputVertical, SettingSelectVertical, SwitchCard } from "@/ui/forms";
+import { InputList } from "@/ui/listeditor";
 import { InboundProtocol } from "@/contract/inbound";
 import { Info } from "lucide-react";
 import { FC } from "react";

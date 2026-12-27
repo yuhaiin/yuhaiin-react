@@ -1,18 +1,18 @@
 import { keys } from '@/api/keys';
-import { PageHeader } from '@/component/v2/page-header';
+import { PageHeader } from '@/ui/page-header';
 import { useTranslation } from 'react-i18next';
 
 import { getLicenses } from "@/api/tools";
-import { Badge } from "@/component/v2/badge";
-import { Card, CardBody, CardHeader, MainContainer } from '@/component/v2/card';
-import { IconBox } from '@/component/v2/icon-box';
-import { ListItem } from '@/component/v2/list-item';
-import { ToggleGroup, ToggleItem } from "@/component/v2/togglegroup";
+import { Badge } from "@/ui/badge";
+import { Card, CardBody, CardHeader, MainContainer } from '@/ui/card';
+import { IconBox } from '@/ui/icon-box';
+import { ListItem } from '@/ui/list-item';
+import { ToggleGroup, ToggleItem } from "@/ui/togglegroup";
 import type { License } from "@/contract/tools";
 import { FileText, Heart, Link, ShieldCheck } from "lucide-react";
 import { FC, useState } from "react";
 import useSWR from "swr";
-import Loading, { Error } from "../../../component/v2/loading";
+import Loading, { Error } from "@/ui/loading";
 
 const LicenseItem: FC<{ item: License, index: number }> = ({ item, index }) => {
     const { t: uiT } = useTranslation('ui');

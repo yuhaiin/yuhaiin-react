@@ -3,10 +3,10 @@
 import { useTranslation } from 'react-i18next';
 import { InboundRuntimeEvent, InboundRuntimeState, InboundRuntimeStatus } from "@/api/inbounds";
 
-import { Badge } from "@/component/v2/badge";
-import { Button } from "@/component/v2/button";
+import { Badge } from "@/ui/badge";
+import { Button } from "@/ui/button";
 
-import { Spinner } from "@/component/v2/spinner";
+import { Spinner } from "@/ui/spinner";
 
 import { Activity, CircleAlert, CircleCheck, RefreshCw } from "lucide-react";
 import { FC } from "react";

@@ -3,8 +3,8 @@ import { useSecretField } from "@/auth/secret-fields";
 import { useTranslation } from "react-i18next";
 
 
-import { SettingLabel } from "@/component/v2/setting-label";
-import { SettingInputVertical, SwitchCard } from "@/component/v2/forms";
+import { SettingLabel } from "@/ui/setting-label";
+import { SettingInputVertical, SwitchCard } from "@/ui/forms";
 
 import { FC, ReactNode, useId, useState } from "react";
 

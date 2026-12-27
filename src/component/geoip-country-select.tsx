@@ -1,8 +1,8 @@
 import { keys } from '@/api/keys';
 import { listGeoIPCountries } from '@/api/route';
-import { Button } from './v2/button';
-import { Input } from './v2/input';
-import { Modal, ModalBody, ModalContent, ModalFooter, ModalHeader, ModalTitle } from './v2/modal';
+import { Button } from '@/ui/button';
+import { Input } from '@/ui/input';
+import { Modal, ModalBody, ModalContent, ModalFooter, ModalHeader, ModalTitle } from '@/ui/modal';
 import { Check, ChevronDown, Globe2, Search, X } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';

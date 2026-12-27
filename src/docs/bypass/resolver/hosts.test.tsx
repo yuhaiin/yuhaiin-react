@@ -1,5 +1,5 @@
 import { authorizeTest, resetTestAuth } from '@/test/auth';
-import { confirmAction } from '@/component/v2/confirmation';
+import { confirmAction } from '@/ui/confirmation';
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { SWRConfig } from 'swr';
@@ -66,6 +66,6 @@ it('refetches the last valid server page after its only entry is removed', async
     expect(host.querySelectorAll('li')).toHaveLength(20);
 });
 
-vi.mock('@/component/v2/confirmation', () => ({ confirmAction: vi.fn(async () => true) }));
+vi.mock('@/ui/confirmation', () => ({ confirmAction: vi.fn(async () => true) }));
 
 afterEach(resetTestAuth);

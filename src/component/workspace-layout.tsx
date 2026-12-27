@@ -4,7 +4,7 @@ import { useNavigationSnapshot } from '@/hooks/navigation';
 import { animate, LayoutGroup, motion } from 'motion/react';
 import { useMediaQuery } from '@/hooks/use-media-query';
 import { expectScrollRestore } from '@/hooks/use-scroll-collapse';
-import { motionEase, motionTiming } from './v2/styles';
+import { motionEase, motionTiming } from '@/ui/styles';
 
 /**
  * Shared shell for list/detail configuration pages. Keeps both workspaces aligned.
