@@ -1,3 +1,4 @@
+import { keys } from '@/api/keys';
 import { authAPI } from '@/auth/api';
 import { authScope } from '@/auth/session';
 import { Button } from '@/component/v2/button';
@@ -9,7 +10,7 @@ import { type UsageOptions } from './usage-api';
 
 export function UsageRetention() {
     const { t } = useTranslation('auth');
-    const { data, error, mutate } = useSWR([authScope(), 'usage-retention'], () => authAPI<UsageOptions>('GET', '/usage/settings'));
+    const { data, error, mutate } = useSWR(keys.auth.usageRetention(authScope()), () => authAPI<UsageOptions>('GET', '/usage/settings'));
     return <details className="space-y-3"><summary className="cursor-pointer text-sm font-medium">{t('usage.retention')}</summary>
         <p className="text-sm text-ui-muted">{t('usage.retentionHint')}</p>
         {error && <p role="alert" className="text-sm text-ui-danger">{t('usage.loadFailed')}</p>}

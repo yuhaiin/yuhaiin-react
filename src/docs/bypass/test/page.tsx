@@ -1,3 +1,4 @@
+import { keys } from '@/api/keys';
 import { PageHeader } from '@/component/v2/page-header';
 import { useTranslation } from 'react-i18next';
 
@@ -5,7 +6,8 @@ import { getGatewayConfig } from '@/api/gateway';
 import { testRule } from '@/api/route';
 import { Badge } from '@/component/v2/badge';
 import { Button } from '@/component/v2/button';
-import { Card, CardBody, CardHeader, IconBox, MainContainer, SettingsBox } from '@/component/v2/card';
+import { Card, CardBody, CardHeader, MainContainer, SettingsBox } from '@/component/v2/card';
+import { IconBox } from '@/component/v2/icon-box';
 import { Input } from '@/component/v2/input';
 import { Spinner } from '@/component/v2/spinner';
 import { GlobalToastContext } from '@/component/v2/toast';
@@ -66,7 +68,7 @@ function ChipList({ items, empty }: { items: string[]; empty: string }) {
 /** Traffic routed to an HTTP Gateway: point to the HTTP rule tester for the next step. */
 function GatewayHandoff({ gatewayId, input }: { gatewayId: string; input: string }) {
     const { t: uiT } = useTranslation('ui');
-    const { data } = useSWR("/api/v2/gateway/config", getGatewayConfig, { revalidateOnFocus: false });
+    const { data } = useSWR(keys.gateway.config, getGatewayConfig, { revalidateOnFocus: false });
     const name = data?.gateways.find((g) => g.id === gatewayId)?.name || gatewayId;
 
     return (

@@ -1,6 +1,7 @@
 import { useTheme } from "@/common/ThemeProvider";
 import { chartPalette } from "@/docs/home/chart-palette";
-import { formatBytes, formatTrafficTicks } from "@/docs/home/format";
+import { formatBytes } from "@/common/format";
+import { formatTrafficTicks } from "@/docs/home/format";
 import {
   BarElement, CategoryScale, Chart as ChartJS, Filler, LinearScale, LineElement, PointElement, Tooltip,
   type ChartOptions, type TooltipItem,

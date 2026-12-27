@@ -1,3 +1,4 @@
+import { keys } from '@/api/keys';
 import { StageChangeButton } from "@/component/configuration-change";
 import { PageHeader } from '@/component/v2/page-header';
 import { useHashSearch } from "@/hooks/useHashLocation";
@@ -19,7 +20,9 @@ import { listInbounds } from "@/api/inbounds";
 import { listResolvers } from "@/api/resolvers";
 import { applyRouteChanges, changeRulePriority, getRouteActivationStatus, getRouteConfig, listRouteLists, listRules, saveRouteConfig } from "@/api/route";
 import { Button } from "@/component/v2/button";
-import { FilterSearch, MainContainer, SettingLabel } from "@/component/v2/card";
+import { FilterSearch } from "@/component/v2/filter-search";
+import { MainContainer } from "@/component/v2/card";
+import { SettingLabel } from "@/component/v2/setting-label";
 import { SettingSelectVertical, SwitchCard } from "@/component/v2/forms";
 
 import Loading from "@/component/v2/loading";
@@ -50,7 +53,7 @@ function BypassComponent() {
     // A connection's "create rule" link (`?match=&value=`) opens a prefilled draft.
     const linkedDraft = useMemo(() => connectionRuleDraft(search), [search]);
     const { data: activation, mutate: mutateActivation } = useSWR(
-        "/api/v2/route/activation",
+        keys.route.activation,
         getRouteActivationStatus,
         {
             revalidateOnFocus: false,
@@ -58,7 +61,7 @@ function BypassComponent() {
         },
     );
     const { data, error, isValidating, mutate } = useSWR(
-        ["/api/v2/route/rules", page, query],
+        keys.route.rules({ page, pageSize: PAGE_SIZE, query }),
         () => listRules({ page, pageSize: PAGE_SIZE, query }),
         { revalidateOnFocus: false, keepPreviousData: true },
     );
@@ -78,23 +81,23 @@ function BypassComponent() {
     };
     const needEditorOptions = creating || editing !== null;
     const { data: listsData } = useSWR(
-        needEditorOptions ? "/api/v2/route/lists/options" : null,
+        needEditorOptions ? keys.route.listOptions : null,
         () => collectPages(listRouteLists),
         { revalidateOnFocus: false },
     );
     const { data: inboundsData } = useSWR(
-        needEditorOptions ? "/api/v2/inbounds/options" : null,
+        needEditorOptions ? keys.inbounds.options : null,
         () => collectPages(listInbounds),
         { revalidateOnFocus: false },
     );
     const { data: resolversData } = useSWR(
-        "/api/v2/resolvers/options",
+        keys.resolvers.options,
         () => collectPages(listResolvers),
         { revalidateOnFocus: false },
     );
 
-    const { data: selectors } = useSWR('/api/v2/outbound/selectors', listSelectors);
-    const { data: gateways } = useSWR(data?.items.some(item => item.mode === 'gateway') ? '/api/v2/gateway/config' : null, getGatewayConfig, { revalidateOnFocus: false });
+    const { data: selectors } = useSWR(keys.selectors.list, listSelectors);
+    const { data: gateways } = useSWR(data?.items.some(item => item.mode === 'gateway') ? keys.gateway.config : null, getGatewayConfig, { revalidateOnFocus: false });
     const destinations = Object.fromEntries([...(selectors?.items ?? []).map(selector => [`selector:${selector.id}`, selector.name]), ...(gateways?.gateways ?? []).map(g => [`gateway:${g.id}`, g.name])]);
 
     const editorOptions = useMemo<RuleEditorOptions>(() => ({
@@ -199,11 +202,11 @@ function RouteConfigCard({ onSaved, destinations }: { onSaved: () => void; desti
     const { t } = useTranslation('routing');
 
     const ctx = useContext(GlobalToastContext);
-    const { data: server, error, isLoading, mutate } = useSWR("/api/v2/route/config", getRouteConfig, { revalidateOnFocus: false });
+    const { data: server, error, isLoading, mutate } = useSWR(keys.route.config, getRouteConfig, { revalidateOnFocus: false });
 
     const { value: data, setValue: setDraft, commit, dirty } = useEditorDraft("getRouteConfig", server, () => undefined);
     const nodeId = data?.defaultTarget?.type === 'node' ? data.defaultTarget.id : undefined;
-    const { data: node } = useSWR(nodeId ? ['/api/v2/nodes/detail', nodeId] : null, () => getNode(nodeId!), { revalidateOnFocus: false });
+    const { data: node } = useSWR(nodeId ? keys.nodes.detail(nodeId) : null, () => getNode(nodeId!), { revalidateOnFocus: false });
     const { pending: saving, run } = useAsyncAction(error => ctx.Error(String((error as { msg?: string })?.msg ?? error)));
     useCloseGuard(dirty, saving, () => undefined);
     const patch = (patchValue: Partial<NonNullable<typeof data>>) => setDraft(prev => prev ? { ...prev, ...patchValue } : prev);

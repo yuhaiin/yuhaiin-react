@@ -1,3 +1,5 @@
+import { keys } from '@/api/keys';
+import { errorMessage } from "@/common/error";
 import { getConnections, getConnectionStatistics, getFailedHistory, getTelemetry, getTotalFlow, resetConnectionStatistics } from "@/api/connections";
 import { listGeoIPCountries } from "@/api/route";
 import { Button } from "@/component/v2/button";
@@ -8,7 +10,7 @@ import { BarList, BucketHistogram, LineChart, StatTile, useStatsPalette } from "
 import { bucketPercentile, formatCount, formatDuration, formatMs, formatPercent, ratio } from "@/component/v2/stats/format";
 import { Select } from "@/component/v2/select";
 import { ToggleGroup, ToggleItem } from "@/component/v2/togglegroup";
-import { formatBytes } from "@/docs/home/format";
+import { formatBytes } from "@/common/format";
 import { ArrowLeftRight } from "lucide-react";
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -28,7 +30,6 @@ const ranges = [
 ] as const;
 type RangeKey = typeof ranges[number]["key"];
 
-const errorText = (error: unknown) => (error as { msg?: string })?.msg ?? String(error);
 const bytes = (value: number) => formatBytes(value, 1, " ");
 
 function RuntimeSection({ stats }: { stats: ConnectionStatistics }) {
@@ -113,7 +114,7 @@ function RankingSection({ telemetry, error, initial, summary }: {
       : bytes(item.download + item.upload),
   }));
   return <BarList title={t("rankingTitle", { dimension: t(`dimension.${dimension}`) })} items={items} summary={summary}
-    empty={error ? t("unavailable", { error: errorText(error) }) : t("noRanking")}
+    empty={error ? t("unavailable", { error: errorMessage(error) }) : t("noRanking")}
     formatValue={sort === "traffic" ? bytes : undefined}
     // Narrow cards wrap the sort toggle onto its own full-width row instead
     // of squeezing the dimension select.
@@ -142,15 +143,15 @@ export default function ConnectionStatisticsPage() {
   const duration = ranges.find((r) => r.key === range)!.durationMs;
   const telemetryRange = live ? 3_600_000 : duration;
 
-  const { data: stats, error: statsError, mutate: mutateStats } = useSWR("/api/v2/connections/statistics", getConnectionStatistics, { refreshInterval: 5000 });
-  const { data: connections } = useSWR(live ? "/api/v2/connections#statistics" : null, getConnections, { refreshInterval: 5000 });
-  const { data: flow } = useSWR(live ? "/api/v2/connections/total#statistics" : null, () => getTotalFlow(), { refreshInterval: 5000 });
-  const { data: telemetry, error: telemetryError } = useSWR(["/api/v2/connections/telemetry#statistics", telemetryRange], () => {
+  const { data: stats, error: statsError, mutate: mutateStats } = useSWR(keys.connections.statistics, getConnectionStatistics, { refreshInterval: 5000 });
+  const { data: connections } = useSWR(live ? keys.connections.polled : null, getConnections, { refreshInterval: 5000 });
+  const { data: flow } = useSWR(live ? keys.connections.total : null, () => getTotalFlow(), { refreshInterval: 5000 });
+  const { data: telemetry, error: telemetryError } = useSWR(keys.connections.telemetry(telemetryRange, 50), () => {
     const to = new Date();
     return getTelemetry(new Date(to.getTime() - telemetryRange), to, 50);
   }, { refreshInterval: 30000, revalidateOnFocus: false });
-  const { data: failed } = useSWR("/api/v2/connections/failed-history#statistics", getFailedHistory, { refreshInterval: 30000, revalidateOnFocus: false });
-  const { data: geoip } = useSWR("/api/v2/route/geoip/countries", listGeoIPCountries, { revalidateOnFocus: false, shouldRetryOnError: false });
+  const { data: failed } = useSWR(keys.connections.failed, getFailedHistory, { refreshInterval: 30000, revalidateOnFocus: false });
+  const { data: geoip } = useSWR(keys.route.geoipCountries, listGeoIPCountries, { revalidateOnFocus: false, shouldRetryOnError: false });
 
   const open = connections?.connections ?? [];
   const countries = live ? liveCountries(open, flow?.counters, side) : telemetryCountries(telemetry, side);
@@ -177,13 +178,13 @@ export default function ConnectionStatisticsPage() {
       await mutateStats();
       setResetOpen(false);
     } catch (error) {
-      setFailure(errorText(error));
+      setFailure(errorMessage(error));
     } finally {
       setResetPending(false);
     }
   };
 
-  if (statsError && !stats) return <Loading onRetry={() => void mutateStats()}>{errorText(statsError)}</Loading>;
+  if (statsError && !stats) return <Loading onRetry={() => void mutateStats()}>{errorMessage(statsError)}</Loading>;
   if (!stats) return <Loading />;
 
   return <MainContainer className="max-w-[1440px]">

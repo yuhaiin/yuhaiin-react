@@ -1,3 +1,5 @@
+import { keys } from '@/api/keys';
+import { useMediaQuery } from "@/hooks/use-media-query";
 import { closeConnections } from "@/api/connections";
 import { listDNSHistory } from "@/api/dns-history";
 import { usePermission } from "@/auth/context";
@@ -12,7 +14,8 @@ import { Power } from "lucide-react";
 import { useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import useSWR from "swr";
-import { ConnectionInfo, useFlow } from "../components";
+import { ConnectionInfo } from "../connection-info";
+import { useFlow } from "../flow";
 import { useConnectionStream } from "../v2/use-connection-stream";
 import { TopologyDetails } from "./details";
 import { buildDnsTopology } from "./dns";
@@ -31,18 +34,6 @@ const DNS_WINDOW = 5 * 60 * 1000;
 const DNS_LIMIT = 200;
 const DNS_GAP = 96;
 const DETAIL_WIDTH = 360;
-
-function useCompact() {
-    const [compact, setCompact] = useState(() => typeof window !== "undefined" && window.matchMedia?.("(max-width: 767px)").matches);
-    useEffect(() => {
-        const media = window.matchMedia("(max-width: 767px)");
-        const update = () => setCompact(media.matches);
-        update();
-        media.addEventListener("change", update);
-        return () => media.removeEventListener("change", update);
-    }, []);
-    return compact;
-}
 
 /** Trailing-edge throttle: the latest value, delivered at most once per interval. */
 function useThrottled<T>(value: T, interval: number): T {
@@ -71,7 +62,7 @@ function useDebounced<T>(value: T, delay: number): T {
 export default function NetworkTopologyPage() {
     const { t } = useTranslation(["topology", "ui"]);
     const toast = useContext(GlobalToastContext);
-    const compact = useCompact();
+    const compact = useMediaQuery("(max-width: 767px)");
     const stream = useConnectionStream();
     const canDns = usePermission("dns-history:read");
     const [frozen, setFrozen] = useState<{ connections: Record<string, Connection>; rates: Map<string, Rate> } | null>(null);
@@ -115,7 +106,7 @@ export default function NetworkTopologyPage() {
     useEffect(() => { pinned.current = model.pinned; }, [model]);
     const options = useMemo(() => filterOptions(connectionList, catalog), [connectionList, catalog]);
 
-    const { data: dnsData } = useSWR(canDns && dnsLayer && !paused ? "topology:dns-history" : null,
+    const { data: dnsData } = useSWR(canDns && dnsLayer && !paused ? keys.dnsHistory.recent : null,
         () => listDNSHistory({ from: Date.now() - DNS_WINDOW }, 1, DNS_LIMIT),
         { refreshInterval: 5000, revalidateOnFocus: false, keepPreviousData: true, shouldRetryOnError: false });
     const dnsRecords = useMemo(() => dnsData?.items ?? [], [dnsData]);

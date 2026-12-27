@@ -1,3 +1,4 @@
+import { keys } from '@/api/keys';
 import { authAPI, type User } from '@/auth/api';
 import { useSession } from '@/auth/context';
 import { authScope } from '@/auth/session';
@@ -28,8 +29,8 @@ function UsagePanel({ self, canReadAll, canManage }: { self: string; canReadAll:
     const [applied, setApplied] = useState(dates);
     const [rangeError, setRangeError] = useState(false);
     const scope = authScope();
-    const { data: users } = useSWR(canManage ? [scope, 'usage-users'] : null, () => authAPI<User[]>('GET', '/users'));
-    const { data: historical } = useSWR(canReadAll ? [scope, 'usage-owners'] : null, () => fetchUsage<string[]>('/owners', {}));
+    const { data: users } = useSWR(canManage ? keys.auth.users(scope) : null, () => authAPI<User[]>('GET', '/users'));
+    const { data: historical } = useSWR(canReadAll ? keys.auth.usageOwners(scope) : null, () => fetchUsage<string[]>('/owners', {}));
     const owners = [...new Set([self, ...(users?.map(user => user.id) ?? []), ...(historical ?? []).filter(Boolean), 'unattributed'])];
     return <Card>
         <CardHeader><h2 className="m-0 font-medium">{t('usage.title')}</h2></CardHeader>
@@ -58,7 +59,7 @@ function UsageOverview({ owner, preset, from, to }: { owner: string; preset: str
     const [group, setGroup] = useState<'nodes' | 'inbounds' | 'credentials' | 'protocols'>('nodes');
     const scope = authScope();
     const validRange = preset !== 'custom' || Boolean(from && to);
-    const { data, error, isLoading, mutate } = useSWR(validRange ? [scope, 'user-usage', owner, preset, from, to] : null,
+    const { data, error, isLoading, mutate } = useSWR(validRange ? keys.auth.usage(scope, owner, preset, from, to) : null,
         () => fetchUsage<UsageReport>('', { owner, ...usageRange(preset, from, to) }), { refreshInterval: 5000, keepPreviousData: false });
     const summary = data?.summary;
     return <div className="space-y-5">

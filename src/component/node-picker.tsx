@@ -1,3 +1,4 @@
+import { keys } from '@/api/keys';
 import { ArrowDown, ArrowUp, Plus, X } from 'lucide-react';
 import { getNode } from '@/api/nodes';
 import { nodeGroupName } from '@/contract/node';
@@ -15,7 +16,7 @@ export default function NodePicker({ value, onChange, disabled = false, excludeI
     const [startGroup, setStartGroup] = useState<string>();
     const { mutate } = useSWRConfig();
     const lastId = value[value.length - 1];
-    const { data: lastNode } = useSWR(lastId ? ['/api/v2/nodes/detail', lastId] : null, () => getNode(lastId!), { revalidateOnFocus: false });
+    const { data: lastNode } = useSWR(lastId ? keys.nodes.detail(lastId) : null, () => getNode(lastId!), { revalidateOnFocus: false });
     // Read when opening, so toggling nodes in the dialog does not move the list.
     const openDialog = () => {
         setStartGroup(lastNode && nodeGroupName(lastNode));
@@ -33,7 +34,7 @@ export default function NodePicker({ value, onChange, disabled = false, excludeI
         <NodeSelectionDialog open={open} label={t('chooseNode')} value="" preferredGroup={startGroup} multiple={value} excludeId={excludeId} enabledOnly={enabledOnly} disabled={disabled} onClose={() => setOpen(false)}
             onChange={node => {
                 if (node.id === excludeId) return;
-                void mutate(['/api/v2/nodes/detail', node.id], node, { revalidate: false });
+                void mutate(keys.nodes.detail(node.id), node, { revalidate: false });
                 onChange(value.includes(node.id) ? value.filter(id => id !== node.id) : [...value, node.id]);
             }} />
     </div>;
@@ -43,7 +44,7 @@ function SelectedNode({ id, index, disabled, last, onMove, onRemove }: {
     id: string; index: number; disabled: boolean; last: boolean; onMove: (direction: -1 | 1) => void; onRemove: () => void;
 }) {
     const { t } = useTranslation('routing');
-    const { data } = useSWR(['/api/v2/nodes/detail', id], () => getNode(id), { revalidateOnFocus: false });
+    const { data } = useSWR(keys.nodes.detail(id), () => getNode(id), { revalidateOnFocus: false });
     const name = data?.name || id;
     return <li className="flex min-h-11 max-w-full items-center gap-2 py-2 text-sm">
         <span className="w-5 shrink-0 text-xs tabular-nums text-ui-muted">{index + 1}</span><span className="min-w-0 flex-1 truncate" title={name}>{name}</span>

@@ -1,3 +1,4 @@
+import { keys } from '@/api/keys';
 import { RecoveryFailure } from './requirements';
 import { VerifyBackupDialog } from './verify-dialog';
 import { useContext, useEffect, useRef, useState } from 'react';
@@ -9,7 +10,9 @@ import type { RecoveryBackup, RecoveryPolicy } from '@/api/backup';
 import { downloadRecoveryBackup, saveRecoveryMetadata } from '@/api/backup-download';
 import { useAsyncAction } from '@/hooks/use-editor-draft';
 import { Button } from '@/component/v2/button';
-import { Card, CardBody, CardHeader, IconBox, SettingLabel } from '@/component/v2/card';
+import { Card, CardBody, CardHeader } from '@/component/v2/card';
+import { IconBox } from '@/component/v2/icon-box';
+import { SettingLabel } from '@/component/v2/setting-label';
 import { ConfirmModal } from '@/component/v2/confirm';
 import { Select, SettingInputVertical, SwitchCard } from '@/component/v2/forms';
 import { GlobalToastContext } from '@/component/v2/toast';
@@ -44,7 +47,7 @@ export function RecoveryBackupPanel({ policy, onChange, dirty, saving, onSave }:
         const text = error instanceof Error ? error.message : String((error as { msg?: string })?.msg ?? error);
         toast.Error(text === 'large_download_requires_streaming' ? t('recoveryBackup.largeDownload') : text);
     });
-    const { data, error, mutate } = useSWR('/api/v2/backup/recovery', getRecoveryBackups, {
+    const { data, error, mutate } = useSWR(keys.backup.recovery, getRecoveryBackups, {
         refreshInterval: current => waiting || current?.items.some(active) ? 3000 : 0,
         revalidateOnFocus: false,
         onSuccess: current => { if (!current.items.some(active)) setWaiting(false); },

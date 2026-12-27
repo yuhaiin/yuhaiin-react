@@ -1,3 +1,4 @@
+import { keys } from '@/api/keys';
 import { ui } from '@/component/v2/styles';
 import { formatBytes } from '@/common/format';
 import { getTrafficStatus } from '@/api/traffic-control';
@@ -101,7 +102,7 @@ export function TrafficControlDiagnostics() {
         data: status,
         error: statusError,
         mutate: refreshStatus,
-    } = useSWR('/api/v2/traffic-control/status', getTrafficStatus, {
+    } = useSWR(keys.trafficControl.status, getTrafficStatus, {
         refreshInterval: 5000,
     });
     return (

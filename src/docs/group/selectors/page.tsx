@@ -1,3 +1,4 @@
+import { keys } from '@/api/keys';
 import { getNode } from '@/api/nodes';
 import { listSelectors } from '@/api/selectors';
 import { MonitoringSettings } from '@/component/selector-monitoring';
@@ -13,7 +14,7 @@ import useSWR from 'swr';
 
 export default function SelectorsPage() {
     const { t } = useTranslation('routing');
-    const { data, error, isLoading, mutate } = useSWR('/api/v2/outbound/selectors', listSelectors);
+    const { data, error, isLoading, mutate } = useSWR(keys.selectors.list, listSelectors);
     const [query, setQuery] = useState('');
     const [editorState, setEditorState] = useState({ dirty: false, pending: false });
     const items = data?.items ?? [];
@@ -43,6 +44,6 @@ export default function SelectorsPage() {
 
 function SelectedNodeName({ id }: { id: string }) {
     const { t } = useTranslation('routing');
-    const { data } = useSWR(id ? ['/api/v2/nodes/detail', id] : null, () => getNode(id), { revalidateOnFocus: false });
+    const { data } = useSWR(id ? keys.nodes.detail(id) : null, () => getNode(id), { revalidateOnFocus: false });
     return <span className="min-w-0 truncate" title={data?.name ?? id}>{data?.name ?? t('unknownNode')}</span>;
 }

@@ -1,3 +1,4 @@
+import { keys } from '@/api/keys';
 import { listResolvers } from '@/api/resolvers';
 import { collectPages } from '@/api/paging';
 import { ResolverModal } from '@/component/resolver-editor';
@@ -10,7 +11,7 @@ import useSWR from 'swr';
 export function ResolverPicker({ value, onChange, label }: { value: string; label?: string; onChange: (id: string) => void }) {
     const { t } = useTranslation('routing');
     const [creating, setCreating] = useState(false);
-    const { data, error, mutate } = useSWR('/api/v2/resolvers/options', () => collectPages(listResolvers));
+    const { data, error, mutate } = useSWR(keys.resolvers.options, () => collectPages(listResolvers));
     const items = [{ value: '', label: t('automaticDNS') }, ...(data?.items ?? []).map(item => ({ value: item.id, label: item.name }))];
     if (value && !items.some(item => item.value === value)) items.push({ value, label: t('unavailableResolver') });
     return <div className="space-y-2">

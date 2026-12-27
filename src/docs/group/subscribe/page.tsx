@@ -1,3 +1,4 @@
+import { keys } from '@/api/keys';
 import { SecretValues } from "@/component/secret-values";
 import { isSecretPlaceholder } from "@/auth/secret-fields";
 import { getSubscriptionSecrets } from "@/api/subscriptions";
@@ -75,7 +76,7 @@ function SubscriptionEditor({ item, creating, onClose, onSaved, onDeleted, refre
 export default function Subscribe() {
     const { t } = useTranslation('routing');
     const { t: uiT } = useTranslation('ui');
-    const { data, error, isLoading, mutate } = useSWR('/api/v2/subscriptions', listSubscriptions, { revalidateOnFocus: false });
+    const { data, error, isLoading, mutate } = useSWR(keys.subscriptions, listSubscriptions, { revalidateOnFocus: false });
     const [query, setQuery] = useState('');
     const all = [...(data?.items ?? [])].sort((a, b) => a.name.localeCompare(b.name));
     const items = all.filter(item => `${item.name} ${subscriptionSource(item.url)} ${item.type}`.toLowerCase().includes(query.toLowerCase()));

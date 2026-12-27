@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { clearBusyLatency, isLatencyError, latencyResultValue, pruneBusyLatency, pruneLatencyMap } from "./page";
+import { clearBusyLatency, isLatencyError, latencyResultValue, pruneBusyLatency, pruneLatencyMap } from "./latency";
 
 describe("group latency state", () => {
     it("keeps failed latency results as errors instead of display text", () => {

@@ -1,8 +1,9 @@
+import { numberValue } from "@/common/number";
 import { useSecretField } from "@/auth/secret-fields";
 import { useTranslation } from "react-i18next";
 
 
-import { SettingLabel } from "@/component/v2/card";
+import { SettingLabel } from "@/component/v2/setting-label";
 import { SettingInputVertical, SwitchCard } from "@/component/v2/forms";
 
 import { FC, ReactNode, useId, useState } from "react";
@@ -11,15 +12,6 @@ function stringValue(value: unknown): string {
     if (typeof value === "string") return value;
     if (typeof value === "number" || typeof value === "boolean") return String(value);
     return "";
-}
-
-function numberValue(value: unknown): number {
-    if (typeof value === "number" && Number.isFinite(value)) return value;
-    if (typeof value === "string") {
-        const parsed = Number(value);
-        if (Number.isFinite(parsed)) return parsed;
-    }
-    return 0;
 }
 
 function boolValue(value: unknown): boolean {

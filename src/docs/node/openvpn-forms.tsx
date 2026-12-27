@@ -1,7 +1,7 @@
 import { MultiSelectChips } from '@/component/v2/multi-select';
 import { getNodeExtraInfo } from "@/api/nodes";
 import { Button } from "@/component/v2/button";
-import { SettingLabel } from "@/component/v2/card";
+import { SettingLabel } from "@/component/v2/setting-label";
 import { SettingInputVertical } from "@/component/v2/forms";
 import { Textarea } from "@/component/v2/input";
 import type { NodeProtocolConfig, OpenVPNInfo } from "@/contract/node";

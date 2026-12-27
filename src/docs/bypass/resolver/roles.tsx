@@ -1,10 +1,12 @@
+import { keys } from '@/api/keys';
 import { getRouteActivationStatus, getRouteConfig, saveRouteConfig, applyRouteChanges } from '@/api/route';
 import { listResolvers } from '@/api/resolvers';
 import { collectPages } from '@/api/paging';
 import { ResolverModal } from '@/component/resolver-editor';
 import { ResolverPicker } from '@/component/resolver-picker';
 import { Button } from '@/component/v2/button';
-import { Card, CardBody, CardHeader, CardFooter, SettingLabel } from '@/component/v2/card';
+import { Card, CardBody, CardHeader, CardFooter } from '@/component/v2/card';
+import { SettingLabel } from '@/component/v2/setting-label';
 import Loading from '@/component/v2/loading';
 import { useAsyncAction, useCloseGuard, useEditorDraft } from '@/hooks/use-editor-draft';
 import { useState } from 'react';
@@ -13,9 +15,9 @@ import useSWR from 'swr';
 
 export function DNSRoles() {
     const { t } = useTranslation('routing');
-    const { data: server, error: loadError, mutate } = useSWR('/api/v2/route/config', getRouteConfig);
-    const { data: resolvers, mutate: refreshResolvers } = useSWR('/api/v2/resolvers/options', () => collectPages(listResolvers));
-    const { mutate: refreshStatus } = useSWR('/api/v2/route/activation', getRouteActivationStatus);
+    const { data: server, error: loadError, mutate } = useSWR(keys.route.config, getRouteConfig);
+    const { data: resolvers, mutate: refreshResolvers } = useSWR(keys.resolvers.options, () => collectPages(listResolvers));
+    const { mutate: refreshStatus } = useSWR(keys.route.activation, getRouteActivationStatus);
     const [editingBootstrap, setEditingBootstrap] = useState(false);
     const [error, setError] = useState('');
     const { value, setValue, commit, dirty } = useEditorDraft('dns-roles', server, () => undefined);

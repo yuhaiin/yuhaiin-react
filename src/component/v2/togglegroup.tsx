@@ -1,4 +1,4 @@
-import * as ToggleGroupPrimitive from '@radix-ui/react-toggle-group';
+import { ToggleGroup as ToggleGroupPrimitive } from 'radix-ui';
 import { LayoutGroup, motion, useReducedMotion } from 'motion/react';
 import { createContext, useContext, useId, type ComponentProps } from 'react';
 import { cn, ui } from './styles';

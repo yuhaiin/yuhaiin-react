@@ -1,3 +1,4 @@
+import { keys } from '@/api/keys';
 import { useSession } from '@/auth/context';
 import { authScope } from '@/auth/session';
 import { authorizedFetch } from '@/auth/transport';
@@ -17,7 +18,7 @@ export function revealedFields(masked: unknown, actual: unknown, path = ''): Arr
 export function useSecretIsolation() {
     const session = useSession();
     const scope = authScope();
-    const { data: isolated } = useSWR(session && session.principal.credentialType !== 'local' ? [scope, 'secret-isolation'] : null, async () => {
+    const { data: isolated } = useSWR(session && session.principal.credentialType !== 'local' ? keys.auth.secretIsolation(scope) : null, async () => {
         const response = await authorizedFetch('/api/v2/management');
         if (!response.ok) return false;
         const status: { features?: string[] } = await response.json();

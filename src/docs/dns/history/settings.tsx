@@ -1,6 +1,6 @@
 import { clearDNSHistory, saveDNSHistorySettings, type DNSHistorySettings, type DNSHistoryStats } from "@/api/dns-history";
 import { Button } from "@/component/v2/button";
-import { SettingLabel } from "@/component/v2/card";
+import { SettingLabel } from "@/component/v2/setting-label";
 import { confirmAction } from "@/component/v2/confirmation";
 import { DataListItem, DataSection } from "@/component/v2/datalist";
 import { Input } from "@/component/v2/input";

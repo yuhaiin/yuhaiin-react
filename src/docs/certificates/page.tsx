@@ -1,3 +1,4 @@
+import { keys } from '@/api/keys';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import useSWR from 'swr';
@@ -8,7 +9,7 @@ import { usePermission } from '@/auth/context';
 import { Button } from '@/component/v2/button';
 import { MainContainer } from '@/component/v2/card';
 import Loading from '@/component/v2/loading';
-import { errorMessage } from '@/contract/gateway';
+import { errorMessage } from '@/common/error';
 import { RenewalInfoDetails } from './renewal-info';
 import { CertificateForm, ProviderForm, newCertificate, newProvider } from './form';
 
@@ -20,8 +21,8 @@ export default function CertificatesPage() {
   const allowed = usePermission('certificates:read');
   const manage = usePermission('certificates:manage');
   const gatewayRead = usePermission('gateway:read');
-  const { data, error, mutate, isLoading } = useSWR(allowed ? '/api/v2/certificates' : null, getCertificates, { refreshInterval: 5000 });
-  const { data: gatewayConfig } = useSWR(gatewayRead ? '/api/v2/gateway/config' : null, getGatewayConfig, { revalidateOnFocus: false });
+  const { data, error, mutate, isLoading } = useSWR(allowed ? keys.certificates : null, getCertificates, { refreshInterval: 5000 });
+  const { data: gatewayConfig } = useSWR(gatewayRead ? keys.gateway.config : null, getGatewayConfig, { revalidateOnFocus: false });
   const [editor, setEditor] = useState<{ config: Go.certificate.Config; revision: number }>();
   const [provider, setProvider] = useState<Go.certificate.DNSProvider>();
   const [confirm, setConfirm] = useState<Confirmation>();

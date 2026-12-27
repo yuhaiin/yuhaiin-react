@@ -1,3 +1,5 @@
+import { keys } from '@/api/keys';
+import { authScope } from '@/auth/session';
 import { MultiSelectChips } from '@/component/v2/multi-select';
 import { authAPI, type User } from '@/auth/api';
 import { useSession } from '@/auth/context';
@@ -12,7 +14,7 @@ export function UserAuthentication({ inbound, onChange }: { inbound: Inbound; on
     const { t } = useTranslation('auth'); const session = useSession();
     const supported = ['http', 'socks5', 'mixed', 'yuubinsya', 'hysteria2', 'sstp'].includes(inbound.protocol.type);
     const available = session?.principal.credentialType !== 'local' && session?.principal.permissions.includes('users:manage');
-    const { data: users, error } = useSWR(available && supported && inbound.authentication ? 'auth-users' : null, () => authAPI<User[]>('GET', '/users'));
+    const { data: users, error } = useSWR(available && supported && inbound.authentication ? keys.auth.users(authScope()) : null, () => authAPI<User[]>('GET', '/users'));
     if (!supported || !available && !inbound.authentication) return null;
     return <FormSection title={t('inboundUserAuthentication')}>
         <SwitchCard label={t('inboundUserAuthentication')} description={t('inboundUserAuthenticationHelp')} checked={!!inbound.authentication && inbound.authentication.mode !== 'legacy'} disabled={!available || inbound.protocol.type === "sstp"} onCheckedChange={enabled => onChange({ ...inbound, authentication: enabled ? { mode: 'users', users: [] } : undefined })} />

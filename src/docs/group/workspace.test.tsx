@@ -22,8 +22,8 @@ vi.mock('virtua', () => ({ VList: ({ data, children }: { data: Node[]; children:
 // Use the real load/save/guard controller while keeping connection field widgets out of workspace tests.
 vi.mock('../node/NodeEditor', () => ({
     NodeEditor: ({ value, onChange }: { value: Node; onChange: (patch: Partial<Node>) => void }) => <div><output>{value.name}</output><button onClick={() => onChange({ name: 'Changed' })}>Edit draft</button></div>,
-    NodeProtocolChain: () => null,
 }));
+vi.mock('../node/protocol-chain', () => ({ NodeProtocolChain: () => null }));
 let host: HTMLDivElement;
 let root: Root;
 let nodes: Node[];

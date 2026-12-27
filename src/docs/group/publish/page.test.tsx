@@ -13,7 +13,6 @@ import SharePage from './page';
 import { moveEntry, toggleEntry } from './share-entries';
 
 const api = vi.hoisted(() => ({
-    shareFeedsKey: '/api/v2/share-feeds',
     listShareFeeds: vi.fn(), createShareFeed: vi.fn(), updateShareFeed: vi.fn(), deleteShareFeed: vi.fn(),
     rotateShareFeed: vi.fn(), previewShareFeed: vi.fn(), getShareFeedToken: vi.fn(),
 }));

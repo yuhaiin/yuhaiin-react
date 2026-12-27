@@ -1,5 +1,7 @@
+import { keys } from '@/api/keys';
 import { listGeoIPCountries } from "@/api/route";
-import { Card, CardBody, CardHeader, IconBox } from "@/component/v2/card";
+import { Card, CardBody, CardHeader } from "@/component/v2/card";
+import { IconBox } from "@/component/v2/icon-box";
 import type { TelemetrySummary } from "@/contract/connection";
 import { GeoSection } from "@/docs/connections/statistics/geo-section";
 import { telemetryCountries, type GeoDimension } from "@/docs/connections/statistics/model";
@@ -12,7 +14,7 @@ import useSWR from "swr";
 export default function HomeCountries({ telemetry, range }: { telemetry?: TelemetrySummary; range: string }) {
   const { t } = useTranslation("connectionStats");
   const [side, setSide] = useState<GeoDimension>("geo");
-  const { data: geoip } = useSWR("/api/v2/route/geoip/countries", listGeoIPCountries, { revalidateOnFocus: false, shouldRetryOnError: false });
+  const { data: geoip } = useSWR(keys.route.geoipCountries, listGeoIPCountries, { revalidateOnFocus: false, shouldRetryOnError: false });
   // Older servers do not report country telemetry at all; hide the card then.
   if (telemetry && !telemetry.groups.some((group) => group.dimension === "geo" || group.dimension === "outboundGeo")) return null;
   return <Card density="compact">

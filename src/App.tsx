@@ -26,6 +26,11 @@ import { rememberReturn } from '@/auth/oauth-server';
 // WebUI preferences are local to this browser and need no controller session.
 const publicPaths = ['/login', '/docs/webui'];
 
+const pages = appRoutes.map(({ path, component: Page }) => (
+    <Route key={path} path={path}><PagePermissions path={path}><Page /></PagePermissions></Route>
+));
+const publicPages = pages.filter(page => publicPaths.includes(page.props.path));
+
 /**
  * Sessions live in memory, so every load starts without one. A loopback
  * controller or an opted-in same-origin HTTPS Android LAN controller
@@ -90,16 +95,7 @@ function AppContent() {
                 )}
                 transition={{ duration: reducedMotion ? 0 : motionTiming.slow, ease: motionEase.standard }}
             >
-                <Router hook={() => [location, navigate]}>
-                    <Switch>
-                        {appRoutes.filter(route => session || publicPaths.includes(route.path)).map(({ path, component }) => (
-                            <Route key={path} path={path}>{() => {
-                                const Page = component;
-                                return <PagePermissions path={path}><Page /></PagePermissions>;
-                            }}</Route>
-                        ))}
-                    </Switch>
-                </Router>
+                <Switch>{session ? pages : publicPages}</Switch>
             </motion.div>
         </div>
     );

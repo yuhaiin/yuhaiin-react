@@ -1,3 +1,4 @@
+import { keys } from '@/api/keys';
 import useSWR from 'swr';
 import { getAndroidCapabilities, getAndroidStatus, type AndroidCapabilities } from '@/api/android';
 
@@ -6,7 +7,7 @@ import { getAndroidCapabilities, getAndroidStatus, type AndroidCapabilities } fr
  * holds the platform session. Other clients get null and hide them.
  */
 export function useAndroidPlatform(): AndroidCapabilities | null {
-    const { data } = useSWR('android/capabilities', () => getAndroidCapabilities(), {
+    const { data } = useSWR(keys.android.capabilities, () => getAndroidCapabilities(), {
         revalidateOnFocus: true,
         shouldRetryOnError: false,
         dedupingInterval: 30_000,
@@ -16,7 +17,7 @@ export function useAndroidPlatform(): AndroidCapabilities | null {
 
 /** Polls status while visible; VPN reconfiguration never reloads the page. */
 export function useAndroidStatus(enabled: boolean) {
-    return useSWR(enabled ? 'android/status' : null, getAndroidStatus, {
+    return useSWR(enabled ? keys.android.status : null, getAndroidStatus, {
         refreshInterval: 2000,
         revalidateOnFocus: true,
         keepPreviousData: true,

@@ -1,3 +1,4 @@
+import { keys } from '@/api/keys';
 import type { Go } from '@/api/generated-contracts';
 import { authAPI } from '@/auth/api';
 import { authScope } from '@/auth/session';
@@ -16,7 +17,7 @@ function percentage(used: string, limit: string) {
 
 export function ResourceUsage({ owner }: { owner: string }) {
     const { t } = useTranslation('trafficControl');
-    const { data, error } = useSWR(owner === 'unattributed' ? null : [authScope(), 'resource-usage', owner], () => authAPI<Go.resource.Report>('GET', `/usage/resources?owner=${encodeURIComponent(owner)}`), { refreshInterval: 5000 });
+    const { data, error } = useSWR(owner === 'unattributed' ? null : keys.auth.resourceUsage(authScope(), owner), () => authAPI<Go.resource.Report>('GET', `/usage/resources?owner=${encodeURIComponent(owner)}`), { refreshInterval: 5000 });
     if (error && typeof error === 'object' && 'code' in error && error.code === 404) return null;
     return <section className="min-w-0 space-y-4 border-t border-ui-border pt-4" aria-label={t('resources.liveUsage')}>
         <h3 className="font-medium">{t('resources.liveUsage')}</h3>
@@ -60,7 +61,7 @@ function ResourceAlerts({ owner }: { owner: string }) {
     const { t } = useTranslation('trafficControl');
     const [cursors, setCursors] = useState<string[]>(['']);
     const before = cursors[cursors.length - 1];
-    const { data, error, mutate } = useSWR([authScope(), 'resource-alerts', owner, before], () => authAPI<Go.resource.AlertPage>('GET', `/usage/resource-alerts?owner=${encodeURIComponent(owner)}&before=${encodeURIComponent(before)}&limit=30`), { refreshInterval: before ? 0 : 5000 });
+    const { data, error, mutate } = useSWR(keys.auth.resourceAlerts(authScope(), owner, before), () => authAPI<Go.resource.AlertPage>('GET', `/usage/resource-alerts?owner=${encodeURIComponent(owner)}&before=${encodeURIComponent(before)}&limit=30`), { refreshInterval: before ? 0 : 5000 });
     if (error && typeof error === 'object' && 'code' in error && error.code === 404) return null;
     return <section className="min-w-0 space-y-3"><div className="flex flex-wrap items-center justify-between gap-2"><h4 className="font-medium">{t('resources.alertHistory')}</h4><Button size="sm" onClick={() => void mutate()}>{t('resources.reload')}</Button></div>
         <p className="text-xs text-ui-muted">{t('resources.alertHelp')}</p>

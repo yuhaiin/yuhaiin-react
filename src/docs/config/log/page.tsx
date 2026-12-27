@@ -1,3 +1,4 @@
+import { errorMessage } from "@/common/error";
 import { confirmAction } from '@/component/v2/confirmation';
 import { PageHeader } from '@/component/v2/page-header';
 import { usePageVisible } from "@/common/hooks";
@@ -9,7 +10,8 @@ import { useAndroidPlatform } from '@/hooks/use-android-platform';
 import { AuthenticatedEventSource } from "@/auth/event-stream";
 import { Badge } from "@/component/v2/badge"
 import { Button } from "@/component/v2/button"
-import { Card, CardBody, CardHeader, FilterSearch, MainContainer } from '@/component/v2/card'
+import { Card, CardBody, CardHeader, MainContainer } from '@/component/v2/card';
+import { FilterSearch } from '@/component/v2/filter-search';
 import { Dropdown, DropdownContent, DropdownGroup, DropdownItem, DropdownLabel, DropdownRadioGroup, DropdownRadioItem, DropdownTrigger } from '@/component/v2/dropdown';
 import { Select } from '@/component/v2/select';
 import { ToggleGroup, ToggleItem } from "@/component/v2/togglegroup"
@@ -36,7 +38,6 @@ const SCROLL_AWAY_KEYS = ["ArrowDown", "PageDown", "End", " "];
 const normalizeSearch = (term: string) => term.trim().toLowerCase();
 const MIN_LEVELS: readonly LogLevel[] = ["TRACE", "DEBUG", "INFO", "WARN", "ERROR"];
 const LEVEL_LABEL_KEY: Partial<Record<LogLevel, string>> = { TRACE: 'V', DEBUG: 'D', INFO: 'I', WARN: 'W', ERROR: 'E' };
-const errorText = (e: unknown) => e instanceof Error ? e.message : String(e);
 
 
 
@@ -218,7 +219,7 @@ export default function LogComponent() {
                 setLogError(undefined);
             } catch (error) {
                 if (stopped) return;
-                setLogError({ code: 500, msg: errorText(error) });
+                setLogError({ code: 500, msg: errorMessage(error) });
             }
             if (!stopped) timer = window.setTimeout(poll, ANDROID_POLL_MS);
         };
@@ -323,7 +324,7 @@ export default function LogComponent() {
         setExporting(true)
         setActionError(undefined)
         try { startDownload(await exportAndroidLogs()) }
-        catch (error) { setActionError(errorText(error)) }
+        catch (error) { setActionError(errorMessage(error)) }
         finally { setExporting(false) }
     }, [androidT])
 

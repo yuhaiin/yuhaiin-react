@@ -68,13 +68,6 @@ export const newUpstream = (): Upstream => ({
 });
 export const words = (value: string): string[] =>
   value.split(/[\s,]+/).filter(Boolean);
-export function errorMessage(error: unknown): string {
-  if (error instanceof Error) return error.message;
-  if (error && typeof error === "object" && "msg" in error)
-    return String(error.msg);
-  return String(error);
-}
-
 // Delete references in the same atomic draft as their owner.
 export function deleteGateway(config: Config, id: string): Config {
   return {

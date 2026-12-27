@@ -1,3 +1,4 @@
+import { keys } from '@/api/keys';
 import { useAsyncAction, useCloseGuard, useEditorDraft } from '@/hooks/use-editor-draft';
 import { useTranslation } from 'react-i18next';
 import { getFakeDNS, saveFakeDNS } from '@/api/resolvers';
@@ -5,7 +6,8 @@ import { collectPages } from '@/api/paging';
 import { listRouteLists } from '@/api/route';
 import { usePermission } from '@/auth/context';
 import { Button } from '@/component/v2/button';
-import { Card, CardBody, CardFooter, CardHeader, IconBox } from '@/component/v2/card';
+import { Card, CardBody, CardFooter, CardHeader } from '@/component/v2/card';
+import { IconBox } from '@/component/v2/icon-box';
 import { SettingInputVertical } from '@/component/v2/forms';
 import { InputList } from '@/component/v2/listeditor';
 import { MultiSelectChips } from '@/component/v2/multi-select';
@@ -63,14 +65,14 @@ export const Fakedns: FC = () => {
 
     const ctx = useContext(GlobalToastContext);
 
-    const { data: server, error, isLoading, mutate } = useSWR("/api/v2/resolver/fakedns", getFakeDNS, { revalidateOnFocus: false });
+    const { data: server, error, isLoading, mutate } = useSWR(keys.resolver.fakeDNS, getFakeDNS, { revalidateOnFocus: false });
     const { value: data, setValue, dirty: isDirty, commit } = useEditorDraft("fakedns", server, () => undefined);
     const { pending: saving, run } = useAsyncAction(error => ctx.Error(String((error as { msg?: string })?.msg ?? error)));
     useCloseGuard(isDirty, saving, () => undefined);
 
     const canReadLists = usePermission('routes:read');
     const { data: sharedLists, mutate: mutateLists } = useSWR(
-        canReadLists ? "/api/v2/route/lists/options" : null,
+        canReadLists ? keys.route.listOptions : null,
         () => collectPages(listRouteLists),
         { revalidateOnFocus: false },
     );

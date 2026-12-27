@@ -1,13 +1,13 @@
 import { motion, useReducedMotion } from 'motion/react';
 import { bytesToBase64 } from "@/common/base64";
 
-import * as SliderPrimitive from '@radix-ui/react-slider';
+import { Slider as SliderPrimitive } from 'radix-ui';
 import { clsx } from 'clsx';
 import { CircleAlert, Eye, EyeOff, Lock } from 'lucide-react';
 import React, { FC, useEffect, useId, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Button } from './button';
-import { SettingLabel } from './card';
+import { SettingLabel } from './setting-label';
 import { Combobox } from './combobox';
 import { Input, InputProps } from './input';
 import { ui } from './styles';

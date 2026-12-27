@@ -1,3 +1,4 @@
+import { keys } from '@/api/keys';
 import { listDNSQueryTypes, testResolver } from '@/api/resolvers';
 import type { Go } from '@/api/generated-contracts';
 import type { Resolver } from '@/contract/resolver';
@@ -14,7 +15,7 @@ import useSWR from 'swr';
 const commonTypes = ['A', 'AAAA', 'HTTPS', 'TXT', 'MX'];
 export function ResolverTestPanel({ resolver, disabled, onPendingChange }: { resolver: Resolver; disabled: boolean; onPendingChange: (pending: boolean) => void }) {
     const { t } = useTranslation('routing');
-    const { data, error: typesError, mutate } = useSWR('/api/v2/resolvers/query-types', listDNSQueryTypes, { revalidateOnFocus: false });
+    const { data, error: typesError, mutate } = useSWR(keys.resolvers.queryTypes, listDNSQueryTypes, { revalidateOnFocus: false });
     const [domain, setDomain] = useState('example.com');
     const [queryType, setType] = useState('A');
     const [result, setResult] = useState<Go.resolver.TestResponse>();

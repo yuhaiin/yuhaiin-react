@@ -1,3 +1,4 @@
+import { keys } from '@/api/keys';
 import { confirmAction } from '@/component/v2/confirmation';
 import { DetailBack } from '@/component/v2/detail-back';
 import { deleteSelector, saveSelector, selectorReferences } from '@/api/selectors';
@@ -31,7 +32,7 @@ export function SelectorEditor({ item, onClose, onSaved, onDeleted, presentation
     const open = item !== undefined;
     const [creatingNode, setCreatingNode] = useState(false);
     const { value, setValue, dirty, commit } = useEditorDraft(open ? item?.id || 'new-selector' : null, item ?? undefined, emptySelector);
-    const { data: refs, error: refsError } = useSWR(item?.id ? ['/api/v2/outbound/selector/references', item.id] : null, () => selectorReferences(item!.id));
+    const { data: refs, error: refsError } = useSWR(item?.id ? keys.selectors.references(item.id) : null, () => selectorReferences(item!.id));
     const [actionError, setActionError] = useState('');
     // A different selector (or opening session) starts with clean local UI state.
     const [session, setSession] = useState({ open, id: item?.id });
@@ -56,7 +57,7 @@ export function SelectorEditor({ item, onClose, onSaved, onDeleted, presentation
         <div className="grid min-w-0 gap-4 [&>*]:min-w-0">
         <SettingInputVertical label={t('name')} value={value.name} onChange={name => setValue(prev => ({ ...prev, name }))} />
         <div className="space-y-2"><span className="text-[13px] font-normal text-ui-muted">{t('selectedNode')}</span>
-            <NodeSelect label={t('selectedNode')} value={value.nodeId} disabled={pending} onChange={node => { void refreshCache(['/api/v2/nodes/detail', node.id], node, { revalidate: false }); setValue(prev => ({ ...prev, nodeId: node.id })); }} />
+            <NodeSelect label={t('selectedNode')} value={value.nodeId} disabled={pending} onChange={node => { void refreshCache(keys.nodes.detail(node.id), node, { revalidate: false }); setValue(prev => ({ ...prev, nodeId: node.id })); }} />
         </div>
         <Button size="sm" variant="outline-secondary" onClick={() => setCreatingNode(true)}><Plus size={16} />{t("addNode")}</Button>
         <SelectorPolicyEditor value={value} onChange={setValue} />

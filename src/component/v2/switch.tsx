@@ -1,5 +1,5 @@
 
-import * as SwitchPrimitive from '@radix-ui/react-switch';
+import { Switch as SwitchPrimitive } from 'radix-ui';
 import { clsx } from 'clsx';
 import * as React from 'react';
 import { ui } from './styles';

@@ -1,3 +1,4 @@
+import { keys } from '@/api/keys';
 import Switch from '@/component/v2/switch';
 import { StageChangeButton } from "@/component/configuration-change";
 import { authAPI } from '@/auth/api';
@@ -76,9 +77,9 @@ function AuditWorkspace({ scope, permissions }: { scope: string; permissions: st
     const request = useRef<AbortController | null>(null);
     useEffect(() => () => request.current?.abort(), []);
     const query = filterQuery(filters, cursor);
-    const { data, error, mutate } = useSWR([scope, 'security-audit-page', query], () => authAPI<AuditPage>('GET', `/events/page?${query}`), { keepPreviousData: false });
-    const { data: settings, error: settingsError, mutate: reloadSettings } = useSWR([scope, 'security-audit-settings'], () => authAPI<AuditSettings>('GET', '/events/settings'), { revalidateOnFocus: false, revalidateOnReconnect: false });
-    const { data: status, error: statusError, mutate: reloadStatus } = useSWR([scope, 'security-audit-status'], () => authAPI<AuditStatus>('GET', '/events/status'), { refreshInterval: 10000 });
+    const { data, error, mutate } = useSWR(keys.auth.auditPage(scope, query), () => authAPI<AuditPage>('GET', `/events/page?${query}`), { keepPreviousData: false });
+    const { data: settings, error: settingsError, mutate: reloadSettings } = useSWR(keys.auth.auditSettings(scope), () => authAPI<AuditSettings>('GET', '/events/settings'), { revalidateOnFocus: false, revalidateOnReconnect: false });
+    const { data: status, error: statusError, mutate: reloadStatus } = useSWR(keys.auth.auditStatus(scope), () => authAPI<AuditStatus>('GET', '/events/status'), { refreshInterval: 10000 });
     const apply = (event: FormEvent) => { event.preventDefault(); setCursor(''); setPrevious([]); setFilters({ ...draft }); };
     const download = async () => {
         if (busy || scope !== authScope() || !permissions.includes('security:export')) return;

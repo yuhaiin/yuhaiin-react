@@ -1,3 +1,4 @@
+import { keys } from '@/api/keys';
 import { PageHeader } from '@/component/v2/page-header';
 import { PageTabs } from '@/component/v2/page-tabs';
 import { confirmAction } from '@/component/v2/confirmation';
@@ -45,7 +46,7 @@ function ResolverList() {
     const ctx = useContext(GlobalToastContext);
     const [page, setPage] = useState(1);
     const [query, setQuery] = useState('');
-    const { data, error, isLoading, mutate } = useSWR(['/api/v2/resolvers/directory', page, query], () => listResolvers({ page, pageSize: PAGE_SIZE, query }), { keepPreviousData: true });
+    const { data, error, isLoading, mutate } = useSWR(keys.resolvers.list({ page, pageSize: PAGE_SIZE, query }), () => listResolvers({ page, pageSize: PAGE_SIZE, query }), { keepPreviousData: true });
     useServerPageClamp(data?.page, page, setPage);
     const items = data?.items ?? [];
     const selection = useResourceSelection(items.map(item => item.id), 'resolver');

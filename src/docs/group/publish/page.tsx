@@ -1,4 +1,6 @@
-import { createShareFeed, deleteShareFeed, getShareFeedToken, listShareFeeds, previewShareFeed, rotateShareFeed, shareFeedsKey, updateShareFeed } from '@/api/subscriptions';
+import { keys } from '@/api/keys';
+import { errorMessage } from "@/common/error";
+import { createShareFeed, deleteShareFeed, getShareFeedToken, listShareFeeds, previewShareFeed, rotateShareFeed, updateShareFeed } from '@/api/subscriptions';
 import { isSecretPlaceholder } from '@/auth/secret-fields';
 import { can, getSession } from '@/auth/session';
 import { apiURL } from '@/auth/transport';
@@ -22,8 +24,6 @@ import { useTranslation } from 'react-i18next';
 import useSWR from 'swr';
 import { useDebounceValue } from 'usehooks-ts';
 import { ShareEntriesEditor } from './share-entries';
-
-const errorMessage = (error: unknown) => String((error as { msg?: string })?.msg ?? error);
 
 /** Where subscribers reach this instance when the feed sets no base URL. */
 export function defaultShareBase() {
@@ -80,7 +80,7 @@ function ShareFeedEditor({ item, creating, onClose, onSaved, onDeleted }: {
     const { pending, run } = useAsyncAction(error => { const message = errorMessage(error); setActionError(message); ctx.Error(message); });
     const close = useCloseGuard(dirty, pending, onClose);
     const [entriesKey] = useDebounceValue(JSON.stringify(value.entries), 300);
-    const { data: preview, error: previewError } = useSWR(['/api/v2/share-feeds/preview', entriesKey], ([, key]) => previewShareFeed(JSON.parse(key)), { revalidateOnFocus: false, keepPreviousData: true });
+    const { data: preview, error: previewError } = useSWR(keys.shareFeeds.preview(entriesKey), ([, key]) => previewShareFeed(JSON.parse(key)), { revalidateOnFocus: false, keepPreviousData: true });
     const origin = defaultShareBase();
     const insecure = /^http:\/\//i.test(value.baseUrl || origin) && !/^http:\/\/(localhost|127\.0\.0\.1|\[::1\])(:|\/|$)/i.test(value.baseUrl || origin);
     const valid = Boolean(value.name.trim());
@@ -145,7 +145,7 @@ export function shareFeedSummary(feed: ShareFeed, t: (key: string, options: Reco
 
 export default function SharePage() {
     const { t } = useTranslation('group');
-    const { data, error, isLoading, mutate } = useSWR(shareFeedsKey, listShareFeeds, { revalidateOnFocus: false });
+    const { data, error, isLoading, mutate } = useSWR(keys.shareFeeds.list, listShareFeeds, { revalidateOnFocus: false });
     const [query, setQuery] = useState('');
     const all = data?.items ?? [];
     const items = all.filter(item => item.name.toLowerCase().includes(query.trim().toLowerCase()));

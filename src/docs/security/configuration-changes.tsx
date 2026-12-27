@@ -1,3 +1,4 @@
+import { keys } from '@/api/keys';
 import { changeAPI, type ConfigurationChange } from '@/api/configuration-changes';
 import { useSession } from '@/auth/context';
 import { authScope } from '@/auth/session';
@@ -16,8 +17,8 @@ export function ConfigurationChanges() {
 }
 function ChangeWorkspace() {
     const { t } = useTranslation('auth'); const scope = authScope();
-    const { data, error, mutate } = useSWR([scope, 'configuration-changes'], () => changeAPI.list(), { revalidateOnFocus: false });
-    const { data: targets } = useSWR([scope, 'configuration-targets'], () => changeAPI.targets(), { revalidateOnFocus: false });
+    const { data, error, mutate } = useSWR(keys.auth.configurationChanges(scope), () => changeAPI.list(), { revalidateOnFocus: false });
+    const { data: targets } = useSWR(keys.auth.configurationTargets(scope), () => changeAPI.targets(), { revalidateOnFocus: false });
     const [kind, setKind] = useState('all'); const [state, setState] = useState('all');
     const [selected, setSelected] = useState<ConfigurationChange>(); const [failure, setFailure] = useState(false); const [busy, setBusy] = useState(false);
     const request = useRef<AbortController | undefined>(undefined);

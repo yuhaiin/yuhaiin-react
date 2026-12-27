@@ -1,3 +1,4 @@
+import { keys } from '@/api/keys';
 import Switch from '@/component/v2/switch';
 import { StageChangeButton } from "@/component/configuration-change";
 import { authAPI } from '@/auth/api';
@@ -17,12 +18,12 @@ export function OAuthSettingsPanel({ onConfigured }: { onConfigured?: (ready: bo
     const { t } = useTranslation('auth');
     const session = useSession(); const scope = authScope();
     const writable = session?.principal.permissions.includes('security:write') ?? false;
-    const { data, error, mutate } = useSWR([scope, 'auth-oauth-settings'], () => authAPI<OAuthSettings[]>('GET', '/oauth/settings'), { revalidateOnFocus: false, revalidateOnReconnect: false });
+    const { data, error, mutate } = useSWR(keys.auth.oauthSettings(scope), () => authAPI<OAuthSettings[]>('GET', '/oauth/settings'), { revalidateOnFocus: false, revalidateOnReconnect: false });
     const { mutate: refresh } = useSWRConfig();
     const active = useRef(true);
     useEffect(() => { active.current = true; return () => { active.current = false; }; }, [scope]);
     const [creating, setCreating] = useState<OAuthProvider>();
-    const updated = async () => { if (scope !== authScope()) return; await mutate(); await refresh(key => key === 'auth-oauth-providers' || Array.isArray(key) && key.includes('auth-oauth-providers')); };
+    const updated = async () => { if (scope !== authScope()) return; await mutate(); await refresh(keys.auth.oauthProviders(scope)); };
     const configured = async (ready: boolean, signal?: AbortSignal) => { if (!active.current || signal?.aborted || scope !== authScope()) return; await updated(); if (scope === authScope() && active.current) { setCreating(undefined); onConfigured?.(ready); } };
     return <Card><CardHeader><h2 className="m-0 font-medium">{t('oauthSettings')}</h2></CardHeader><CardBody className="space-y-5">
         <p className="text-sm text-ui-muted">{t('oauthSetupHint')}</p>

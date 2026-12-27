@@ -1,7 +1,9 @@
-import { getSystemNetworkRoutes, systemNetworkKeys } from '@/api/system-network';
+import { keys } from '@/api/keys';
+import { getSystemNetworkRoutes } from '@/api/system-network';
 import { Badge } from '@/component/v2/badge';
 import { Button } from '@/component/v2/button';
-import { Card, CardBody, CardHeader, FilterSearch } from '@/component/v2/card';
+import { Card, CardBody, CardHeader } from '@/component/v2/card';
+import { FilterSearch } from '@/component/v2/filter-search';
 import Switch from '@/component/v2/switch';
 import { cn, ui } from '@/component/v2/styles';
 import type { SystemRouteEntry, SystemRoutes } from '@/contract/system-network';
@@ -35,7 +37,7 @@ function matches(route: SystemRouteEntry, query: string): boolean {
  */
 export function RoutesTab() {
     const { t } = useTranslation('systemNetwork');
-    const routes = useSWR(systemNetworkKeys.routes, getSystemNetworkRoutes, { refreshInterval: 15000, revalidateOnFocus: false });
+    const routes = useSWR(keys.systemNetwork.routes, getSystemNetworkRoutes, { refreshInterval: 15000, revalidateOnFocus: false });
     const [query, setQuery] = useState('');
     const [onlyYuhaiin, setOnlyYuhaiin] = useState(false);
     const [limit, setLimit] = useState(PAGE);

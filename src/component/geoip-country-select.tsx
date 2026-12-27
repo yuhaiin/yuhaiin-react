@@ -1,3 +1,4 @@
+import { keys } from '@/api/keys';
 import { listGeoIPCountries } from '@/api/route';
 import { Button } from './v2/button';
 import { Input } from './v2/input';
@@ -14,7 +15,7 @@ export function GeoIPCountrySelect({ value, onChange, disabled = false }: { valu
     const [open, setOpen] = useState(false);
     const [query, setQuery] = useState('');
     const selected = value.split(',').map(code => code.trim()).filter(Boolean);
-    const { data, error, isLoading, mutate } = useSWR(open ? '/api/v2/route/geoip/countries' : null, listGeoIPCountries, { revalidateOnMount: true, revalidateOnFocus: true });
+    const { data, error, isLoading, mutate } = useSWR(open ? keys.route.geoipCountries : null, listGeoIPCountries, { revalidateOnMount: true, revalidateOnFocus: true });
     const names = useMemo(() => {
         try { return new Intl.DisplayNames([i18n.resolvedLanguage || i18n.language || 'en'], { type: 'region' }); }
         catch { return undefined; }

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { Flow } from '../connections/components';
+import { Flow } from '../connections/flow';
 import { appendTrafficSample, type LiveTraffic } from './traffic';
 
 describe('live traffic retention', () => {

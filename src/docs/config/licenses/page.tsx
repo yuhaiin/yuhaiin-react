@@ -1,9 +1,12 @@
+import { keys } from '@/api/keys';
 import { PageHeader } from '@/component/v2/page-header';
 import { useTranslation } from 'react-i18next';
 
 import { getLicenses } from "@/api/tools";
 import { Badge } from "@/component/v2/badge";
-import { Card, CardBody, CardHeader, IconBox, ListItem, MainContainer } from '@/component/v2/card';
+import { Card, CardBody, CardHeader, MainContainer } from '@/component/v2/card';
+import { IconBox } from '@/component/v2/icon-box';
+import { ListItem } from '@/component/v2/list-item';
 import { ToggleGroup, ToggleItem } from "@/component/v2/togglegroup";
 import type { License } from "@/contract/tools";
 import { FileText, Heart, Link, ShieldCheck } from "lucide-react";
@@ -64,7 +67,7 @@ const LicensesList: FC<{ value: License[] }> = ({ value }) => {
 export default function Licenses() {
     const { t: uiT } = useTranslation('ui');
 
-    const { data, isLoading, error } = useSWR("/api/v2/tools/licenses", getLicenses, { revalidateOnFocus: false });
+    const { data, isLoading, error } = useSWR(keys.licenses, getLicenses, { revalidateOnFocus: false });
     const [activeTab, setActiveTab] = useState("yuhaiin");
 
     if (error !== undefined) return <Error statusCode={error.code} title={error.msg} />

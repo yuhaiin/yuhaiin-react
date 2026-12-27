@@ -1,3 +1,4 @@
+import { keys } from '@/api/keys';
 import { changeAPI, type ConfigurationChange, type StageRequest } from '@/api/configuration-changes';
 import { authAPI } from '@/auth/api';
 import { useSession } from '@/auth/context';
@@ -62,7 +63,7 @@ export function ChangeReview({ initial, writable, rollback, onChanged }: { initi
                 try { const principal = await authAPI<Principal>('GET', '/me', undefined, controller.signal); if (!controller.signal.aborted && scope === authScope()) updatePrincipal(principal); } catch { /* Transport handles revoked sessions. */ }
             }
             if (controller.signal.aborted || scope !== authScope()) return;
-            await mutate(key => Array.isArray(key) && key[0] === scope && key[1] === 'configuration-changes');
+            await mutate(keys.auth.configurationChanges(scope));
             await onChanged(next);
         } catch (cause) {
             if (!controller.signal.aborted && scope === authScope()) { setValid(false); setError(t(cause && typeof cause === 'object' && 'code' in cause && cause.code === 409 ? 'changes.conflict' : 'requestFailed')); }

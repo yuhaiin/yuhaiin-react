@@ -2,7 +2,7 @@ import { act, createElement } from 'react';
 import { createRoot } from 'react-dom/client';
 import { afterEach, expect, it, vi } from 'vitest';
 import { getTotalFlow } from '@/api/connections';
-import { useFlow } from '@/docs/connections/components';
+import { useFlow } from '@/docs/connections/flow';
 
 vi.mock('@/api/connections', () => ({ getTotalFlow: vi.fn() }));
 afterEach(() => vi.useRealTimers());
