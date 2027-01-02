@@ -2,7 +2,7 @@ import { requestJSON } from "@/api/client";
 import type { Go } from "@/api/generated-contracts";
 import { LatencyDNSUrlDefault, LatencyHTTPUrlDefault, LatencyIPUrlDefault, LatencyStunTCPUrlDefault, LatencyStunUrlDefault, normalizeLatencyDNSUrl } from "@/common/apiurl";
 import type { Node, NodeLatencyRequest, NodeLatencyResponse, NodeList } from "@/contract/node";
-import { normalizeNode } from "@/contract/node";
+import { nodeRequest, normalizeNode } from "@/contract/node";
 
 export type NodeGroup = { name: string; count: number; enabled: number };
 
@@ -36,7 +36,7 @@ export async function getNodeSecrets(id: string, signal?: AbortSignal): Promise<
 }
 
 export async function createNode(node: Node): Promise<Node> {
-  return normalizeNode(await requestJSON<Go.node.Node>("POST", "/api/v2/nodes", normalizeNode(node)) as unknown as Node);
+  return normalizeNode(await requestJSON<Go.node.Node>("POST", "/api/v2/nodes", nodeRequest(node)) as unknown as Node);
 }
 
 export async function previewNodeImport(text: string, group: string): Promise<{ items: Node[]; errors: Go.node.ImportIssue[] }> {
@@ -45,8 +45,7 @@ export async function previewNodeImport(text: string, group: string): Promise<{ 
 }
 
 export async function saveNode(node: Node): Promise<Node> {
-  const normalized = normalizeNode(node);
-  return normalizeNode(await requestJSON<Go.node.Node>("PUT", `/api/v2/nodes/${encodeURIComponent(normalized.id)}`, normalized) as unknown as Node);
+  return normalizeNode(await requestJSON<Go.node.Node>("PUT", `/api/v2/nodes/${encodeURIComponent(node.id)}`, nodeRequest(node)) as unknown as Node);
 }
 
 export async function deleteNode(id: string): Promise<void> {

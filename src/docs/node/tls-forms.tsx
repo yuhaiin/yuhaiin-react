@@ -7,7 +7,8 @@ import { Button } from "@/ui/button";
 
 import { SettingInputBytes, SettingInputVertical } from "@/ui/forms";
 
-import { InputBytesList, InputList } from "@/ui/listeditor";
+import { CertificateBundleEditor } from "@/component/certificates";
+import { InputList } from "@/ui/listeditor";
 import type { NodeProtocolConfig } from "@/contract/node";
 
 import { Plus, Trash } from "lucide-react";
@@ -23,19 +24,21 @@ const TLSConfigForm: FC<{
     onChange: (value: Partial<NodeProtocolConfig<"tls">>) => void;
 }> = ({ config, editable, showEnabled = true, showNextProtos = true, onChange }) => {
     const { t: uiT } = useTranslation('ui');
+    const { enable } = config as { enable?: boolean };
     return (
     <div className="grid gap-4">
-        {showEnabled && (
-            <BoolField label={uiT("tlsEnabled")} value={config.enable} disabled={!editable} onChange={(enable) => onChange({ ...config, enable })} />
+        {/* Only a Core that predates always-on TLS returns this member. */}
+        {showEnabled && enable !== undefined && (
+            <BoolField label={uiT("tlsEnabled")} value={enable} disabled={!editable} onChange={(enable) => onChange({ ...config, enable } as Partial<NodeProtocolConfig<"tls">>)} />
         )}
         <BoolField label={uiT("insecureSkipVerify")} value={config.insecure_skip_verify} disabled={!editable} onChange={(insecure_skip_verify) => onChange({ ...config, insecure_skip_verify })} />
         <InputList title={uiT("serverNames")} data={config.servernames ?? []} disabled={!editable} onChange={(servernames) => onChange({ ...config, servernames })} />
         {showNextProtos && <InputList title={uiT("nextProtos")} data={config.next_protos ?? []} disabled={!editable} onChange={(next_protos) => onChange({ ...config, next_protos })} />}
-        <InputBytesList
+        <CertificateBundleEditor
             title={uiT("caCertificate")}
-            data={(config.ca_cert ?? []).map(base64ToBytes)}
+            valueBase64={config.ca_cert}
             disabled={!editable}
-            onChange={(caCert) => onChange({ ...config, ca_cert: caCert.map(bytesToBase64) })}
+            onChange={(ca_cert) => onChange({ ...config, ca_cert })}
         />
         <SettingInputBytes
             label={uiT("echConfigList")}
