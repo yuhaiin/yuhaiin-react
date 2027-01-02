@@ -1,3 +1,4 @@
+import { AEADMethodSelect } from "@/component/aead-method";
 import { FormSection } from '@/ui/form-section';
 import { useTranslation } from 'react-i18next';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/ui/accordion";
@@ -165,6 +166,10 @@ const TransportConfigEditor: FC<{
                         <SettingInputVertical label={uiT("publicKey")} value={value.reality.publicKey} onChange={(publicKey) => onChange({ ...value, reality: { ...value.reality, publicKey } })} />
                         <SettingInputVertical label={uiT("mldsa65Seed")} value={value.reality.mldsa65Seed} onChange={(mldsa65Seed) => onChange({ ...value, reality: { ...value.reality, mldsa65Seed } })} />
                     </div>
+                    {value.reality.mldsa65Verify && <div className="min-w-0">
+                        <SettingInputVertical readOnly label={uiT("mldsa65Verify")} value={value.reality.mldsa65Verify} onChange={() => undefined} />
+                        <p className="text-xs text-ui-muted">{uiT("mldsa65VerifyHelp")}</p>
+                    </div>}
                     <SwitchCard label={uiT("debug")} checked={value.reality.debug} onCheckedChange={(debug) => onChange({ ...value, reality: { ...value.reality, debug } })} />
                 </div>
             );
@@ -173,15 +178,6 @@ const TransportConfigEditor: FC<{
                 <div className="grid gap-4">
                     {showNextProtos && <InputList title={uiT("nextProtos")} data={value.tls_auto.nextProtos} onChange={(nextProtos) => onChange({ ...value, tls_auto: { ...value.tls_auto, nextProtos } })} />}
                     <InputList title={uiT("serverNames")} data={value.tls_auto.serverNames} onChange={(serverNames) => onChange({ ...value, tls_auto: { ...value.tls_auto, serverNames } })} />
-                    <Segmented
-                        label={uiT("pqMode")}
-                        value={value.tls_auto.pqMode === "require" ? "require" : "prefer"}
-                        items={[
-                            { value: "prefer", label: uiT("pqModePrefer") },
-                            { value: "require", label: uiT("pqModeRequire") },
-                        ]}
-                        onChange={(pqMode) => onChange({ ...value, tls_auto: { ...value.tls_auto, pqMode: pqMode === "require" ? "require" : "" } })}
-                    />
                     <ECHConfigEditor value={value.tls_auto.ech} onChange={(ech) => onChange({ ...value, tls_auto: { ...value.tls_auto, ech } })} />
                     <TLSAutoCAEditor value={value.tls_auto} onChange={(tls_auto) => onChange({ ...value, tls_auto })} />
                 </div>
@@ -192,7 +188,7 @@ const TransportConfigEditor: FC<{
             return (
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <SettingInputVertical label={uiT("password")} value={value.aead.password} onChange={(password) => onChange({ ...value, aead: { ...value.aead, password } })} />
-                    <SettingInputVertical label={uiT("cryptoMethod")} value={value.aead.cryptoMethod} onChange={(cryptoMethod) => onChange({ ...value, aead: { ...value.aead, cryptoMethod } })} />
+                    <AEADMethodSelect value={value.aead.cryptoMethod} onChange={(cryptoMethod) => onChange({ ...value, aead: { ...value.aead, cryptoMethod } })} />
                 </div>
             );
     }

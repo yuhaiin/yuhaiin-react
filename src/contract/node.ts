@@ -1,4 +1,6 @@
 import type { Go } from "@/api/generated-contracts";
+import { base64ToBytes } from "@/common/base64";
+import { textToBase64 } from "@/common/x509";
 
 export type NodeOrigin = "reserve" | "remote" | "manual";
 /** Nodes saved without a group are listed under the backend's "manual" group. */
@@ -193,11 +195,49 @@ export function normalizeProtocolConfig<T extends NodeProtocolType>(type: T, val
         udp: object?.udp ? normalizeProtocol(object.udp) : undefined,
       } as NodeProtocolConfig<T>;
     case "tls":
-    case "quic":
-      return normalizeObjectWithDefaults(defaultProtocolConfig(type), config) as NodeProtocolConfig<T>;
+      return normalizeTLS(config as { [key: string]: unknown }) as NodeProtocolConfig<T>;
+    case "hysteria2":
+    case "quic": {
+      const merged = normalizeObjectWithDefaults(defaultProtocolConfig(type), config) as { tls?: unknown };
+      return { ...merged, tls: normalizeTLS(objectValue(merged.tls) ?? {}) } as NodeProtocolConfig<T>;
+    }
     default:
       return normalizeObjectWithDefaults(defaultProtocolConfig(type), config) as NodeProtocolConfig<T>;
   }
+}
+
+/** Older Cores return `ca_cert` as a list of PEM texts; it is edited as one bundle. */
+function normalizeTLS(value: { [key: string]: unknown }): TLSConfig {
+  if (!Array.isArray(value.ca_cert)) return value;
+  const texts = value.ca_cert.map(item => new TextDecoder().decode(base64ToBytes(item)).trimEnd()).filter(Boolean);
+  return { ...value, ca_cert: texts.length > 0 ? textToBase64(texts.join("\n") + "\n") : "" };
+}
+
+/**
+ * The form in which a node is saved. Every Core reads it: older ones pass
+ * traffic through a TLS step without `enable: true`, and need `ca_cert` as a list.
+ */
+export function nodeRequest(node: Node): object {
+  const tls = (value: TLSConfig = {}) => ({ enable: true, ...value, ca_cert: value.ca_cert ? [value.ca_cert] : [] });
+  const protocol = (item: NodeProtocol): object => {
+    switch (item.type) {
+      case "tls":
+        return { ...item, tls: tls(item.tls) };
+      case "hysteria2":
+        return { ...item, hysteria2: { ...item.hysteria2, tls: tls(item.hysteria2.tls) } };
+      case "quic":
+        return { ...item, quic: { ...item.quic, tls: tls(item.quic.tls) } };
+      case "network_split":
+        return { ...item, network_split: {
+          tcp: item.network_split.tcp && protocol(item.network_split.tcp),
+          udp: item.network_split.udp && protocol(item.network_split.udp),
+        } };
+      default:
+        return item;
+    }
+  };
+  const normalized = normalizeNode(node);
+  return { ...normalized, chain: normalized.chain.map(protocol) };
 }
 
 function defaultProtocolConfig<T extends NodeProtocolType>(type: T): NodeProtocolConfig<T> {
@@ -205,11 +245,11 @@ function defaultProtocolConfig<T extends NodeProtocolType>(type: T): NodeProtoco
     case "network_split":
       return { tcp: createDefaultProtocol("direct"), udp: createDefaultProtocol("direct") } as NodeProtocolConfig<T>;
     case "tls":
-      return { enable: true } as NodeProtocolConfig<T>;
+      return {} as NodeProtocolConfig<T>;
     case "hysteria2":
-      return { host: "", auth: "", tls: { enable: true }, upload_bps: 0, download_bps: 0 } as NodeProtocolConfig<T>;
+      return { host: "", auth: "", tls: {}, upload_bps: 0, download_bps: 0 } as NodeProtocolConfig<T>;
     case "quic":
-      return { tls: { enable: true } } as NodeProtocolConfig<T>;
+      return { tls: {} } as NodeProtocolConfig<T>;
     case "tls_termination":
       return { tls: {} } as NodeProtocolConfig<T>;
     case "masque":

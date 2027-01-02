@@ -1,10 +1,9 @@
 import { useSecretField, isSecretPlaceholder, useProtectedSetting } from "@/auth/secret-fields";
 import { useTranslation } from 'react-i18next';
 
-import { Lock, Plus, Trash } from 'lucide-react';
+import { Lock, Trash } from 'lucide-react';
 import { FC, useId, useRef, useState } from 'react';
 import { Button } from './button';
-import { Textarea } from './input';
 import { cn, ui } from './styles';
 
 const MIN_EDITOR_ROWS = 3;
@@ -109,85 +108,4 @@ export const InputList: FC<{
             </div>}
         </div>
     );
-}
-
-export const InputBytesList: FC<{
-    title: string;
-    data: Uint8Array[] | undefined | null;
-    onChange: (data: Uint8Array[]) => void;
-    className?: string;
-    disabled?: boolean;
-}> = ({ title, data = [], onChange, className, disabled }) => {
-    const { t: uiT } = useTranslation('ui');
-
-    const items = Array.isArray(data) ? data : [];
-    const [newItem, setNewItem] = useState("");
-
-    const add = () => {
-        if (!newItem.trim() || disabled) return;
-        onChange([...items, new TextEncoder().encode(newItem)]);
-        setNewItem("");
-    }
-
-    const remove = (i: number) => {
-        if (disabled) return;
-        const newData = [...items];
-        newData.splice(i, 1);
-        onChange(newData);
-    }
-
-    const edit = (i: number, val: string) => {
-        if (disabled) return;
-        const newData = [...items];
-        newData[i] = new TextEncoder().encode(val);
-        onChange(newData);
-    }
-
-    return (
-        <div className={className}>
-            <div className="mb-2 flex items-center justify-between gap-3">
-                <span className="min-w-0 truncate text-sm font-medium text-ui-heading">{title}</span>
-                {items.length > 0 && <span className="shrink-0 text-xs tabular-nums text-ui-muted">{items.length}</span>}
-            </div>
-
-            <div className="flex flex-col gap-3">
-                {items.map((v, i) => (
-                    <div key={i} className="relative">
-                        <Textarea
-                            code
-                            aria-label={`${title} ${i + 1}`}
-                            value={new TextDecoder().decode(v)}
-                            onChange={(e) => edit(i, e.target.value)}
-                            readOnly={disabled}
-                            rows={3}
-                            className={cn(!disabled && "pr-12")}
-                        />
-                        {!disabled && (
-                            <Button variant="ghost" size="icon" className="absolute top-1 right-1 z-[3] text-ui-muted hover:text-ui-danger" aria-label={uiT("delete") + " " + `${title} ${i + 1}`} onClick={() => remove(i)}>
-                                <Trash size={16} />
-                            </Button>
-                        )}
-                    </div>
-                ))}
-                {disabled && items.length === 0 && (
-                    <p className="m-0 text-sm text-ui-muted">{uiT("emptyEntries", { title })}</p>
-                )}
-                {!disabled && (
-                    <div className="flex flex-col gap-2">
-                        <Textarea
-                            code
-                            aria-label={title}
-                            placeholder={uiT("pasteEntry")}
-                            value={newItem}
-                            onChange={(e) => setNewItem(e.target.value)}
-                            rows={3}
-                        />
-                        <Button size="sm" className="self-end" onClick={add} disabled={!newItem.trim()} aria-label={uiT("add") + " " + title}>
-                            <Plus size={16} />{uiT("add")}
-                        </Button>
-                    </div>
-                )}
-            </div>
-        </div>
-    )
 }

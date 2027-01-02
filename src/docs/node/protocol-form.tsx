@@ -1,3 +1,4 @@
+import { AEADMethodSelect } from "@/component/aead-method";
 import { LANLinkOutboundForm } from "@/component/lan-link-form";
 import { OutboundTCPSettings } from './tcp-settings';
 import { base64ToBytes, bytesToBase64 } from "@/common/base64";
@@ -101,16 +102,6 @@ function ProtocolForm({ protocol, onChange, editable }: { protocol: NodeProtocol
                         <SettingLabel>{uiT("sshPrivateKey")}</SettingLabel>
                         <Textarea code secret aria-label={uiT("sshPrivateKey")} className="min-h-32 w-full rounded-ui-md border border-ui-border bg-ui-surface p-3 text-ui-heading" spellCheck={false} autoComplete="off" value={protocol.ssh.private_key ?? ""} disabled={!editable} onChange={(event) => patch(protocol, { private_key: event.target.value })} />
                     </div>
-                    <SettingSelectVertical
-                        label={uiT("pqMode")}
-                        value={protocol.ssh.pq_mode === "require" ? "require" : "prefer"}
-                        disabled={!editable}
-                        values={[
-                            [uiT("pqModePrefer"), "prefer"],
-                            [uiT("pqModeRequire"), "require"],
-                        ]}
-                        onChange={(pq_mode) => patch(protocol, { pq_mode: pq_mode === "require" ? "require" : "" })}
-                    />
                     <p className="text-sm text-ui-muted">{uiT("sshTCPOnlyHelp")}</p>
                 </div>
             );
@@ -287,7 +278,7 @@ function ProtocolForm({ protocol, onChange, editable }: { protocol: NodeProtocol
             return (
                 <div className="grid grid-cols-1 gap-4 @xl:grid-cols-2">
                     {!protocol.credentialRef && <StringField secret label={uiT("password")} value={protocol.aead.password} disabled={!editable} onChange={(password) => patch(protocol, { password })} />}
-                    <StringField label={uiT("cryptoMethod")} value={protocol.aead.crypto_method} disabled={!editable} onChange={(crypto_method) => patch(protocol, { crypto_method })} />
+                    <AEADMethodSelect value={protocol.aead.crypto_method} disabled={!editable} onChange={(crypto_method) => patch(protocol, { crypto_method })} />
                 </div>
             );
         case "http2":

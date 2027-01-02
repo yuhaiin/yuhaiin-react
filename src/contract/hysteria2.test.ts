@@ -10,13 +10,13 @@ describe('Hysteria 2 contracts', () => {
             hop_interval_seconds: 0, min_hop_interval_seconds: 15, max_hop_interval_seconds: 45,
             hop_addresses: ['relay-b.example:30000-30020', '[2001:db8::1]:443'],
             happy_eyeballs: true,
-            tls: { servernames: ['sni.example'], ca_cert: ['Y2E='], insecure_skip_verify: false },
+            tls: { servernames: ['sni.example'], ca_cert: 'Y2E=', insecure_skip_verify: false },
         };
         const saved = normalizeNode({ chain: [{ type: 'hysteria2', hysteria2: config }] });
         const restored = normalizeNode(JSON.parse(JSON.stringify(saved)));
         expect(restored.chain).toEqual([{ type: 'hysteria2', hysteria2: config }]);
         expect(createDefaultProtocol('hysteria2')).toMatchObject({
-            type: 'hysteria2', hysteria2: { upload_bps: 0, download_bps: 0, tls: { enable: true } },
+            type: 'hysteria2', hysteria2: { upload_bps: 0, download_bps: 0, tls: {} },
         });
     });
 

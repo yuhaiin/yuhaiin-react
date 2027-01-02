@@ -155,7 +155,6 @@ export namespace Go {
       EmitsHistory: boolean;
       Children: MatchTraceTemplate[];
     }
-    export type traceValue = number;
     export interface Counter {
       download: string;
       upload: string;
@@ -1147,7 +1146,6 @@ export namespace Go {
       maxSessions?: number;
       allowUnsafeShell: boolean;
       hostLoopback?: SSHHostLoopback;
-      pqMode?: string;
     }
     export interface SSHHostLoopback {
       enabled: boolean;
@@ -1197,22 +1195,14 @@ export namespace Go {
       privateKey: string;
       publicKey: string;
       mldsa65Seed: string;
+      mldsa65Verify?: string;
       debug: boolean;
-    }
-    export interface TLSAutoCA {
-      id?: string;
-      algorithm?: string;
-      caCertBase64?: string;
-      caKeyBase64?: string;
     }
     export interface TLSAutoTransport {
       serverNames: string[];
-      nextProtos: string[];
-      caCertBase64: string;
-      caKeyBase64: string;
-      caAlgorithm?: string;
-      cas?: TLSAutoCA[];
-      pqMode?: string;
+      nextProtos?: string[];
+      caCertBase64?: string;
+      caKeyBase64?: string;
       ech?: ECHConfig;
     }
     export interface ECHConfig {
@@ -1220,7 +1210,6 @@ export namespace Go {
       configBase64: string;
       privateKeyBase64: string;
       outerSni: string;
-      pq?: boolean;
     }
     export interface HTTPMockTransport {
       dataBase64: string;
@@ -1235,7 +1224,6 @@ export namespace Go {
       certificates: Certificate[];
       nextProtos: string[];
       serverNameCertificate: Record<string, Certificate>;
-      pqMode?: string;
     }
     export interface Certificate {
       certBase64: string;
@@ -1871,7 +1859,6 @@ export namespace Go {
       private_key_passphrase?: string;
       host_key: string;
       keep_alive_seconds?: number;
-      pq_mode?: string;
     }
     export interface HTTP {
       user: string;
@@ -1893,19 +1880,16 @@ export namespace Go {
       debug?: boolean;
     }
     export interface TLS {
-      enable: boolean;
       servernames?: string[];
-      ca_cert?: string[];
+      ca_cert?: string;
       insecure_skip_verify?: boolean;
       next_protos?: string[];
       ech_config?: string;
-      pq_mode?: string;
     }
     export interface ServerTLS {
       certificates?: Certificate[];
       next_protos?: string[];
       serverNameCertificate?: Record<string, Certificate>;
-      pq_mode?: string;
     }
     export interface Certificate {
       cert?: string;
@@ -2271,7 +2255,6 @@ export namespace Go {
       host: string;
       subnet?: string;
       tlsServerName?: string;
-      pqMode?: string;
       system?: boolean;
     }
     export interface Hosts {
@@ -3409,6 +3392,7 @@ export namespace Go {
       peerEndpoint?: string;
       path?: string;
       peers?: LANLinkPeer[];
+      postQuantum?: boolean;
     }
     export interface LANLinkPeer {
       name?: string;

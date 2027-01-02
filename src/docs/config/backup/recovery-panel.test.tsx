@@ -133,3 +133,8 @@ it('separates ciphertext verification, recovery requirements and structured capt
     expect(host.textContent).not.toContain('private-log-marker');
     expect(host.textContent).not.toContain('recoveryBackup.archiveCheck.passed');
 });
+
+it('points out classical recipients', async () => {
+    const host = await mount(false);
+    expect(host.textContent).toContain('recoveryBackup.classicalRecipient');
+});

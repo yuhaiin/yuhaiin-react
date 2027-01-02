@@ -115,15 +115,6 @@ export const SSHServerEditor: FC<{
                 <Textarea code rows={3} value={value.authorizedKey} onChange={(event) => patch({ authorizedKey: event.target.value })}
                     placeholder="ssh-ed25519 AAAA... user@device" />
             </div>
-            <Segmented
-                label={uiT("pqMode")}
-                value={value.pqMode === "require" ? "require" : "prefer"}
-                items={[
-                    { value: "prefer", label: uiT("pqModePrefer") },
-                    { value: "require", label: uiT("pqModeRequire") },
-                ]}
-                onChange={(pqMode) => patch({ pqMode: pqMode === "require" ? "require" : "" })}
-            />
             <p className="text-xs text-ui-muted">{uiT("sshHostKeyAutoHelp")}</p>
             <details>
                 <summary className="cursor-pointer text-sm text-ui-heading">{uiT("sshAdvancedSettings")}</summary>

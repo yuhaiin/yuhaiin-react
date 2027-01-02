@@ -110,7 +110,8 @@ export function RecoveryBackupPanel({ policy, onChange, dirty, saving, onSave }:
             <fieldset disabled={disabled} className="grid min-w-0 grid-cols-1 gap-6 md:grid-cols-2">
                 <div className="min-w-0 md:col-span-2">
                     <SettingInputVertical label={t('recoveryBackup.recipient')} value={value.recipient}
-                        placeholder="age1…" onChange={recipient => update({ recipient })} />
+                        placeholder="age1pq1…" onChange={recipient => update({ recipient })} />
+                    {/^age1(?!pq1)/.test(value.recipient) && <p role="note" className="text-sm text-ui-warning">{t('recoveryBackup.classicalRecipient')}</p>}
                     <p className="text-sm text-ui-muted">{t('recoveryBackup.keyHint')}</p>
                     <code className="mt-2 block break-all text-xs">yuhaiin recovery keygen -identity-file /private/recovery.key</code>
                 </div>
