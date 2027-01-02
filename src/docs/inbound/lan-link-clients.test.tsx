@@ -1,5 +1,5 @@
 import { createLANLinkInvitation, listLANLinkClients, renameLANLinkClient, revokeLANLinkClient, updateLANLinkClient } from "@/api/inbounds";
-import { confirmAction } from "@/component/v2/confirmation";
+import { confirmAction } from "@/ui/confirmation";
 import { authorizeTest } from "@/test/auth";
 import { act } from "react";
 import { createRoot } from "react-dom/client";
@@ -11,7 +11,7 @@ vi.mock("@/api/inbounds", () => ({
     createLANLinkInvitation: vi.fn(), listLANLinkClients: vi.fn(), renameLANLinkClient: vi.fn(), revokeLANLinkClient: vi.fn(), updateLANLinkClient: vi.fn(),
 }));
 vi.mock("@/auth/context", async importOriginal => ({ ...await importOriginal<typeof import("@/auth/context")>(), usePermission: () => true }));
-vi.mock("@/component/v2/confirmation", () => ({ confirmAction: vi.fn() }));
+vi.mock("@/ui/confirmation", () => ({ confirmAction: vi.fn() }));
 vi.mock("react-i18next", () => ({ useTranslation: () => ({ t: (key: string) => key }) }));
 
 const client = { id: "000102030405060708090a0b0c0d0e0f", addresses: ["10.20.0.3", "fd20::3"], pairingId: "ffeeddccbbaa99887766554433221100", online: true, blocked: false, dialerEndpoint: "192.0.2.1:40200", name: "Office laptop", path: "lan" };

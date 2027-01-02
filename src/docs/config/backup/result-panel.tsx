@@ -1,15 +1,17 @@
+import { keys } from '@/api/keys';
 import { useTranslation } from 'react-i18next';
 import useSWR, { useSWRConfig } from 'swr';
 import { History, RefreshCw } from 'lucide-react';
 import { getRecoveryRestoreStatus } from '@/api/backup';
-import { Badge } from '@/component/v2/badge';
-import { Button } from '@/component/v2/button';
-import { Card, CardBody, CardHeader, IconBox } from '@/component/v2/card';
+import { Badge } from '@/ui/badge';
+import { Button } from '@/ui/button';
+import { Card, CardBody, CardHeader } from '@/ui/card';
+import { IconBox } from '@/ui/icon-box';
 
 export function RecoveryResultPanel() {
     const { t } = useTranslation('ui');
     const { mutate: mutateCache } = useSWRConfig();
-    const { data, error, isLoading, mutate } = useSWR('/api/v2/backup/recovery/restore', getRecoveryRestoreStatus, { revalidateOnFocus: false });
+    const { data, error, isLoading, mutate } = useSWR(keys.backup.restore, getRecoveryRestoreStatus, { revalidateOnFocus: false });
     const pending = !error && Boolean(data?.pendingImportId);
     const result = error || pending ? undefined : data?.result;
     const fields = result ? [
@@ -36,7 +38,7 @@ export function RecoveryResultPanel() {
                     </div>)}
                 </dl>
             </div>}
-            <Button className="mt-4" onClick={() => { void mutate().then(() => mutateCache('/api/v2/backup/recovery/imports')).catch(() => undefined); }} disabled={isLoading}><RefreshCw size={16} /><span>{t('refresh')}</span></Button>
+            <Button className="mt-4" onClick={() => { void mutate().then(() => mutateCache(keys.backup.imports)).catch(() => undefined); }} disabled={isLoading}><RefreshCw size={16} /><span>{t('refresh')}</span></Button>
         </CardBody>
     </Card></section>;
 }

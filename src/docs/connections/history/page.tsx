@@ -1,21 +1,22 @@
-import { PageHeader } from '@/component/v2/page-header';
+import { keys } from '@/api/keys';
+import { PageHeader } from '@/ui/page-header';
 import { useTranslation } from 'react-i18next';
 import { usePagination } from "@/hooks/use-pagination";
 
 import { getAllHistory } from "@/api/connections"
-import { Button } from "@/component/v2/button"
-import { MainContainer } from "@/component/v2/card"
-import { DataListItem } from "@/component/v2/datalist"
-import { Dropdown, DropdownContent, DropdownRadioGroup, DropdownRadioItem, DropdownTrigger } from "@/component/v2/dropdown"
-import { Modal, ModalBody, ModalContent, ModalFooter, ModalHeader, ModalTitle } from "@/component/v2/modal"
-import { HistoryList, HistoryListSkeleton, HistoryTitle, HistoryToolbar, formatHistoryTime, formatProtocolLabel, historyToolbarButton, matchesHistorySearch, nextHistorySort, type HistoryColumn } from "@/component/v2/history-list"
+import { Button } from "@/ui/button"
+import { MainContainer } from "@/ui/card";
+import { DataListItem } from "@/ui/datalist"
+import { Dropdown, DropdownContent, DropdownRadioGroup, DropdownRadioItem, DropdownTrigger } from "@/ui/dropdown"
+import { Modal, ModalBody, ModalContent, ModalFooter, ModalHeader, ModalTitle } from "@/ui/modal"
+import { HistoryList, HistoryListSkeleton, HistoryTitle, HistoryToolbar, formatHistoryTime, formatProtocolLabel, historyToolbarButton, matchesHistorySearch, nextHistorySort, type HistoryColumn } from "@/ui/history-list"
 import type { AllHistory } from "@/contract/connection"
 import { Info, ListFilter } from "lucide-react"
 import { useMemo, useState } from "react"
 import useSWR from "swr"
-import Loading from "../../../component/v2/loading"
+import Loading from "@/ui/loading"
 import { NodeModal } from "../../node/modal"
-import { ConnectionInfo } from "../components"
+import { ConnectionInfo } from "../connection-info";
 
 function History() {
     const { t: uiT } = useTranslation('ui');
@@ -26,7 +27,7 @@ function History() {
     const [networkFilter, setNetworkFilter] = useState("all");
     const [modalData, setModalData] = useState<{ show: boolean, data?: AllHistory }>({ show: false });
     const [nodeModal, setNodeModal] = useState<{ show: boolean; id?: string }>({ show: false });
-    const { data, error, isLoading, isValidating, mutate } = useSWR("/api/v2/connections/history", getAllHistory);
+    const { data, error, isLoading, isValidating, mutate } = useSWR(keys.connections.history, getAllHistory);
 
     const values = useMemo(() => {
         const items = data?.items ?? [];

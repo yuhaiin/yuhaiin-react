@@ -1,11 +1,11 @@
 import { authorizeTest, resetTestAuth } from '@/test/auth';
-import { confirmAction } from '@/component/v2/confirmation';
+import { confirmAction } from '@/ui/confirmation';
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { SWRConfig } from 'swr';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { normalizeNode, type Selector } from '@/contract/node';
-import { GlobalToastContext } from '@/component/v2/toast';
+import { GlobalToastContext } from '@/ui/toast';
 import SelectorsPage from './page';
 
 const api = vi.hoisted(() => ({ listSelectors: vi.fn(), saveSelector: vi.fn(), deleteSelector: vi.fn(), selectorReferences: vi.fn(), getSelectorStatus: vi.fn(), getNode: vi.fn(), listNodeGroups: vi.fn(), listNodes: vi.fn() }));
@@ -69,6 +69,6 @@ it('opens the editor from the mobile directory and guards returning', async () =
     await click('backToSelectors'); expect(editor()).not.toBeNull();
 });
 
-vi.mock('@/component/v2/confirmation', () => ({ confirmAction: vi.fn(async () => true) }));
+vi.mock('@/ui/confirmation', () => ({ confirmAction: vi.fn(async () => true) }));
 
 afterEach(resetTestAuth);

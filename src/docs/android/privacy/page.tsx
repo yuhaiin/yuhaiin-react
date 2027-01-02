@@ -1,9 +1,10 @@
-import { confirmAction } from '@/component/v2/confirmation';
+import { keys } from '@/api/keys';
+import { confirmAction } from '@/ui/confirmation';
 import { getAndroidPrivacy, withdrawAndroidConsent } from '@/api/android';
-import { Badge } from '@/component/v2/badge';
-import { Button } from '@/component/v2/button';
-import { Card, CardBody, CardHeader } from '@/component/v2/card';
-import Loading from '@/component/v2/loading';
+import { Badge } from '@/ui/badge';
+import { Button } from '@/ui/button';
+import { Card, CardBody, CardHeader } from '@/ui/card';
+import Loading from '@/ui/loading';
 import { useState, type FC } from 'react';
 import { useTranslation } from 'react-i18next';
 import useSWR from 'swr';
@@ -17,7 +18,7 @@ export default function AndroidPrivacyPage() {
 
 const Privacy: FC = () => {
     const { t } = useTranslation('android');
-    const { data, error, mutate } = useSWR('android/privacy', getAndroidPrivacy);
+    const { data, error, mutate } = useSWR(keys.android.privacy, getAndroidPrivacy);
     const [withdrawError, setWithdrawError] = useState<string>();
     const [withdrawn, setWithdrawn] = useState(false);
     if (error) return <p className="text-sm text-ui-danger">{errorText(error)}</p>;

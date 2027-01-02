@@ -1,20 +1,23 @@
-import { confirmAction } from '@/component/v2/confirmation';
+import { keys } from '@/api/keys';
+import { confirmAction } from '@/ui/confirmation';
 import { ResourceWorkspace, useResourceSelection } from '@/component/resource-workspace';
 import { useAsyncAction, useCloseGuard, useEditorDraft } from '@/hooks/use-editor-draft';
 import { useServerPageClamp } from '@/hooks/use-pagination';
 import { deleteInbound, getInboundConfig, listInboundStatuses, listInbounds, retryInbound, saveInboundConfig } from '@/api/inbounds';
-import { Button } from '@/component/v2/button';
-import { Card, CardBody, CardHeader, IconBox, MainContainer } from '@/component/v2/card';
-import { SwitchCard } from '@/component/v2/forms';
-import { Spinner } from '@/component/v2/spinner';
-import { GlobalToastContext } from '@/component/v2/toast';
-import Loading from '@/component/v2/loading';
+import { Button } from '@/ui/button';
+import { Card, CardBody, CardHeader, MainContainer } from '@/ui/card';
+import { IconBox } from '@/ui/icon-box';
+import { SwitchCard } from '@/ui/forms';
+import { Spinner } from '@/ui/spinner';
+import { GlobalToastContext } from '@/ui/toast';
+import Loading from '@/ui/loading';
 import { type InboundConfig, inboundListen, normalizeInboundConfig } from '@/contract/inbound';
 import { DoorOpen, Save, Settings } from 'lucide-react';
 import { type FC, useContext, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import useSWR from 'swr';
-import { InboundModal, errorOf } from './modal';
+import { errorOf } from '@/common/error';
+import { InboundModal } from './modal';
 import { runtimeLabel } from './runtime';
 
 const PAGE_SIZE = 12;
@@ -24,7 +27,7 @@ const InboundConfigCard: FC = () => {
 
     const ctx = useContext(GlobalToastContext);
     const { data, error, isLoading, mutate } = useSWR(
-        "/api/v2/inbounds/config",
+        keys.inbounds.config,
         getInboundConfig,
         { revalidateOnFocus: false },
     );
@@ -98,11 +101,11 @@ export default function InboundComponent() {
     const [page, setPage] = useState(1);
     const [query, setQuery] = useState('');
     const [newId, setNewId] = useState('');
-    const { data, error, isLoading, mutate } = useSWR(['/api/v2/inbounds', page, query], () => listInbounds({ page, pageSize: PAGE_SIZE, query }), { keepPreviousData: true });
+    const { data, error, isLoading, mutate } = useSWR(keys.inbounds.list({ page, pageSize: PAGE_SIZE, query }), () => listInbounds({ page, pageSize: PAGE_SIZE, query }), { keepPreviousData: true });
     useServerPageClamp(data?.page, page, setPage);
     const items = data?.items ?? [];
     const selection = useResourceSelection(items.map(item => item.id), 'inbound');
-    const { data: statuses = [], error: statusError, mutate: refreshStatuses } = useSWR('/api/v2/inbounds/status', listInboundStatuses, { refreshInterval: 3000 });
+    const { data: statuses = [], error: statusError, mutate: refreshStatuses } = useSWR(keys.inbounds.statuses, listInboundStatuses, { refreshInterval: 3000 });
     const statusById = useMemo(() => new Map(statuses.map(item => [item.id, item])), [statuses]);
     const { pending, run } = useAsyncAction(error => ctx.Error(errorOf(error)?.msg ?? 'Operation failed'));
     useCloseGuard(false, pending, () => undefined);

@@ -1,18 +1,19 @@
-import { PageHeader } from '@/component/v2/page-header';
+import { keys } from '@/api/keys';
+import { PageHeader } from '@/ui/page-header';
 import { useTranslation } from 'react-i18next';
 import { usePagination } from "@/hooks/use-pagination";
 
 import { blockHistory } from "@/api/route";
-import { Button } from "@/component/v2/button";
-import { MainContainer } from "@/component/v2/card";
-import { DataListItem, DataSection } from "@/component/v2/datalist";
-import { HistoryList, HistoryListSkeleton, HistoryTitle, HistoryToolbar, formatHistoryTime, formatProtocolLabel, matchesHistorySearch, nextHistorySort, type HistoryColumn } from "@/component/v2/history-list";
-import { Modal, ModalBody, ModalContent, ModalFooter, ModalHeader, ModalTitle } from "@/component/v2/modal";
+import { Button } from "@/ui/button";
+import { MainContainer } from "@/ui/card";
+import { DataListItem, DataSection } from "@/ui/datalist";
+import { HistoryList, HistoryListSkeleton, HistoryTitle, HistoryToolbar, formatHistoryTime, formatProtocolLabel, matchesHistorySearch, nextHistorySort, type HistoryColumn } from "@/ui/history-list";
+import { Modal, ModalBody, ModalContent, ModalFooter, ModalHeader, ModalTitle } from "@/ui/modal";
 import type { BlockHistory } from "@/contract/route";
 import { ShieldOff } from 'lucide-react';
 import React, { FC, useMemo, useState } from "react";
 import useSWR from "swr";
-import Loading from "../../../component/v2/loading";
+import Loading from "@/ui/loading";
 import { ConnectionActions } from "../../connections/connection-actions";
 
 const ZeroDate = new Date(0);
@@ -63,7 +64,7 @@ function BypassBlockHistory() {
     const [filter, setFilter] = useState("");
     const [info, setInfo] = useState<{ data?: BlockHistory, show: boolean }>({ show: false });
 
-    const { data, error, isLoading, isValidating, mutate } = useSWR("/api/v2/route/rules/block-history", blockHistory);
+    const { data, error, isLoading, isValidating, mutate } = useSWR(keys.route.blockHistory, blockHistory);
 
     const values = useMemo(() => {
         if (!data?.items) return []

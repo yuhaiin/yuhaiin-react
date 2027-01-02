@@ -1,13 +1,14 @@
+import { keys } from '@/api/keys';
 import { getRouteListConfig, listRouteRegistryCatalogs, saveRouteListConfig } from "@/api/route";
-import { Badge } from "@/component/v2/badge";
-import { Button } from "@/component/v2/button";
-import { Input } from "@/component/v2/input";
-import Loading from "@/component/v2/loading";
-import { Modal, ModalBody, ModalContent, ModalFooter, ModalHeader, ModalTitle } from "@/component/v2/modal";
-import { Pagination } from "@/component/v2/pagination";
-import { Select } from "@/component/v2/select";
-import { Spinner } from "@/component/v2/spinner";
-import { GlobalToastContext } from "@/component/v2/toast";
+import { Badge } from "@/ui/badge";
+import { Button } from "@/ui/button";
+import { Input } from "@/ui/input";
+import Loading from "@/ui/loading";
+import { Modal, ModalBody, ModalContent, ModalFooter, ModalHeader, ModalTitle } from "@/ui/modal";
+import { Pagination } from "@/ui/pagination";
+import { Select } from "@/ui/select";
+import { Spinner } from "@/ui/spinner";
+import { GlobalToastContext } from "@/ui/toast";
 import type { RegistryCatalog, RegistryFile, RouteListDetail } from "@/contract/route";
 import { createDefaultRouteList } from "@/contract/route";
 import { AlertTriangle, Database, ExternalLink, Library, PackagePlus, Plus, RefreshCw, Search, Settings2 } from "lucide-react";
@@ -15,8 +16,6 @@ import { useContext, useMemo, useState } from "react";
 import useSWR, { useSWRConfig } from "swr";
 import { RegistryManagerModal } from "./registry-manager";
 
-const CATALOG_KEY = "/api/v2/route/registries/catalogs";
-const LIST_CONFIG_KEY = "/api/v2/route/lists/config";
 const PAGE_SIZE = 50;
 
 function formatBytes(value: number) {
@@ -111,7 +110,7 @@ export function RegistryCatalogModal({
     const [refreshing, setRefreshing] = useState(false);
     const [pendingGeoIP, setPendingGeoIP] = useState(false);
     const { data, error, isLoading, mutate } = useSWR(
-        open ? CATALOG_KEY : null,
+        open ? keys.route.registryCatalogs : null,
         () => listRouteRegistryCatalogs(false),
         { revalidateOnFocus: false },
     );
@@ -222,7 +221,7 @@ export function RegistryCatalogModal({
                 ...config,
                 maxMindDbGeoIp: { ...config.maxMindDbGeoIp, downloadUrl: file.url, error: "" },
             });
-            await mutateGlobal(LIST_CONFIG_KEY);
+            await mutateGlobal(keys.route.listConfig);
             toast.Info(`GeoIP database set to ${file.name || file.id}`);
         } catch (err) {
             toast.Error(String((err as { msg?: string })?.msg ?? err));

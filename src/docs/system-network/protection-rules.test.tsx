@@ -5,7 +5,7 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import type { ProtectionRules } from '@/contract/system-network';
 import { ProtectionRulesCard } from './protection-rules';
 
-const api = vi.hoisted(() => ({ getNetworkProtectionRules: vi.fn(), systemNetworkKeys: { protectionRules: 'sn/protection/rules' } }));
+const api = vi.hoisted(() => ({ getNetworkProtectionRules: vi.fn() }));
 vi.mock('@/api/system-network', () => api);
 vi.mock('react-i18next', () => ({
     useTranslation: () => ({ t: (key: string, o?: Record<string, unknown>) => o && !('defaultValue' in o) ? `${key}:${JSON.stringify(o)}` : key, i18n: { language: 'en', resolvedLanguage: 'en' } }),

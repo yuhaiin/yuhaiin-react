@@ -1,11 +1,12 @@
+import { keys } from '@/api/keys';
 import { AndroidAPIError, androidAppIconURL, getAndroidApps, getAndroidSettings, nativeActionURL, reconfigureAndroidVpn, restartCore, saveAndroidSettings, type AndroidApp, type AndroidSettingValues } from '@/api/android';
-import { Button } from '@/component/v2/button';
-import { Card, CardBody, CardHeader, MainContainer } from '@/component/v2/card';
-import { Input } from '@/component/v2/input';
-import Loading from '@/component/v2/loading';
-import { PageHeader } from '@/component/v2/page-header';
-import { Select } from '@/component/v2/select';
-import SwitchComponent from '@/component/v2/switch';
+import { Button } from '@/ui/button';
+import { Card, CardBody, CardHeader, MainContainer } from '@/ui/card';
+import { Input } from '@/ui/input';
+import Loading from '@/ui/loading';
+import { PageHeader } from '@/ui/page-header';
+import { Select } from '@/ui/select';
+import SwitchComponent from '@/ui/switch';
 import { useAndroidPlatform } from '@/hooks/use-android-platform';
 import { Search } from 'lucide-react';
 import { useEffect, useMemo, useState, type FC } from 'react';
@@ -32,7 +33,7 @@ export default function AndroidPage() {
 }
 
 function useSettings() {
-    const swr = useSWR('android/settings', getAndroidSettings);
+    const swr = useSWR(keys.android.settings, getAndroidSettings);
     const [error, setError] = useState<string>();
     const save = async (values: Partial<AndroidSettingValues>) => {
         setError(undefined);
@@ -123,7 +124,7 @@ const PerAppCard: FC = () => {
     const { data: settings, save, saveError } = useSettings();
     const [waitingConsent, setWaitingConsent] = useState(false);
     // After the in-app disclosure, poll until the list becomes available.
-    const apps = useSWR(settings?.values.perApp ? 'android/apps' : null, getAndroidApps, { revalidateOnFocus: false, onSuccess: () => setWaitingConsent(false) });
+    const apps = useSWR(settings?.values.perApp ? keys.android.apps : null, getAndroidApps, { revalidateOnFocus: false, onSuccess: () => setWaitingConsent(false) });
     // SWR skips interval refreshes while the key is in error (consent_required), so poll explicitly
     // until the native disclosure is accepted.
     const { mutate: reloadApps } = apps;

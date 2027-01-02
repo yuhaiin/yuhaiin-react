@@ -6,7 +6,7 @@ import { AuthorizedApplications } from './authorized-apps';
 import { clearSession, establishSession } from '@/auth/session';
 import { setApiUrl } from '@/common/apiurl';
 vi.mock('react-i18next', () => ({ useTranslation: () => ({ t: (key: string) => key }) }));
-vi.mock('@/component/v2/confirmation', () => ({ confirmAction: vi.fn(async () => true) }));
+vi.mock('@/ui/confirmation', () => ({ confirmAction: vi.fn(async () => true) }));
 afterEach(() => { clearSession(); vi.unstubAllGlobals(); });
 
 it('lists active authorizations and revokes one', async () => {

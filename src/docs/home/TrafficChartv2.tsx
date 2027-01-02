@@ -4,7 +4,8 @@ import { FC, useCallback, useEffect, useLayoutEffect, useMemo, useRef } from 're
 import { useTranslation } from 'react-i18next';
 import uPlot from 'uplot';
 import 'uplot/dist/uPlot.min.css';
-import { formatBytes, formatTrafficTicks } from './format';
+import { formatBytes } from "@/common/format";
+import { formatTrafficTicks } from './format';
 import { Tooltip, type ChartTooltipHandle } from './tooltip';
 
 const BUFFER_GROWTH_SIZE = 1024;

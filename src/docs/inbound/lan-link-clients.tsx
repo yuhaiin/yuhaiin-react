@@ -1,15 +1,16 @@
+import { keys } from '@/api/keys';
 import type { Go } from "@/api/generated-contracts";
 import { LANLinkPath } from "@/component/lan-link-form";
 import { createLANLinkInvitation, listLANLinkClients, renameLANLinkClient, revokeLANLinkClient, updateLANLinkClient } from "@/api/inbounds";
 import { usePermission, useSession } from "@/auth/context";
 import { useProtectedSetting } from "@/auth/secret-fields";
-import { Badge } from "@/component/v2/badge";
-import { Button } from "@/component/v2/button";
-import { confirmAction } from "@/component/v2/confirmation";
-import { FormSection } from "@/component/v2/form-section";
-import { Input } from "@/component/v2/input";
-import { SettingInputVertical } from "@/component/v2/forms";
-import { Pagination } from "@/component/v2/pagination";
+import { Badge } from "@/ui/badge";
+import { Button } from "@/ui/button";
+import { confirmAction } from "@/ui/confirmation";
+import { FormSection } from "@/ui/form-section";
+import { Input } from "@/ui/input";
+import { SettingInputVertical } from "@/ui/forms";
+import { Pagination } from "@/ui/pagination";
 import { useAsyncAction } from "@/hooks/use-editor-draft";
 import { clampPage } from "@/hooks/use-pagination";
 import { useState } from "react";
@@ -32,7 +33,7 @@ export function LANLinkClients({ id }: { id: string }) {
     const reveal = usePermission("secrets:read");
     const local = useSession()?.principal.credentialType === "local";
     const { pending, run } = useAsyncAction(() => setFailed(true));
-    const { data, error, mutate } = useSWR(["lan-link-clients", id], () => listLANLinkClients(id),
+    const { data, error, mutate } = useSWR(keys.lanLink.clients(id), () => listLANLinkClients(id),
         { refreshInterval: 5_000, revalidateOnFocus: false, shouldRetryOnError: false });
     const total = data?.items.length ?? 0;
     const page = clampPage(requestedPage, total, PAGE_SIZE);

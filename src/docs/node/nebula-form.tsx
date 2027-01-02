@@ -1,6 +1,6 @@
 import type { NodeProtocolConfig } from "@/contract/node";
-import { SettingLabel } from "@/component/v2/card";
-import { Textarea } from "@/component/v2/input";
+import { SettingLabel } from "@/ui/setting-label";
+import { Textarea } from "@/ui/input";
 import type { FC } from "react";
 import { useTranslation } from "react-i18next";
 

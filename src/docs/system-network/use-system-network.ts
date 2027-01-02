@@ -1,9 +1,10 @@
-import { getSystemNetworkConfig, getSystemNetworkInterfaces, getSystemNetworkStatus, previewSystemNetwork, putSystemNetworkConfig, systemNetworkKeys } from '@/api/system-network';
+import { keys } from '@/api/keys';
+import { getSystemNetworkConfig, getSystemNetworkInterfaces, getSystemNetworkStatus, previewSystemNetwork, putSystemNetworkConfig } from '@/api/system-network';
 import { blankSystemNetworkConfig, configHasErrors, type SystemNetworkConfig } from '@/contract/system-network';
 import { useAsyncAction, useCloseGuard, useEditorDraft } from '@/hooks/use-editor-draft';
 import { useState } from 'react';
 import useSWR from 'swr';
-import { useDebounceValue } from 'usehooks-ts';
+import { useDebouncedValue } from '@/hooks/use-debounced-value';
 
 /**
  * The saved configuration is edited as one draft and applied with one save.
@@ -11,9 +12,9 @@ import { useDebounceValue } from 'usehooks-ts';
  * operating system actually uses, also after a save whose apply failed.
  */
 export function useSystemNetwork() {
-    const config = useSWR(systemNetworkKeys.config, getSystemNetworkConfig, { revalidateOnFocus: false });
-    const status = useSWR(systemNetworkKeys.status, getSystemNetworkStatus, { refreshInterval: 5000 });
-    const interfaces = useSWR(systemNetworkKeys.interfaces, getSystemNetworkInterfaces, { refreshInterval: 10000 });
+    const config = useSWR(keys.systemNetwork.config, getSystemNetworkConfig, { revalidateOnFocus: false });
+    const status = useSWR(keys.systemNetwork.status, getSystemNetworkStatus, { refreshInterval: 5000 });
+    const interfaces = useSWR(keys.systemNetwork.interfaces, getSystemNetworkInterfaces, { refreshInterval: 10000 });
     const { value: draft, setValue, commit, dirty } = useEditorDraft('system-network', config.data, blankSystemNetworkConfig);
     const [failure, setFailure] = useState('');
     const [saved, setSaved] = useState<'ok' | 'problems' | ''>('');
@@ -42,8 +43,8 @@ export function useSystemNetwork() {
         setSaved('');
     };
     // The preview shows route counts and shadowing for the draft as typed.
-    const [debounced] = useDebounceValue(draft, 400);
-    const preview = useSWR(invalid ? null : ['system-network-preview', JSON.stringify(debounced.routes)],
+    const debounced = useDebouncedValue(draft, 400);
+    const preview = useSWR(invalid ? null : keys.systemNetwork.preview(JSON.stringify(debounced.routes)),
         () => previewSystemNetwork({ ...debounced, forwarding: { ipv4: false, ipv6: false, rules: [] } }), { revalidateOnFocus: false, keepPreviousData: true });
     return { config, status, interfaces, preview: preview.data, draft, dirty, saving, saved, failure, invalid, patch, save, discard };
 }

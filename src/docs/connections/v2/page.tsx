@@ -1,12 +1,13 @@
+import { useMediaQuery } from "@/hooks/use-media-query";
 import { useTranslation } from 'react-i18next';
 
 import { closeConnections } from "@/api/connections";
-import { Button } from "@/component/v2/button";
-import { MainContainer } from "@/component/v2/card";
-import Loading from "@/component/v2/loading";
-import { Modal, ModalBody, ModalContent, ModalFooter, ModalHeader, ModalTitle } from "@/component/v2/modal";
-import { Spinner } from "@/component/v2/spinner";
-import { GlobalToastContext } from "@/component/v2/toast";
+import { Button } from "@/ui/button";
+import { MainContainer } from "@/ui/card";
+import Loading from "@/ui/loading";
+import { Modal, ModalBody, ModalContent, ModalFooter, ModalHeader, ModalTitle } from "@/ui/modal";
+import { Spinner } from "@/ui/spinner";
+import { GlobalToastContext } from "@/ui/toast";
 import { ConnectionRow, ConnectionTableHeader, MobileConnectionSort, connectionRowHeight, sortConnections, type SortBy, type SortOrder } from "./connection-table";
 import type { Connection, Counter } from "@/contract/connection";
 import { useConnectionStream } from "./use-connection-stream";
@@ -15,10 +16,11 @@ import { useCountryNames } from "@/common/country-names";
 import { CountryFlag } from "@/component/country-flag";
 import { navigation, useNavigationSnapshot } from "@/hooks/navigation";
 import { AnimatePresence } from "motion/react";
-import { useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useContext, useMemo, useRef, useState } from "react";
 import { VList } from "virtua";
 import { NodeModal } from "../../node/modal";
-import { ConnectionInfo, FlowContainer } from "../components";
+import { ConnectionInfo } from "../connection-info";
+import { FlowContainer } from "../flow-card";
 
 const VIRTUALIZE_THRESHOLD = 40;
 
@@ -50,16 +52,8 @@ function Connections() {
     const [closing, setClosing] = useState(false);
     const [counters, setCounters] = useState<Record<string, Counter>>({});
     const listWrapperRef = useRef<HTMLDivElement>(null);
-    const [isMobile, setIsMobile] = useState(false);
+    const isMobile = useMediaQuery("(max-width: 767px)");
     const rowHeight = isMobile ? connectionRowHeight.mobile : connectionRowHeight.desktop;
-
-    useEffect(() => {
-        const media = window.matchMedia("(max-width: 767px)");
-        const update = () => setIsMobile(media.matches);
-        update();
-        media.addEventListener("change", update);
-        return () => media.removeEventListener("change", update);
-    }, []);
 
     const sortCounters = sortBy === "upload" || sortBy === "download" ? counters : undefined;
     const filterKey = countryFilter?.key;

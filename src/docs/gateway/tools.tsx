@@ -1,3 +1,4 @@
+import { keys } from '@/api/keys';
 import {
   generateGatewayCA,
   getGatewayCA,
@@ -5,9 +6,9 @@ import {
   testGateway,
 } from "@/api/gateway";
 import type { Go } from "@/api/generated-contracts";
-import { Button } from "@/component/v2/button";
+import { Button } from "@/ui/button";
 import type { Config, Headers } from "@/contract/gateway";
-import { errorMessage } from "@/contract/gateway";
+import { errorMessage } from "@/common/error";
 import { Choice, HeaderEditor, TextField } from "./fields";
 import { routingTestHref } from "./test-links";
 import { useState } from "react";
@@ -155,7 +156,7 @@ export function RuleTester({
 
 export function AuthorityPanel() {
   const { t } = useTranslation("gateway");
-  const { data, error, mutate } = useSWR("/api/v2/gateway/ca", getGatewayCA);
+  const { data, error, mutate } = useSWR(keys.gateway.ca, getGatewayCA);
   const [pending, setPending] = useState(false);
   const [failure, setFailure] = useState("");
   const [confirm, setConfirm] = useState(false);

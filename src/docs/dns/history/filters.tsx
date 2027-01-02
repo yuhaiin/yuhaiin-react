@@ -1,9 +1,9 @@
-import { Button } from "@/component/v2/button";
-import { SettingLabel } from "@/component/v2/card";
-import { Input } from "@/component/v2/input";
-import { Modal, ModalBody, ModalContent, ModalFooter, ModalHeader, ModalTitle } from "@/component/v2/modal";
-import { Select } from "@/component/v2/select";
-import Switch from "@/component/v2/switch";
+import { Button } from "@/ui/button";
+import { SettingLabel } from "@/ui/setting-label";
+import { Input } from "@/ui/input";
+import { Modal, ModalBody, ModalContent, ModalFooter, ModalHeader, ModalTitle } from "@/ui/modal";
+import { Select } from "@/ui/select";
+import Switch from "@/ui/switch";
 import { useId, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { emptyFilters, failedOutcomes, outcomes, queryTypes, timeRanges, type FilterState, type TimeRangeKey } from "./format";

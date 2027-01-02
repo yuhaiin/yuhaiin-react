@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Generates src/component/v2/stats/world-map-data.json from Natural Earth
+// Generates src/ui/stats/world-map-data.json from Natural Earth
 // 1:110m Admin 0 countries (public domain), projected with Equal Earth.
 //
 //   curl -LO https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_110m_admin_0_countries.geojson
@@ -15,7 +15,7 @@ if (!input) {
   console.error("usage: node scripts/gen-world-map.mjs <ne_110m_admin_0_countries.geojson>");
   process.exit(2);
 }
-const output = fileURLToPath(new URL("../src/component/v2/stats/world-map-data.json", import.meta.url));
+const output = fileURLToPath(new URL("../src/ui/stats/world-map-data.json", import.meta.url));
 const WIDTH = 1000;
 
 // Equal Earth (Šavrič, Patterson & Jenny, 2018).

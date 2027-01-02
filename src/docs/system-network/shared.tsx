@@ -1,4 +1,4 @@
-import { Badge } from '@/component/v2/badge';
+import { Badge } from '@/ui/badge';
 import type { RouteMatch, RouteTarget, SystemNetworkInterfaces } from '@/contract/system-network';
 import type { TFunction } from 'i18next';
 import { useTranslation } from 'react-i18next';

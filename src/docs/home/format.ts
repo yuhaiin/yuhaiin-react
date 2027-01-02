@@ -1,13 +1,4 @@
-const units = ["B", "KB", "MB", "GB", "TB", "PB"];
-
-export function formatBytes(value = 0, digits = 2, space = "") {
-  let unit = 0;
-  while (value >= 1024 && unit < units.length - 1) {
-    value /= 1024;
-    unit++;
-  }
-  return `${value.toFixed(digits)}${space}${units[unit]}`;
-}
+import { byteUnits as units } from '@/common/format';
 
 /** Use one unit and enough precision to distinguish every tick on an axis. */
 export function formatTrafficTicks(ticks: number[], suffix = ''): string[] {

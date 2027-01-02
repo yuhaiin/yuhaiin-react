@@ -1,9 +1,11 @@
-import "@/i18n";
+import { i18nReady } from "@/i18n";
 import { act, createElement } from "react";
 import { createRoot } from "react-dom/client";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { emptyFilter } from "./model";
 import { TopologyToolbar } from "./toolbar";
+
+await i18nReady;
 
 const hosts: HTMLElement[] = [];
 afterEach(() => { for (const host of hosts.splice(0)) host.remove(); });

@@ -5,7 +5,7 @@ import { createDefaultRuleDraft, type RuleDraft } from '@/contract/route';
 import { SimpleConditions } from './simple-conditions';
 import { buildSimpleMatcher, draftForSave, parseSimpleMatcher } from './draft';
 vi.mock('react-i18next', () => ({ useTranslation: () => ({ t: (key: string) => key }) }));
-vi.mock('@/component/v2/forms', () => ({
+vi.mock('@/ui/forms', () => ({
     SettingSelectVertical: ({ label, value, values, onChange }: { label: string; value: string; values: [string, string][]; onChange: (value: string) => void }) => <select aria-label={label} value={value} onChange={event => onChange(event.target.value)}>{values.map(([label, value]) => <option key={value} value={value}>{label}</option>)}</select>,
     SettingInputVertical: () => null, DropdownSelect: () => null,
 }));

@@ -1,29 +1,29 @@
-import { createShareFeed, deleteShareFeed, getShareFeedToken, listShareFeeds, previewShareFeed, rotateShareFeed, shareFeedsKey, updateShareFeed } from '@/api/subscriptions';
+import { keys } from '@/api/keys';
+import { errorMessage } from "@/common/error";
+import { createShareFeed, deleteShareFeed, getShareFeedToken, listShareFeeds, previewShareFeed, rotateShareFeed, updateShareFeed } from '@/api/subscriptions';
 import { isSecretPlaceholder } from '@/auth/secret-fields';
 import { can, getSession } from '@/auth/session';
 import { apiURL } from '@/auth/transport';
 import { EditorDeleteButton, ResourceEditorFrame, ResourceWorkspace, editorActionsClass, useResourceSelection } from '@/component/resource-workspace';
-import { Badge } from '@/component/v2/badge';
-import { Button } from '@/component/v2/button';
-import { MainContainer } from '@/component/v2/card';
-import { useClipboard } from '@/component/v2/clipboard';
-import { confirmAction } from '@/component/v2/confirmation';
-import { FormSection } from '@/component/v2/form-section';
-import { SettingInputVertical } from '@/component/v2/forms';
-import { Input } from '@/component/v2/input';
-import Loading from '@/component/v2/loading';
-import { SwitchCard } from '@/component/v2/switch';
-import { GlobalToastContext } from '@/component/v2/toast';
+import { Badge } from '@/ui/badge';
+import { Button } from '@/ui/button';
+import { MainContainer } from '@/ui/card';
+import { useClipboard } from '@/ui/clipboard';
+import { confirmAction } from '@/ui/confirmation';
+import { FormSection } from '@/ui/form-section';
+import { SettingInputVertical } from '@/ui/forms';
+import { Input } from '@/ui/input';
+import Loading from '@/ui/loading';
+import { SwitchCard } from '@/ui/switch';
+import { GlobalToastContext } from '@/ui/toast';
 import { defaultShareFeed, shareFeedURL, type ShareFeed, type ShareFeedList } from '@/contract/subscription';
 import { useAsyncAction, useCloseGuard, useEditorDraft } from '@/hooks/use-editor-draft';
 import { Check, ChevronDown, Copy, RefreshCw, Share2 } from 'lucide-react';
 import { useContext, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import useSWR from 'swr';
-import { useDebounceValue } from 'usehooks-ts';
+import { useDebouncedValue } from '@/hooks/use-debounced-value';
 import { ShareEntriesEditor } from './share-entries';
-
-const errorMessage = (error: unknown) => String((error as { msg?: string })?.msg ?? error);
 
 /** Where subscribers reach this instance when the feed sets no base URL. */
 export function defaultShareBase() {
@@ -79,8 +79,8 @@ function ShareFeedEditor({ item, creating, onClose, onSaved, onDeleted }: {
     const [actionError, setActionError] = useState('');
     const { pending, run } = useAsyncAction(error => { const message = errorMessage(error); setActionError(message); ctx.Error(message); });
     const close = useCloseGuard(dirty, pending, onClose);
-    const [entriesKey] = useDebounceValue(JSON.stringify(value.entries), 300);
-    const { data: preview, error: previewError } = useSWR(['/api/v2/share-feeds/preview', entriesKey], ([, key]) => previewShareFeed(JSON.parse(key)), { revalidateOnFocus: false, keepPreviousData: true });
+    const entriesKey = useDebouncedValue(JSON.stringify(value.entries), 300);
+    const { data: preview, error: previewError } = useSWR(keys.shareFeeds.preview(entriesKey), ([, key]) => previewShareFeed(JSON.parse(key)), { revalidateOnFocus: false, keepPreviousData: true });
     const origin = defaultShareBase();
     const insecure = /^http:\/\//i.test(value.baseUrl || origin) && !/^http:\/\/(localhost|127\.0\.0\.1|\[::1\])(:|\/|$)/i.test(value.baseUrl || origin);
     const valid = Boolean(value.name.trim());
@@ -145,7 +145,7 @@ export function shareFeedSummary(feed: ShareFeed, t: (key: string, options: Reco
 
 export default function SharePage() {
     const { t } = useTranslation('group');
-    const { data, error, isLoading, mutate } = useSWR(shareFeedsKey, listShareFeeds, { revalidateOnFocus: false });
+    const { data, error, isLoading, mutate } = useSWR(keys.shareFeeds.list, listShareFeeds, { revalidateOnFocus: false });
     const [query, setQuery] = useState('');
     const all = data?.items ?? [];
     const items = all.filter(item => item.name.toLowerCase().includes(query.trim().toLowerCase()));

@@ -6,12 +6,12 @@ import { useTranslation } from 'react-i18next';
 import { ResolverPicker } from "@/component/resolver-picker";
 import { GatewayPicker } from "@/component/gateway-picker";
 import { RouteTargetPicker } from "@/component/route-target-picker";
-import { Button } from "@/component/v2/button";
-import { SettingLabel } from "@/component/v2/card";
-import { DropdownSelect, SettingInputVertical, SettingSelectVertical, SwitchCard } from "@/component/v2/forms";
-import { Input } from "@/component/v2/input";
+import { Button } from "@/ui/button";
+import { SettingLabel } from "@/ui/setting-label";
+import { DropdownSelect, SettingInputVertical, SettingSelectVertical, SwitchCard } from "@/ui/forms";
+import { Input } from "@/ui/input";
 
-import { Select } from "@/component/v2/select";
+import { Select } from "@/ui/select";
 
 import type { RouteRule, RuleExpr } from "@/contract/route";
 import { changeRuleAction, normalizeRule } from "@/contract/route";

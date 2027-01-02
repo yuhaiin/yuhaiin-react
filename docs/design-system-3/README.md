@@ -10,8 +10,8 @@ No API, settings format, permission or history contract changed.
 
 ## Tokens
 
-All values live in `src/global.css` and are mapped by `tailwind.config.js` and
-`src/component/v2/styles.ts`. Accent palettes (Olive default, Terracotta, Plum,
+All values live in `src/global.css` and are mapped by its `@theme` block and
+`src/ui/styles.ts`. Accent palettes (Olive default, Terracotta, Plum,
 Brass, Graphite) are unchanged.
 
 ### Neutrals (warm, low chroma)
@@ -89,7 +89,7 @@ The tab bar (`src/docs/nav/BottomNav.tsx`):
 The App Bar (`src/docs/nav/NavBarContainer.tsx`):
 
 - **Section tabs** (`SectionTabs.tsx`): a tab owns several pages (Nodes: Nodes, Selectors, Subscribe …). They are listed in a 44px scrollable second row, so they are one tap away instead of behind the drawer. The row is hidden while a record is open on a phone, on viewports shorter than 500px and when the section has one readable page. `html[data-section-tabs]` raises `--mobile-app-bar-height` to 100px; page padding, toasts and sticky offsets follow the token.
-- **Back**: an open record on a phone replaces the menu button with Back. Details render `DetailBack` (`src/component/v2/detail-back.tsx`), which registers its action with the App Bar (`src/hooks/app-bar.ts`) and only draws its own button when no App Bar hosts it (from md, where the detail sits beside its list).
+- **Back**: an open record on a phone replaces the menu button with Back. Details render `DetailBack` (`src/ui/detail-back.tsx`), which registers its action with the App Bar (`src/hooks/app-bar.ts`) and only draws its own button when no App Bar hosts it (from md, where the detail sits beside its list).
 - **Refresh**: the Android refresh button and pull-to-refresh (`PullToRefresh.tsx`, touch, phone shell) revalidate the page's data in place (`useSoftRefresh`); nothing remounts and scroll, drafts and open records stay. A full reload remains in the drawer for the Android app. Add `data-no-pull-refresh` to an area that owns vertical drags.
 
 Touch behavior (`src/global.css`): no tap highlight or double-tap zoom delay on controls, no text selection or long-press callout on chrome and buttons (fields keep selection), the page scroller contains overscroll, and `<summary>` rows are 44px on touch phones. `haptic()` (`src/common/haptics.ts`) gives a short tick for VPN connect/disconnect and an armed pull.

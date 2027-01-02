@@ -1,12 +1,13 @@
+import { keys } from '@/api/keys';
 import { EditorDeleteButton, editorActionsClass } from '@/component/resource-workspace';
-import { DetailBack } from '@/component/v2/detail-back';
+import { DetailBack } from '@/ui/detail-back';
 import { StageChangeButton } from "@/component/configuration-change";
-import { confirmAction } from '@/component/v2/confirmation';
+import { confirmAction } from '@/ui/confirmation';
 import { applyRouteChanges, createRule, deleteRule, getRule, saveRule } from '@/api/route';
-import Loading from '@/component/v2/loading';
-import { Button } from '@/component/v2/button';
-import { Spinner } from '@/component/v2/spinner';
-import { GlobalToastContext } from '@/component/v2/toast';
+import Loading from '@/ui/loading';
+import { Button } from '@/ui/button';
+import { Spinner } from '@/ui/spinner';
+import { GlobalToastContext } from '@/ui/toast';
 import { createDefaultRuleDraft, type RuleDraft, type RuleItem } from '@/contract/route';
 import { useAsyncAction, useCloseGuard, useEditorDraft } from '@/hooks/use-editor-draft';
 import { Save } from 'lucide-react';
@@ -33,13 +34,13 @@ export function RuleEditor({ item, creating, initial, options, blocked = false, 
     const { mutate: refreshCache } = useSWRConfig();
     const [actionError, setActionError] = useState('');
     const [deleted, setDeleted] = useState(false);
-    const { data, error, isLoading, mutate } = useSWR(!creating && item ? ['/api/v2/route/rules/detail', item.id] : null,
+    const { data, error, isLoading, mutate } = useSWR(!creating && item ? keys.route.rule(item.id) : null,
         () => getRule(item!.id), { revalidateOnFocus: false });
     const createDraft = useCallback(() => initial ?? createDefaultRuleDraft(), [initial]);
     const { value: draft, setValue: setDraft, dirty, commit } = useEditorDraft(creating ? 'new-rule' : item?.id ?? null, data, createDraft);
     const { pending, run } = useAsyncAction(error => {
         const message = error instanceof Error ? error.message : String((error as { msg?: string })?.msg ?? error);
-        setActionError(message); ctx.Error(message); void refreshCache('/api/v2/route/activation');
+        setActionError(message); ctx.Error(message); void refreshCache(keys.route.activation);
     });
     const busy = pending || blocked;
     const back = useCloseGuard(dirty, busy, onBack);
@@ -54,9 +55,9 @@ export function RuleEditor({ item, creating, initial, options, blocked = false, 
                 saved = creating && draft.rule.revision === 0 ? await createRule(draftForSave(draft)) : await saveRule(draft.rule.id, draftForSave(draft));
                 commit(saved);
                 await mutate(saved, { revalidate: false });
-                void refreshCache('/api/v2/route/lists/options');
+                void refreshCache(keys.route.listOptions);
             }
-            void refreshCache('/api/v2/route/activation');
+            void refreshCache(keys.route.activation);
             await applyRouteChanges();
             ctx.Info(deleted ? 'rule deleted' : 'rule applied');
             onSaved(deleted ? null : saved);
@@ -69,7 +70,7 @@ export function RuleEditor({ item, creating, initial, options, blocked = false, 
             await deleteRule(item.id);
             setDeleted(true);
             commit(draft);
-            void refreshCache('/api/v2/route/activation');
+            void refreshCache(keys.route.activation);
             await applyRouteChanges();
             ctx.Info('rule deleted');
             onSaved(null);

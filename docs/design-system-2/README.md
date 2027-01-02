@@ -14,7 +14,7 @@ The implementation was verified with browser captures using the same synthetic M
 
 ## Actual tokens
 
-The implementation is in `src/global.css`, mapped through `tailwind.config.js` and `src/component/v2/styles.ts`. Compatibility aliases remain so existing consumers keep their APIs.
+The implementation is in `src/global.css`, mapped through its `@theme` block and `src/ui/styles.ts`. Compatibility aliases remain so existing consumers keep their APIs.
 
 | Role | CSS variables / actual values |
 | --- | --- |

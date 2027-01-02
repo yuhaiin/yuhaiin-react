@@ -1,10 +1,11 @@
-import { confirmAction } from '@/component/v2/confirmation';
+import { keys } from '@/api/keys';
+import { confirmAction } from '@/ui/confirmation';
 import { createRouteProfile, deleteRouteProfile, getRouteProfiles, saveRouteProfile, type RouteProfile } from '@/api/android';
-import { Badge } from '@/component/v2/badge';
-import { Button } from '@/component/v2/button';
-import { Card, CardBody } from '@/component/v2/card';
-import { Input, Textarea } from '@/component/v2/input';
-import Loading from '@/component/v2/loading';
+import { Badge } from '@/ui/badge';
+import { Button } from '@/ui/button';
+import { Card, CardBody } from '@/ui/card';
+import { Input, Textarea } from '@/ui/input';
+import Loading from '@/ui/loading';
 import { useState, type FC } from 'react';
 import { useTranslation } from 'react-i18next';
 import useSWR from 'swr';
@@ -18,7 +19,7 @@ export default function AndroidRoutesPage() {
 
 const RouteProfiles: FC = () => {
     const { t } = useTranslation('android');
-    const { data, error, mutate } = useSWR('android/routes', getRouteProfiles);
+    const { data, error, mutate } = useSWR(keys.android.routes, getRouteProfiles);
     const [name, setName] = useState('');
     const [message, setMessage] = useState<string>();
     if (error) return <p className="text-sm text-ui-danger">{errorText(error)}</p>;

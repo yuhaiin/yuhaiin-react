@@ -1,18 +1,20 @@
-import { confirmAction } from '@/component/v2/confirmation';
-import { PageHeader } from '@/component/v2/page-header';
-import { usePageVisible } from "@/common/hooks";
+import { errorMessage } from "@/common/error";
+import { confirmAction } from '@/ui/confirmation';
+import { PageHeader } from '@/ui/page-header';
+import { usePageVisible } from "@/hooks/use-page-visible";
 import { LogDetailModal } from "./log-detail";
 import { LogRingBuffer, levelStyles, matchesLogFilter, parseLogLine, type LogEntry, type LogLevel } from "./log-buffer";
 import { exportAndroidLogs, getAndroidLogs, startDownload } from '@/api/android';
 import { useAndroidPlatform } from '@/hooks/use-android-platform';
 
 import { AuthenticatedEventSource } from "@/auth/event-stream";
-import { Badge } from "@/component/v2/badge"
-import { Button } from "@/component/v2/button"
-import { Card, CardBody, CardHeader, FilterSearch, MainContainer } from '@/component/v2/card'
-import { Dropdown, DropdownContent, DropdownGroup, DropdownItem, DropdownLabel, DropdownRadioGroup, DropdownRadioItem, DropdownTrigger } from '@/component/v2/dropdown';
-import { Select } from '@/component/v2/select';
-import { ToggleGroup, ToggleItem } from "@/component/v2/togglegroup"
+import { Badge } from "@/ui/badge"
+import { Button } from "@/ui/button"
+import { Card, CardBody, CardHeader, MainContainer } from '@/ui/card';
+import { FilterSearch } from '@/ui/filter-search';
+import { Dropdown, DropdownContent, DropdownGroup, DropdownItem, DropdownLabel, DropdownRadioGroup, DropdownRadioItem, DropdownTrigger } from '@/ui/dropdown';
+import { Select } from '@/ui/select';
+import { ToggleGroup, ToggleItem } from "@/ui/togglegroup"
 import type { LogBatch } from "@/contract/tools"
 import { clsx } from "clsx"
 import { ArrowUp, Download, Pause, Play, Radio, SlidersHorizontal, Trash2 } from 'lucide-react'
@@ -36,7 +38,6 @@ const SCROLL_AWAY_KEYS = ["ArrowDown", "PageDown", "End", " "];
 const normalizeSearch = (term: string) => term.trim().toLowerCase();
 const MIN_LEVELS: readonly LogLevel[] = ["TRACE", "DEBUG", "INFO", "WARN", "ERROR"];
 const LEVEL_LABEL_KEY: Partial<Record<LogLevel, string>> = { TRACE: 'V', DEBUG: 'D', INFO: 'I', WARN: 'W', ERROR: 'E' };
-const errorText = (e: unknown) => e instanceof Error ? e.message : String(e);
 
 
 
@@ -218,7 +219,7 @@ export default function LogComponent() {
                 setLogError(undefined);
             } catch (error) {
                 if (stopped) return;
-                setLogError({ code: 500, msg: errorText(error) });
+                setLogError({ code: 500, msg: errorMessage(error) });
             }
             if (!stopped) timer = window.setTimeout(poll, ANDROID_POLL_MS);
         };
@@ -323,7 +324,7 @@ export default function LogComponent() {
         setExporting(true)
         setActionError(undefined)
         try { startDownload(await exportAndroidLogs()) }
-        catch (error) { setActionError(errorText(error)) }
+        catch (error) { setActionError(errorMessage(error)) }
         finally { setExporting(false) }
     }, [androidT])
 

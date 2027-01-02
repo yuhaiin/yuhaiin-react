@@ -1,14 +1,16 @@
+import { keys } from '@/api/keys';
+import { authScope } from '@/auth/session';
 import { usePermission } from '@/auth/context';
 import { grantActive, oauthServer, type OAuthClient, type OAuthClientType, type OAuthGrant, type OAuthServerOverview, type OAuthServerSettings, type OAuthToken } from '@/auth/oauth-server';
-import { Badge } from '@/component/v2/badge';
-import { Button } from '@/component/v2/button';
-import { Card, CardBody, CardHeader } from '@/component/v2/card';
-import { useClipboard } from '@/component/v2/clipboard';
-import { confirmAction } from '@/component/v2/confirmation';
-import { Input, Textarea } from '@/component/v2/input';
-import { MultiSelectChips } from '@/component/v2/multi-select';
-import { Select } from '@/component/v2/select';
-import { SwitchCard } from '@/component/v2/switch';
+import { Badge } from '@/ui/badge';
+import { Button } from '@/ui/button';
+import { Card, CardBody, CardHeader } from '@/ui/card';
+import { useClipboard } from '@/ui/clipboard';
+import { confirmAction } from '@/ui/confirmation';
+import { Input, Textarea } from '@/ui/input';
+import { MultiSelectChips } from '@/ui/multi-select';
+import { Select } from '@/ui/select';
+import { SwitchCard } from '@/ui/switch';
 import { useState, type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import useSWR from 'swr';
@@ -35,7 +37,7 @@ function CopyValue({ label, value }: { label: string; value?: string }) {
  * specific OAuth logic here; MCP is one resource of the shared server.
  */
 export function OAuthServerAdmin() {
-    const { data: overview, error, mutate } = useSWR('oauth-server-overview', oauthServer.overview);
+    const { data: overview, error, mutate } = useSWR(keys.auth.oauthOverview(authScope()), oauthServer.overview);
     const { t } = useTranslation('auth');
     if (error) return <Card><CardBody><p role="alert" className="text-sm text-ui-danger">{t('requestFailed')}</p></CardBody></Card>;
     if (!overview) return <p role="status" className="text-sm text-ui-muted">{t('oauthServer.loading')}</p>;
@@ -100,7 +102,7 @@ function ServerSettings({ overview, onSaved }: { overview: OAuthServerOverview; 
 function MCPResource({ overview }: { overview: OAuthServerOverview }) {
     const { t } = useTranslation('auth');
     const resource = overview.resources.find(item => item.id === 'mcp');
-    const { data: grants } = useSWR(resource ? 'oauth-all-grants' : null, () => oauthServer.grants(true), { refreshInterval: 60000 });
+    const { data: grants } = useSWR(resource ? keys.auth.oauthAllGrants(authScope()) : null, () => oauthServer.grants(true), { refreshInterval: 60000 });
     if (!resource) return null;
     const connected = (grants ?? []).filter(grant => grant.resourceId === 'mcp' && grantActive(grant));
     const active = overview.settings.enabled && resource.enabled && Boolean(overview.settings.issuer);
@@ -130,7 +132,7 @@ const lines = (value: string) => value.split('\n').map(line => line.trim()).filt
 function Clients({ overview }: { overview: OAuthServerOverview }) {
     const { t } = useTranslation('auth');
     const writable = usePermission('security:write');
-    const { data: clients, error: loadError, mutate } = useSWR('oauth-clients', oauthServer.clients);
+    const { data: clients, error: loadError, mutate } = useSWR(keys.auth.oauthClients(authScope()), oauthServer.clients);
     const [draft, setDraft] = useState<ClientDraft>(emptyDraft);
     const [secret, setSecret] = useState<{ id: string; secret: string; scopes: string[] } | null>(null);
     const [busy, setBusy] = useState(false); const [error, setError] = useState('');
@@ -204,7 +206,7 @@ function Clients({ overview }: { overview: OAuthServerOverview }) {
 
 function AllGrants() {
     const { t } = useTranslation('auth');
-    const { data: grants, error: loadError, mutate } = useSWR('oauth-all-grants', () => oauthServer.grants(true), { refreshInterval: 60000 });
+    const { data: grants, error: loadError, mutate } = useSWR(keys.auth.oauthAllGrants(authScope()), () => oauthServer.grants(true), { refreshInterval: 60000 });
     const [open, setOpen] = useState<string | null>(null);
     const [busy, setBusy] = useState(false); const [error, setError] = useState('');
     const revoke = async (grant: OAuthGrant) => {
@@ -239,7 +241,7 @@ function AllGrants() {
 
 function GrantTokens({ grant }: { grant: string }) {
     const { t } = useTranslation('auth');
-    const { data, error } = useSWR(['oauth-grant-tokens', grant], () => oauthServer.tokens(grant));
+    const { data, error } = useSWR(keys.auth.oauthGrantTokens(authScope(), grant), () => oauthServer.tokens(grant));
     const [now] = useState(() => Date.now());
     const status = (token: OAuthToken) => token.revoked ? t('oauthServer.status.revoked') : token.expiresAt * 1000 <= now ? t('oauthServer.status.expired') : t('oauthServer.status.active');
     if (error) return <p role="alert" className="text-sm text-ui-danger">{t('requestFailed')}</p>;

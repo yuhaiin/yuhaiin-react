@@ -1,3 +1,4 @@
+import { keys } from '@/api/keys';
 import { RecoveryFailure } from './requirements';
 import { VerifyBackupDialog } from './verify-dialog';
 import { useContext, useEffect, useRef, useState } from 'react';
@@ -8,12 +9,13 @@ import { createRecoveryBackup, deleteRecoveryBackup, getRecoveryBackups, retryRe
 import type { RecoveryBackup, RecoveryPolicy } from '@/api/backup';
 import { downloadRecoveryBackup, saveRecoveryMetadata } from '@/api/backup-download';
 import { useAsyncAction } from '@/hooks/use-editor-draft';
-import { PostQuantumSetting } from '@/component/post-quantum';
-import { Button } from '@/component/v2/button';
-import { Card, CardBody, CardHeader, IconBox, SettingLabel } from '@/component/v2/card';
-import { ConfirmModal } from '@/component/v2/confirm';
-import { Select, SettingInputVertical, SwitchCard } from '@/component/v2/forms';
-import { GlobalToastContext } from '@/component/v2/toast';
+import { Button } from '@/ui/button';
+import { Card, CardBody, CardHeader } from '@/ui/card';
+import { IconBox } from '@/ui/icon-box';
+import { SettingLabel } from '@/ui/setting-label';
+import { ConfirmModal } from '@/ui/confirm';
+import { Select, SettingInputVertical, SwitchCard } from '@/ui/forms';
+import { GlobalToastContext } from '@/ui/toast';
 
 export const defaultRecoveryPolicy: RecoveryPolicy = {
     enabled: false, target: 'local', recipient: '', intervalMinutes: 1440,
@@ -45,7 +47,7 @@ export function RecoveryBackupPanel({ policy, onChange, dirty, saving, onSave }:
         const text = error instanceof Error ? error.message : String((error as { msg?: string })?.msg ?? error);
         toast.Error(text === 'large_download_requires_streaming' ? t('recoveryBackup.largeDownload') : text);
     });
-    const { data, error, mutate } = useSWR('/api/v2/backup/recovery', getRecoveryBackups, {
+    const { data, error, mutate } = useSWR(keys.backup.recovery, getRecoveryBackups, {
         refreshInterval: current => waiting || current?.items.some(active) ? 3000 : 0,
         revalidateOnFocus: false,
         onSuccess: current => { if (!current.items.some(active)) setWaiting(false); },
@@ -112,12 +114,6 @@ export function RecoveryBackupPanel({ policy, onChange, dirty, saving, onSave }:
                     {/^age1(?!pq1)/.test(value.recipient) && <p role="note" className="text-sm text-ui-warning">{t('recoveryBackup.classicalRecipient')}</p>}
                     <p className="text-sm text-ui-muted">{t('recoveryBackup.keyHint')}</p>
                     <code className="mt-2 block break-all text-xs">yuhaiin recovery keygen -identity-file /private/recovery.key</code>
-                </div>
-                <div className="min-w-0 md:col-span-2">
-                    <PostQuantumSetting active={!!value.requirePostQuantum}>
-                        <SwitchCard label={t('recoveryBackup.requirePostQuantum')} description={t('recoveryBackup.requirePostQuantumHint')}
-                            checked={value.requirePostQuantum ?? false} onCheckedChange={required => update({ requirePostQuantum: required || undefined })} />
-                    </PostQuantumSetting>
                 </div>
                 <div><SettingLabel>{t('recoveryBackup.target')}</SettingLabel>
                     <Select ariaLabel={t('recoveryBackup.target')} value={value.target} onValueChange={target => update({ target })}

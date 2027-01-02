@@ -1,22 +1,25 @@
+import { keys, under } from '@/api/keys';
+import { errorMessage, errorRaw } from "@/common/error";
 import { hasSecretPlaceholder } from "@/auth/secret-fields";
-import { confirmAction } from '@/component/v2/confirmation';
+import { confirmAction } from '@/ui/confirmation';
 import { useAsyncAction, useCloseGuard } from "@/hooks/use-editor-draft";
-import { NodeEditor, NodeProtocolChain } from "./NodeEditor";
+import { NodeEditor } from "./NodeEditor";
+import { NodeProtocolChain } from "./protocol-chain";
 
 import { createNode, getNode, saveNode, useNode } from "@/api/nodes";
 import { useSWRConfig } from 'swr';
 
-import { Button } from "@/component/v2/button";
-import { SettingSelectVertical, SwitchCard } from "@/component/v2/forms";
+import { Button } from "@/ui/button";
+import { SettingSelectVertical, SwitchCard } from "@/ui/forms";
 import { nodeTemplates, templateChain, chainTemplate, type NodeTemplate } from "./templates";
 
-import { useClipboard } from "@/component/v2/clipboard";
-import { Dropdown, DropdownContent, DropdownItem, DropdownTrigger } from "@/component/v2/dropdown";
+import { useClipboard } from "@/ui/clipboard";
+import { Dropdown, DropdownContent, DropdownItem, DropdownTrigger } from "@/ui/dropdown";
 
-import Loading, { Error as ErrorDisplay } from "@/component/v2/loading";
+import Loading, { Error as ErrorDisplay } from "@/ui/loading";
 import { NodeEditorSurface } from "./editor-surface";
-import { Spinner } from "@/component/v2/spinner";
-import { GlobalToastContext } from "@/component/v2/toast";
+import { Spinner } from "@/ui/spinner";
+import { GlobalToastContext } from "@/ui/toast";
 import type { Node, NodeProtocol } from "@/contract/node";
 import { createDefaultNode, createDefaultProtocol, normalizeNode, normalizeProtocol } from "@/contract/node";
 import { Clipboard, ClipboardCheck, Trash } from "lucide-react";
@@ -45,24 +48,6 @@ type APIError = {
     msg?: string;
     raw?: unknown;
 };
-
-function errorMessage(error: unknown) {
-    if (error && typeof error === "object" && "msg" in error && typeof (error as APIError).msg === "string") {
-        return (error as APIError).msg ?? "request failed";
-    }
-    if (error instanceof Error) return error.message;
-    return String(error);
-}
-
-function errorRaw(raw: unknown): string | undefined {
-    if (raw === undefined || raw === null) return undefined;
-    if (typeof raw === "string") return raw;
-    try {
-        return JSON.stringify(raw);
-    } catch {
-        return String(raw);
-    }
-}
 
 function cloneNode(value: Node) {
     return normalizeNode(JSON.parse(JSON.stringify(value)) as Node);
@@ -209,9 +194,9 @@ const NodeModalComponent: FC<NodeModalProps> = ({
             if (isNew) created.current = true;
             const fresh = cloneNode(saved);
             setEditor({ draft: fresh, baseline: JSON.stringify(fresh) });
-            void refreshCache(['/api/v2/nodes/detail', saved.id], saved, { revalidate: false });
-            void refreshCache('/api/v2/nodes/groups');
-            void refreshCache(key => Array.isArray(key) && key[0] === '/api/v2/nodes/group-page');
+            void refreshCache(keys.nodes.detail(saved.id), saved, { revalidate: false });
+            void refreshCache(keys.nodes.groups);
+            void refreshCache(under('/api/v2/nodes/list'));
             onChanged?.(saved);
             if (makeDefault) await useNode(saved.id);
             setMakeDefault(false);

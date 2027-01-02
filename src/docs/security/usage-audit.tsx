@@ -1,7 +1,8 @@
+import { keys } from '@/api/keys';
 import { authScope } from '@/auth/session';
-import { Button } from '@/component/v2/button';
-import { Input } from '@/component/v2/input';
-import { Select } from '@/component/v2/select';
+import { Button } from '@/ui/button';
+import { Input } from '@/ui/input';
+import { Select } from '@/ui/select';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import useSWR from 'swr';
@@ -16,7 +17,7 @@ export function UsageAuditList({ owner, preset, from, to }: { owner: string; pre
     const before = cursors[cursors.length - 1];
     const scope = authScope();
     const validRange = preset !== 'custom' || Boolean(from && to);
-    const { data, error, isLoading, mutate } = useSWR(validRange ? [scope, 'usage-audit', owner, preset, from, to, result, filter.source, filter.target, before] : null,
+    const { data, error, isLoading, mutate } = useSWR(validRange ? keys.auth.usageAudit(scope, owner, preset, from, to, result, filter.source, filter.target, before) : null,
         () => fetchUsage<UsageAuditPage>('/audit', { owner, result, ...filter, before, limit: '50', ...usageRange(preset, from, to) }), { refreshInterval: before ? 0 : 10000, keepPreviousData: false });
     return <section className="space-y-3" aria-label={t('usage.audit')}>
         <div className="flex flex-wrap items-center justify-between gap-2"><h3 className="m-0 font-medium">{t('usage.audit')}</h3><Button disabled={isLoading} onClick={() => void mutate()}>{t('refresh')}</Button></div>

@@ -1,4 +1,4 @@
-import "@/i18n";
+import { i18nReady } from "@/i18n";
 import type { DNSHistoryRecord } from "@/api/dns-history";
 import { authorizeTest, resetTestAuth } from "@/test/auth";
 import { navigation } from "@/hooks/navigation";
@@ -7,6 +7,8 @@ import { createRoot, type Root } from "react-dom/client";
 import { SWRConfig } from "swr";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import DNSHistoryPage from "./page";
+
+await i18nReady;
 
 const api = vi.hoisted(() => ({
     listDNSHistory: vi.fn(),
@@ -19,7 +21,7 @@ const api = vi.hoisted(() => ({
 vi.mock("@/api/dns-history", () => api);
 vi.mock("@/api/inbounds", () => ({ listInbounds: vi.fn(async () => ({ items: [{ id: "tun", name: "TUN" }], page: { page: 1, pageSize: 200, total: 1 } })) }));
 const confirm = vi.hoisted(() => ({ answer: true }));
-vi.mock("@/component/v2/confirmation", () => ({ confirmAction: vi.fn(async () => confirm.answer) }));
+vi.mock("@/ui/confirmation", () => ({ confirmAction: vi.fn(async () => confirm.answer) }));
 
 function record(id: number, overrides: Partial<DNSHistoryRecord> = {}): DNSHistoryRecord {
     return {

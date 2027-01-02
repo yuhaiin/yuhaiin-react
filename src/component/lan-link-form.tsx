@@ -1,11 +1,12 @@
+import { keys } from '@/api/keys';
 import { listLANLinkNetworks } from "@/api/inbounds";
 import { getNodeExtraInfo } from "@/api/nodes";
 import type { Go } from "@/api/generated-contracts";
 import { TCPSettingsEditor } from "@/component/tcp-settings";
-import { Badge } from "@/component/v2/badge";
-import { FormSection } from "@/component/v2/form-section";
-import { SettingInputVertical, SettingValue, SwitchCard } from "@/component/v2/forms";
-import { InputList } from "@/component/v2/listeditor";
+import { Badge } from "@/ui/badge";
+import { FormSection } from "@/ui/form-section";
+import { SettingInputVertical, SettingValue, SwitchCard } from "@/ui/forms";
+import { InputList } from "@/ui/listeditor";
 import { useTranslation } from "react-i18next";
 import useSWR from "swr";
 
@@ -14,7 +15,7 @@ export function LANLinkInboundForm({ value, onChange }: {
     onChange: (patch: Partial<Go.inbound.LANLinkGateway>) => void;
 }) {
     const { t } = useTranslation("ui");
-    const { data: detected, error } = useSWR("lan-link-networks", listLANLinkNetworks, { revalidateOnFocus: false, shouldRetryOnError: false });
+    const { data: detected, error } = useSWR(keys.lanLink.networks, listLANLinkNetworks, { revalidateOnFocus: false, shouldRetryOnError: false });
     const networks = value.networks ?? [];
     const toggle = (cidr: string) => onChange({
         networks: networks.includes(cidr) ? networks.filter(item => item !== cidr) : [...networks, cidr],
@@ -81,7 +82,7 @@ export function LANLinkPath({ endpoint, path }: { endpoint?: string; path?: stri
 /** Live state of a LAN Link outbound, shown in its node editor. */
 export function LANLinkRuntimeInfo({ nodeId }: { nodeId: string }) {
     const { t } = useTranslation("ui");
-    const { data, error } = useSWR(["lan-link-status", nodeId], () => getNodeExtraInfo(nodeId),
+    const { data, error } = useSWR(keys.lanLink.status(nodeId), () => getNodeExtraInfo(nodeId),
         { refreshInterval: 5_000, revalidateOnFocus: false, shouldRetryOnError: false });
     const link = data?.lan_link;
     const variant = link?.state === "connected" ? "success" : link?.state === "connecting" ? "warning" : "muted";

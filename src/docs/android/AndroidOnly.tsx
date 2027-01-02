@@ -1,5 +1,5 @@
-import { Card, CardBody, MainContainer } from '@/component/v2/card';
-import { PageHeader } from '@/component/v2/page-header';
+import { Card, CardBody, MainContainer } from '@/ui/card';
+import { PageHeader } from '@/ui/page-header';
 import { useAndroidPlatform } from '@/hooks/use-android-platform';
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';

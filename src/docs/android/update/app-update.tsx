@@ -1,8 +1,10 @@
+import { keys } from '@/api/keys';
 import { androidUpdateAction, getAndroidApp, getAndroidUpdate, type AndroidUpdate } from '@/api/android';
-import { Button } from '@/component/v2/button';
-import { Card, CardBody, CardHeader, IconBox } from '@/component/v2/card';
-import Loading from '@/component/v2/loading';
-import { Select } from '@/component/v2/select';
+import { Button } from '@/ui/button';
+import { Card, CardBody, CardHeader } from '@/ui/card';
+import { IconBox } from '@/ui/icon-box';
+import Loading from '@/ui/loading';
+import { Select } from '@/ui/select';
 import { useState, type FC } from 'react';
 import { useTranslation } from 'react-i18next';
 import useSWR from 'swr';
@@ -18,8 +20,8 @@ export const updatePolling = (u: AndroidUpdate) => updateBusy(u) || u.stage === 
 /** App update for the Android app, shown on About in place of the desktop self-update. */
 export const AndroidAppUpdate: FC<{ className?: string }> = ({ className }) => {
     const { t } = useTranslation('android');
-    const { data: app } = useSWR('android/app', getAndroidApp);
-    const { data, error, mutate } = useSWR('android/update', getAndroidUpdate, {
+    const { data: app } = useSWR(keys.android.app, getAndroidApp);
+    const { data, error, mutate } = useSWR(keys.android.update, getAndroidUpdate, {
         refreshInterval: current => current && updatePolling(current) ? 1000 : 0,
     });
     const [actionError, setActionError] = useState<string>();

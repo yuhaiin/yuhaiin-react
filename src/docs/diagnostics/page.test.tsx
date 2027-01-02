@@ -1,13 +1,15 @@
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, expect, it, vi } from 'vitest';
-import '@/i18n';
+import { i18nReady } from '@/i18n';
 import type { DiagnosticReport } from '@/contract/tools';
 import { runDiagnostics } from '@/api/tools';
 import Page from './page';
 
+await i18nReady;
+
 vi.mock('@/api/tools', () => ({ runDiagnostics: vi.fn() }));
-vi.mock('@/component/v2/clipboard', () => ({ useClipboard: () => ({ copy: vi.fn(), reset: vi.fn(), manualCopyModal: null, copied: false }) }));
+vi.mock('@/ui/clipboard', () => ({ useClipboard: () => ({ copy: vi.fn(), reset: vi.fn(), manualCopyModal: null, copied: false }) }));
 let root: Root;
 let host: HTMLDivElement;
 afterEach(() => { if (root) act(() => root.unmount()); host?.remove(); vi.clearAllMocks(); });

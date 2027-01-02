@@ -2,9 +2,9 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'wouter';
 import type { UpdateCompatibility, UpdateConsent, UpdateOperation, UpdateRecoveryReadiness as Readiness } from '@/contract/update';
-import { Button } from '@/component/v2/button';
-import Switch from '@/component/v2/switch';
-import { Modal, ModalBody, ModalContent, ModalFooter, ModalHeader, ModalTitle } from '@/component/v2/modal';
+import { Button } from '@/ui/button';
+import Switch from '@/ui/switch';
+import { Modal, ModalBody, ModalContent, ModalFooter, ModalHeader, ModalTitle } from '@/ui/modal';
 
 export function canInstallUpdate(compatibility?: UpdateCompatibility, recovery?: Readiness): boolean {
     if (recovery && !recovery.ready) return false;

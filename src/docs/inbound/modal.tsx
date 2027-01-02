@@ -1,17 +1,19 @@
-import { confirmAction } from '@/component/v2/confirmation';
+import { keys } from '@/api/keys';
+import { errorOf } from "@/common/error";
+import { confirmAction } from '@/ui/confirmation';
 import { ResourceEditorFrame, EditorDeleteButton, editorActionsClass } from '@/component/resource-workspace';
 import { useAsyncAction, useCloseGuard, useEditorDraft } from "@/hooks/use-editor-draft";
 import { LANLinkClients } from "./lan-link-clients";
 import { InboundRuntimePanel } from "./runtime";
 import { InboundTaskEditor } from "./task-editor";
 import { initialInbound, presetInbound, type InboundPreset } from "./presets";
-import { SettingSelectVertical } from "@/component/v2/forms";
+import { SettingSelectVertical } from "@/ui/forms";
 
 import { useTranslation } from 'react-i18next';
 import { createInbound, getInbound, getInboundCapabilities, InboundRuntimeStatus, listInboundEvents, saveInbound } from "@/api/inbounds";
 import { APIError } from "@/api/client";
-import { Button } from "@/component/v2/button";
-import { FormSection } from "@/component/v2/form-section";
+import { Button } from "@/ui/button";
+import { FormSection } from "@/ui/form-section";
 
 
 
@@ -20,26 +22,10 @@ import { isSecretReferenceConflict, refreshSecretReferences } from "@/auth/secre
 import { Check } from "lucide-react";
 import { FC, useContext, useState } from "react";
 import useSWR from "swr";
-import Loading from "../../component/v2/loading";
-import { GlobalToastContext } from "../../component/v2/toast";
+import Loading from "@/ui/loading";
+import { GlobalToastContext } from "@/ui/toast";
 import { inboundSSHIDProblems } from "./ssh-environment";
 import { inboundHostLoopbackProblems } from "./ssh-host-loopback";
-
-function errorOf(error: unknown): APIError | undefined {
-    if (!error) return undefined;
-    if (typeof error === "object" && "code" in error && "msg" in error) return error as APIError;
-    return { code: 500, msg: error instanceof Error ? error.message : String(error) };
-}
-
-function errorRaw(raw: unknown): string | undefined {
-    if (raw === undefined || raw === null) return undefined;
-    if (typeof raw === "string") return raw;
-    try {
-        return JSON.stringify(raw);
-    } catch {
-        return String(raw);
-    }
-}
 
 const InboundModal: FC<{
     show: boolean;
@@ -63,18 +49,18 @@ const InboundModal: FC<{
         setPreset('local');
         setSaveError('');
     }
-    const { data: capabilities, error: capabilitiesError, mutate: refreshCapabilities } = useSWR(show ? '/api/v2/inbounds/capabilities' : null, getInboundCapabilities);
+    const { data: capabilities, error: capabilitiesError, mutate: refreshCapabilities } = useSWR(show ? keys.inbounds.capabilities : null, getInboundCapabilities);
 
     const ctx = useContext(GlobalToastContext);
     const shouldFetch = show && id !== "" && !isNew;
 
     const { data, error, isLoading, mutate } = useSWR(
-        shouldFetch ? `/api/v2/inbounds/${id}` : null,
+        shouldFetch ? keys.inbounds.detail(id) : null,
         () => getInbound(id),
         { shouldRetryOnError: false, keepPreviousData: false, revalidateOnFocus: false },
     );
     const { data: events = [], isLoading: eventsLoading } = useSWR(
-        shouldFetch ? `/api/v2/inbounds/${id}/events` : null,
+        shouldFetch ? keys.inbounds.events(id) : null,
         () => listInboundEvents(id),
         { refreshInterval: 3000, revalidateOnFocus: true, shouldRetryOnError: false },
     );
@@ -164,5 +150,3 @@ const InboundModal: FC<{
 };
 
 export { InboundModal };
-
-export { errorOf, errorRaw };

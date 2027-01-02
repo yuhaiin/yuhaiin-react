@@ -1,4 +1,4 @@
-import { confirmAction } from '@/component/v2/confirmation';
+import { confirmAction } from '@/ui/confirmation';
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { SWRConfig } from 'swr';
@@ -70,7 +70,7 @@ it('guards leaving a tab with an unsaved resolver draft', async () => {
     expect(host.textContent).toContain('Cache browser');
 });
 
-vi.mock('@/component/v2/confirmation', () => ({ confirmAction: vi.fn(async () => true) }));
+vi.mock('@/ui/confirmation', () => ({ confirmAction: vi.fn(async () => true) }));
 
 it('opens the FakeIP mappings tab', async () => {
     await render();

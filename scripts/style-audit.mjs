@@ -28,6 +28,10 @@ function countMatches(text, regex) {
   return text.match(regex)?.length ?? 0;
 }
 
+// Tailwind's `!utility`, optionally after a variant (`sm:!px-4`). A hyphenated name cannot be a
+// JavaScript negation; single-word utilities are listed, and must open a class string or follow a variant.
+const importantUtility = /(?<=["'`\s:])!-?[a-z][a-z0-9]*-[^\s"'`]+(?=["'`\s])|(?<=["'`]|[\s"'`][a-z-]+:)!(?:block|inline|flex|grid|hidden|contents|static|fixed|absolute|relative|sticky|visible|invisible|truncate|underline|italic|uppercase|lowercase|capitalize|border|rounded|shadow|transition)(?=["'`\s])/g;
+
 const files = await collectFiles(sourceRoot);
 const totals = {
   files: files.length,
@@ -45,7 +49,7 @@ for (const file of files) {
 
   totals.inlineStyle += countMatches(text, /\bstyle=\{\{/g);
   totals.arbitraryClass += countMatches(text, /(?:className|class)\s*=\{?["'`][^"'`]*\[[^\]]+\]/g);
-  totals.importantUtility += countMatches(text, /["'`\s]![a-z0-9_:/.[\]-]+/gi);
+  totals.importantUtility += countMatches(text, importantUtility);
   if (isThemeSource) {
     totals.themeColorDefinition += colorCount;
   } else {

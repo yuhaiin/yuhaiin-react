@@ -5,8 +5,8 @@ import { SWRConfig } from 'swr';
 import { ProxyCredentials, UpstreamCredentials } from './proxy-credentials';
 import { clearSession, establishSession } from '@/auth/session';
 import { setApiUrl } from '@/common/apiurl';
-import { confirmAction } from '@/component/v2/confirmation';
-vi.mock('@/component/v2/confirmation', () => ({ confirmAction: vi.fn() }));
+import { confirmAction } from '@/ui/confirmation';
+vi.mock('@/ui/confirmation', () => ({ confirmAction: vi.fn() }));
 vi.mock('react-i18next', () => { const t = (key: string) => key; return { useTranslation: () => ({ t }) }; });
 afterEach(() => { clearSession(); localStorage.clear(); vi.unstubAllGlobals(); });
 function authenticate(permissions: string[]) { setApiUrl('https://controller.example'); establishSession('test', { userId: 'alice', credentialType: 'session', permissions }, Math.floor(Date.now() / 1000) + 600, 'https://controller.example'); }

@@ -1,3 +1,4 @@
+import { keys } from '@/api/keys';
 import { getTrafficControl, putTrafficControl } from '@/api/traffic-control';
 import {
     blankTrafficConfig,
@@ -20,7 +21,7 @@ export function useTrafficControlEditor() {
         error,
         isLoading,
         mutate: refresh,
-    } = useSWR('/api/v2/traffic-control', getTrafficControl, {
+    } = useSWR(keys.trafficControl.config, getTrafficControl, {
         revalidateOnFocus: false,
     });
     const { mutate } = useSWRConfig();
@@ -57,7 +58,7 @@ export function useTrafficControlEditor() {
             void refresh(next, { revalidate: false }).catch(() => undefined);
             setSaved(true);
             // Diagnostics have their own error state and cannot invalidate a saved policy.
-            void mutate('/api/v2/traffic-control/status').catch(
+            void mutate(keys.trafficControl.status).catch(
                 () => undefined,
             );
         });

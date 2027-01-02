@@ -9,7 +9,7 @@ import { authorizeTest, resetTestAuth } from '@/test/auth';
 const api = vi.hoisted(() => ({ getMonitoring: vi.fn(), saveMonitoring: vi.fn() }));
 vi.mock('@/api/monitoring', () => api);
 vi.mock('react-i18next', () => ({ useTranslation: () => ({ t: (key: string, options?: Record<string, unknown>) => key === 'monitor.measurementSlots' ? `${options?.active} / ${options?.limit}` : key }) }));
-vi.mock('@/component/v2/confirmation', () => ({ confirmAction: vi.fn(async () => true) }));
+vi.mock('@/ui/confirmation', () => ({ confirmAction: vi.fn(async () => true) }));
 let host: HTMLDivElement;
 let root: Root;
 let latest: Go.node.SelectorPolicy;

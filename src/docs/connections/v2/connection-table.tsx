@@ -1,12 +1,13 @@
 import type { Connection, Counter } from '@/contract/connection';
-import { Button } from '@/component/v2/button';
-import { Select } from '@/component/v2/select';
-import { cn, ui } from '@/component/v2/styles';
+import { Button } from '@/ui/button';
+import { Select } from '@/ui/select';
+import { cn, ui } from '@/ui/styles';
 import { ArrowDown, ArrowUp, ArrowUpDown, Tag } from 'lucide-react';
 import { motion, useReducedMotion } from 'motion/react';
 import { memo, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
-import { formatBytes, numberValue } from '../components';
+import { formatBytes } from '@/common/format';
+import { numberValue } from '@/common/number';
 import styles from './connection-table.module.css';
 
 export type SortBy = 'id' | 'name' | 'download' | 'upload';

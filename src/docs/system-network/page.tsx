@@ -1,9 +1,9 @@
-import { Button } from '@/component/v2/button';
-import { MainContainer } from '@/component/v2/card';
-import Loading from '@/component/v2/loading';
-import { PageHeader } from '@/component/v2/page-header';
+import { Button } from '@/ui/button';
+import { MainContainer } from '@/ui/card';
+import Loading from '@/ui/loading';
+import { PageHeader } from '@/ui/page-header';
 import { useMediaQuery } from '@/hooks/use-media-query';
-import { PageTabs } from '@/component/v2/page-tabs';
+import { PageTabs } from '@/ui/page-tabs';
 import { useLocaleFormat } from '@/i18n/useLocaleFormat';
 import { Save } from 'lucide-react';
 import { useTranslation } from 'react-i18next';

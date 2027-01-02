@@ -1,23 +1,25 @@
+import { keys } from '@/api/keys';
 import { useAsyncAction, useCloseGuard, useEditorDraft } from '@/hooks/use-editor-draft';
 import { useTranslation } from 'react-i18next';
 import { getResolverServer, saveResolverServer } from '@/api/resolvers';
-import { Button } from '@/component/v2/button';
-import { Card, CardBody, CardFooter, CardHeader, IconBox } from '@/component/v2/card';
-import { SettingInputVertical } from '@/component/v2/forms';
-import { Spinner } from '@/component/v2/spinner';
-import { GlobalToastContext } from '@/component/v2/toast';
+import { Button } from '@/ui/button';
+import { Card, CardBody, CardFooter, CardHeader } from '@/ui/card';
+import { IconBox } from '@/ui/icon-box';
+import { SettingInputVertical } from '@/ui/forms';
+import { Spinner } from '@/ui/spinner';
+import { GlobalToastContext } from '@/ui/toast';
 import type { ResolverServer } from "@/contract/resolver";
 import { RotateCw, Save, Server as ServerIcon } from 'lucide-react';
 import { FC, useContext } from "react";
 import useSWR from "swr";
-import Loading from "../../../component/v2/loading";
+import Loading from "@/ui/loading";
 
 export const Server: FC = () => {
     const { t: uiT } = useTranslation('ui');
     const { t } = useTranslation('routing');
 
     const ctx = useContext(GlobalToastContext);
-    const { data: server, error, isLoading, mutate } = useSWR("/api/v2/resolver/server", getResolverServer, { revalidateOnFocus: false });
+    const { data: server, error, isLoading, mutate } = useSWR(keys.resolver.server, getResolverServer, { revalidateOnFocus: false });
     const { value: data, setValue, dirty: isDirty, commit } = useEditorDraft("server", server, () => undefined);
     const { pending: saving, run } = useAsyncAction(error => ctx.Error(String((error as { msg?: string })?.msg ?? error)));
     useCloseGuard(isDirty, saving, () => undefined);

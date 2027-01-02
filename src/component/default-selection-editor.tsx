@@ -1,8 +1,9 @@
+import { keys } from '@/api/keys';
 import { listNodeGroups, selectNodes, selectedNodes } from '@/api/nodes';
 import { nodeGroupName, type Node } from '@/contract/node';
 import { GroupNodeSelect } from '@/component/group-node-select';
-import { Button } from '@/component/v2/button';
-import { Modal, ModalBody, ModalContent, ModalFooter, ModalHeader, ModalTitle } from '@/component/v2/modal';
+import { Button } from '@/ui/button';
+import { Modal, ModalBody, ModalContent, ModalFooter, ModalHeader, ModalTitle } from '@/ui/modal';
 import { useAsyncAction, useCloseGuard, useEditorDraft } from '@/hooks/use-editor-draft';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -12,9 +13,9 @@ const empty = () => ({ tcpId: '', udpId: '' });
 
 export function DefaultSelectionEditor({ open, onClose }: { open: boolean; onClose: () => void }) {
     const { t } = useTranslation('routing');
-    const { data: selection, error: selectionError, mutate } = useSWR(open ? '/api/v2/nodes/selected' : null, selectedNodes);
+    const { data: selection, error: selectionError, mutate } = useSWR(open ? keys.nodes.selected : null, selectedNodes);
     const { data: groups, error: groupsError, mutate: retryGroups } = useSWR(
-        open ? '/api/v2/nodes/groups' : null, listNodeGroups, { revalidateOnFocus: false },
+        open ? keys.nodes.groups : null, listNodeGroups, { revalidateOnFocus: false },
     );
     const server = useMemo(() => selection ? { tcpId: selection.tcp?.id ?? '', udpId: selection.udp?.id ?? '' } : undefined, [selection]);
     const { value, setValue, commit, dirty } = useEditorDraft(open ? 'default-selection' : null, server, empty);

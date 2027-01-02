@@ -1,11 +1,12 @@
+import { keys, under } from '@/api/keys';
 import { deleteFakeIPEntry, listFakeIPEntries } from '@/api/resolvers';
-import { Button } from '@/component/v2/button';
-import { confirmAction } from '@/component/v2/confirmation';
-import { Input } from '@/component/v2/input';
-import Loading from '@/component/v2/loading';
-import { Pagination } from '@/component/v2/pagination';
-import { Spinner } from '@/component/v2/spinner';
-import { GlobalToastContext } from '@/component/v2/toast';
+import { Button } from '@/ui/button';
+import { confirmAction } from '@/ui/confirmation';
+import { Input } from '@/ui/input';
+import Loading from '@/ui/loading';
+import { Pagination } from '@/ui/pagination';
+import { Spinner } from '@/ui/spinner';
+import { GlobalToastContext } from '@/ui/toast';
 import type { FakeIPEntry } from '@/contract/resolver';
 import { useAsyncAction, useCloseGuard } from '@/hooks/use-editor-draft';
 import { useFillViewport } from '@/hooks/use-fill-viewport';
@@ -15,10 +16,9 @@ import { RotateCw, Search, Trash } from 'lucide-react';
 import { useContext, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import useSWR, { useSWRConfig } from 'swr';
-import { useDebounceValue } from 'usehooks-ts';
+import { useDebouncedValue } from '@/hooks/use-debounced-value';
 
 const PAGE_SIZE = 25;
-const KEY = '/api/v2/resolver/fakeip/entries';
 
 export function FakeIPList() {
     const { t } = useTranslation('routing');
@@ -29,11 +29,11 @@ export function FakeIPList() {
     // DNS history links here with ?fakeip=<address> to show one mapping.
     const linked = new URLSearchParams(useHashSearch()).get('fakeip') ?? '';
     const [query, setQuery] = useState(linked);
-    const [debouncedQuery] = useDebounceValue(query.trim(), 250);
+    const debouncedQuery = useDebouncedValue(query.trim(), 250);
     const settled = debouncedQuery === query.trim();
     const { mutate: mutatePages } = useSWRConfig();
     const { data, error, isLoading, isValidating, mutate } = useSWR(
-        settled ? [KEY, page, debouncedQuery] : null,
+        settled ? keys.resolver.fakeIP({ page, query: debouncedQuery }) : null,
         () => listFakeIPEntries(page, PAGE_SIZE, debouncedQuery),
         { revalidateOnFocus: false, shouldRetryOnError: false },
     );
@@ -45,7 +45,7 @@ export function FakeIPList() {
         void run(async () => {
             const result = await deleteFakeIPEntry(item);
             ctx.Info(t(result.removed ? 'fakeIPDeleted' : 'fakeIPAlreadyRemoved'));
-            await mutatePages(key => Array.isArray(key) && key[0] === KEY, undefined, { revalidate: true });
+            await mutatePages(under('/api/v2/resolver/fakeip'), undefined, { revalidate: true });
         });
     };
     return <section aria-label={t('fakeIPTab')} className="min-w-0">

@@ -45,7 +45,7 @@ build() {
 	mkdir -p "$WORK/bin" "$WORK/core" "$WORK/upstream"
 	log "build yuhaiin from $YUHAIIN_SRC"
 	local tags
-	tags="$(cd "$YUHAIIN_SRC" && go run ./cmd/buildtags/...),stdlibjson,fts5"
+	tags="$(cd "$YUHAIIN_SRC" && go run ./tools/buildtags/...),stdlibjson,fts5"
 	(cd "$YUHAIIN_SRC" && CGO_ENABLED=0 GOOS=linux go build -trimpath -tags="$tags" -o "$WORK/bin/yuhaiin" ./cmd/yuhaiin)
 	log "build traffic tool"
 	(cd "$HERE" && CGO_ENABLED=0 go build -o "$WORK/bin/topology-demo" .)

@@ -1,7 +1,8 @@
+import { keys } from '@/api/keys';
 import { listGeoIPCountries } from '@/api/route';
-import { Button } from './v2/button';
-import { Input } from './v2/input';
-import { Modal, ModalBody, ModalContent, ModalFooter, ModalHeader, ModalTitle } from './v2/modal';
+import { Button } from '@/ui/button';
+import { Input } from '@/ui/input';
+import { Modal, ModalBody, ModalContent, ModalFooter, ModalHeader, ModalTitle } from '@/ui/modal';
 import { Check, ChevronDown, Globe2, Search, X } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -14,7 +15,7 @@ export function GeoIPCountrySelect({ value, onChange, disabled = false }: { valu
     const [open, setOpen] = useState(false);
     const [query, setQuery] = useState('');
     const selected = value.split(',').map(code => code.trim()).filter(Boolean);
-    const { data, error, isLoading, mutate } = useSWR(open ? '/api/v2/route/geoip/countries' : null, listGeoIPCountries, { revalidateOnMount: true, revalidateOnFocus: true });
+    const { data, error, isLoading, mutate } = useSWR(open ? keys.route.geoipCountries : null, listGeoIPCountries, { revalidateOnMount: true, revalidateOnFocus: true });
     const names = useMemo(() => {
         try { return new Intl.DisplayNames([i18n.resolvedLanguage || i18n.language || 'en'], { type: 'region' }); }
         catch { return undefined; }

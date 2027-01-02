@@ -1,11 +1,12 @@
-import { getNetworkProtection, putNetworkProtection, systemNetworkKeys } from '@/api/system-network';
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/component/v2/accordion';
-import { Badge } from '@/component/v2/badge';
-import { Button } from '@/component/v2/button';
-import { Card, CardBody, CardHeader } from '@/component/v2/card';
-import { confirmAction } from '@/component/v2/confirmation';
-import { SwitchCard } from '@/component/v2/forms';
-import { cn, ui } from '@/component/v2/styles';
+import { keys } from '@/api/keys';
+import { getNetworkProtection, putNetworkProtection } from '@/api/system-network';
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/ui/accordion';
+import { Badge } from '@/ui/badge';
+import { Button } from '@/ui/button';
+import { Card, CardBody, CardHeader } from '@/ui/card';
+import { confirmAction } from '@/ui/confirmation';
+import { SwitchCard } from '@/ui/forms';
+import { cn, ui } from '@/ui/styles';
 import { useActionAllowed } from '@/auth/policy';
 import type { ProtectionSettings, ProtectionStatus } from '@/contract/system-network';
 import { useLocaleFormat } from '@/i18n/useLocaleFormat';
@@ -35,7 +36,7 @@ function ProtectionBadge({ state }: { state: string }) {
  */
 export function ProtectionTab() {
     const { t } = useTranslation('systemNetwork');
-    const status = useSWR(systemNetworkKeys.protection, getNetworkProtection, { refreshInterval: 5000, revalidateOnFocus: true });
+    const status = useSWR(keys.systemNetwork.protection, getNetworkProtection, { refreshInterval: 5000, revalidateOnFocus: true });
     const [saving, setSaving] = useState(false);
     const [failure, setFailure] = useState<string>();
     const canWrite = useActionAllowed('settings:write', true);

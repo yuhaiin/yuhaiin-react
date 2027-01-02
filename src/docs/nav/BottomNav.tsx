@@ -1,6 +1,6 @@
 import { useSession } from '@/auth/context';
 import { canReadRoute } from '@/auth/policy';
-import { motionTiming } from '@/component/v2/styles';
+import { motionTiming } from '@/ui/styles';
 import { useHashSearch } from '@/hooks/useHashLocation';
 import { useMediaQuery } from '@/hooks/use-media-query';
 import clsx from 'clsx';

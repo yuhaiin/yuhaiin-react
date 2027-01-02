@@ -8,7 +8,7 @@ import { clearSession, establishSession } from '@/auth/session';
 import { setApiUrl } from '@/common/apiurl';
 import { beginOAuth } from '@/auth/oauth';
 vi.mock('react-i18next', () => { const t = (key: string) => key; return { useTranslation: () => ({ t }) }; });
-vi.mock('@/component/v2/confirmation', () => ({ confirmAction: vi.fn(async () => true) }));
+vi.mock('@/ui/confirmation', () => ({ confirmAction: vi.fn(async () => true) }));
 vi.mock('@/auth/oauth', async original => ({ ...await original<typeof import('@/auth/oauth')>(), beginOAuth: vi.fn(async () => {}) }));
 afterEach(() => { clearSession(); localStorage.clear(); vi.unstubAllGlobals(); vi.clearAllMocks(); });
 function authenticate() { setApiUrl('https://controller.example'); establishSession('test', { userId: 'admin', credentialType: 'session', permissions: ['identity:read', 'users:manage', 'security:read', 'security:write', 'secrets:manage'] }, Math.floor(Date.now() / 1000) + 600, 'https://controller.example'); }
@@ -148,7 +148,7 @@ it('aborts a pending OIDC save when its editor unmounts and ignores a late respo
 });
 it('suspends a built-in provider without deleting it and names deletion as destructive', async () => {
     authenticate();
-    const confirmation = vi.mocked((await import('@/component/v2/confirmation')).confirmAction);
+    const confirmation = vi.mocked((await import('@/ui/confirmation')).confirmAction);
     const bodies: Array<{ method?: string; body: Record<string, unknown> }> = [];
     const fetch = vi.fn(async (url: URL, init: RequestInit) => {
         if (init.method === 'PUT' || init.method === 'DELETE') { bodies.push({ method: init.method, body: init.body ? JSON.parse(String(init.body)) : {} }); return Response.json({}); }

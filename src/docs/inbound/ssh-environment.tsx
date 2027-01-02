@@ -1,7 +1,7 @@
 import type { Go } from "@/api/generated-contracts";
-import { Badge } from "@/component/v2/badge";
-import { Button } from "@/component/v2/button";
-import { ui } from "@/component/v2/styles";
+import { Badge } from "@/ui/badge";
+import { Button } from "@/ui/button";
+import { ui } from "@/ui/styles";
 import { CircleAlert, RefreshCw } from "lucide-react";
 import { FC, ReactNode } from "react";
 import { useTranslation } from "react-i18next";

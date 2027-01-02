@@ -9,14 +9,13 @@ const api = vi.hoisted(() => ({
     getNetworkProtection: vi.fn(),
     putNetworkProtection: vi.fn(),
     getNetworkProtectionRules: vi.fn(),
-    systemNetworkKeys: { protection: 'sn/protection', protectionRules: 'sn/protection/rules' },
 }));
 vi.mock('@/api/system-network', () => api);
 vi.mock('react-i18next', () => ({
     useTranslation: () => ({ t: (key: string, o?: Record<string, unknown>) => o && !('defaultValue' in o) ? `${key}:${JSON.stringify(o)}` : key, i18n: { language: 'en', resolvedLanguage: 'en' } }),
 }));
 const confirm = vi.hoisted(() => ({ confirmAction: vi.fn() }));
-vi.mock('@/component/v2/confirmation', () => confirm);
+vi.mock('@/ui/confirmation', () => confirm);
 vi.mock('@/auth/context', () => ({ usePermission: () => true, useSession: () => ({ principal: { permissions: ['settings:write'] } }) }));
 
 const protectedStatus: ProtectionStatus = {

@@ -1,4 +1,4 @@
-import { DetailBack } from '@/component/v2/detail-back';
+import { DetailBack } from '@/ui/detail-back';
 import { act } from 'react';
 import { createRoot } from 'react-dom/client';
 import { expect, it, vi } from 'vitest';

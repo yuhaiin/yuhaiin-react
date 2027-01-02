@@ -1,15 +1,17 @@
-import Switch from '@/component/v2/switch';
+import { keys } from '@/api/keys';
+import { authScope } from '@/auth/session';
+import Switch from '@/ui/switch';
 import { authAPI, type User } from '@/auth/api';
 import { useSession } from '@/auth/context';
 import type { IssuedProxyCredential, ProxyCredential, UpstreamCredential } from '@/auth/proxy';
 import { listInbounds } from '@/api/inbounds';
-import { Button } from '@/component/v2/button';
-import { Card, CardBody, CardHeader } from '@/component/v2/card';
-import { confirmAction } from '@/component/v2/confirmation';
-import { DateTimeField } from '@/component/v2/date-time-field';
-import { Input } from '@/component/v2/input';
-import { MultiSelectChips } from '@/component/v2/multi-select';
-import { Select } from '@/component/v2/select';
+import { Button } from '@/ui/button';
+import { Card, CardBody, CardHeader } from '@/ui/card';
+import { confirmAction } from '@/ui/confirmation';
+import { DateTimeField } from '@/ui/date-time-field';
+import { Input } from '@/ui/input';
+import { MultiSelectChips } from '@/ui/multi-select';
+import { Select } from '@/ui/select';
 import { useEffect, useId, useState, type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import useSWR from 'swr';
@@ -28,9 +30,9 @@ export function ProxyCredentials() {
     const [inbounds, setInbounds] = useState<string[]>([]); const [protocols, setProtocols] = useState<string[]>([]);
     const [issued, setIssued] = useState<IssuedProxyCredential | null>(null);
     const [busy, setBusy] = useState(false); const [error, setError] = useState('');
-    const { data: users } = useSWR(canManage && session.principal.permissions.includes('users:manage') ? 'auth-users' : null, () => authAPI<User[]>('GET', '/users'));
-    const { data: entries } = useSWR(session.principal.permissions.includes('inbounds:read') ? 'proxy-inbounds' : null, () => listInbounds({ pageSize: 1000 }));
-    const { data, error: loadError, mutate } = useSWR(['proxy-credentials', owner], () => authAPI<ProxyCredential[]>('GET', `/proxy-credentials?owner=${encodeURIComponent(owner)}`));
+    const { data: users } = useSWR(canManage && session.principal.permissions.includes('users:manage') ? keys.auth.users(authScope()) : null, () => authAPI<User[]>('GET', '/users'));
+    const { data: entries } = useSWR(session.principal.permissions.includes('inbounds:read') ? keys.inbounds.list({ pageSize: 1000 }) : null, () => listInbounds({ pageSize: 1000 }));
+    const { data, error: loadError, mutate } = useSWR(keys.auth.proxyCredentials(authScope(), owner), () => authAPI<ProxyCredential[]>('GET', `/proxy-credentials?owner=${encodeURIComponent(owner)}`));
     const run = async (operation: () => Promise<void>) => {
         setBusy(true); setError('');
         try { await operation(); await mutate(); } catch { setError(t('requestFailed')); } finally { setBusy(false); }
@@ -68,7 +70,7 @@ export function ProxyCredentials() {
 
 export function UpstreamCredentials() {
     const { t } = useTranslation('auth');
-    const { data, error: loadError, mutate } = useSWR('upstream-credentials', () => authAPI<UpstreamCredential[]>('GET', '/upstream-credentials'));
+    const { data, error: loadError, mutate } = useSWR(keys.auth.upstreamCredentials(authScope()), () => authAPI<UpstreamCredential[]>('GET', '/upstream-credentials'));
     const [editing, setEditing] = useState<UpstreamCredential | null>(null);
     const [name, setName] = useState(''); const [type, setType] = useState<UpstreamCredential['type']>('password');
     const [username, setUsername] = useState(''); const [password, setPassword] = useState('');

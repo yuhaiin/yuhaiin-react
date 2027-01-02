@@ -68,13 +68,6 @@ export const newUpstream = (): Upstream => ({
 });
 export const words = (value: string): string[] =>
   value.split(/[\s,]+/).filter(Boolean);
-export function errorMessage(error: unknown): string {
-  if (error instanceof Error) return error.message;
-  if (error && typeof error === "object" && "msg" in error)
-    return String(error.msg);
-  return String(error);
-}
-
 // Delete references in the same atomic draft as their owner.
 export function deleteGateway(config: Config, id: string): Config {
   return {
@@ -130,7 +123,6 @@ export function flattenWorkspace(document: GatewayWorkspaceDocument): Config {
       keyFile: item.listener?.keyFile ?? "",
       managedCertificateIds: item.listener?.managedCertificateIds,
       acmeHttp01: item.listener?.acmeHttp01,
-      pqMode: item.listener?.pqMode,
       ruleIds: item.policies.map((rule) => rule.id),
       default: item.fallback,
       maxBodyBytes: item.maxBodyBytes,
@@ -175,7 +167,6 @@ export function groupWorkspace(config: Config): GatewayWorkspaceDocument {
           keyFile: gateway.keyFile,
           managedCertificateIds: gateway.managedCertificateIds,
           acmeHttp01: gateway.acmeHttp01,
-          pqMode: gateway.pqMode,
         } : undefined,
         policies,
         backendPools: config.upstreams.filter((pool) => poolIDs.has(pool.id)),

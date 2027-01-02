@@ -1,12 +1,14 @@
-import { FormSection } from './v2/form-section';
+import { keys, under } from '@/api/keys';
+import { errorOf } from "@/common/error";
+import { FormSection } from '@/ui/form-section';
 import { ResolverTestPanel } from './resolver-test-panel';
 import { ResourceEditorFrame } from '@/component/resource-workspace';
 import { useAsyncAction, useCloseGuard, useEditorDraft } from '@/hooks/use-editor-draft';
 import { createResolver, getResolver, saveResolver } from '@/api/resolvers';
-import { Button } from '@/component/v2/button';
-import { SettingInputVertical, SettingSelectVertical } from '@/component/v2/forms';
-import { GlobalToastContext } from '@/component/v2/toast';
-import Loading from '@/component/v2/loading';
+import { Button } from '@/ui/button';
+import { SettingInputVertical, SettingSelectVertical } from '@/ui/forms';
+import { GlobalToastContext } from '@/ui/toast';
+import Loading from '@/ui/loading';
 import { createDefaultResolver, normalizeResolver, type Resolver, type ResolverType } from '@/contract/resolver';
 import { Check, Trash } from 'lucide-react';
 import { useContext, useState, type FC } from 'react';
@@ -14,11 +16,6 @@ import { useTranslation } from 'react-i18next';
 import useSWR, { useSWRConfig } from 'swr';
 
 const resolverTypes: ResolverType[] = ['udp', 'tcp', 'doh', 'dot', 'doq', 'doh3', 'system'];
-function errorOf(error: unknown): { code: number; msg: string } | undefined {
-    if (!error) return;
-    return { code: Number((error as { code?: number })?.code ?? 500), msg: error instanceof Error ? error.message : String((error as { msg?: string })?.msg ?? error) };
-}
-
 export const ResolverModal: FC<{
     id: string,
     show: boolean,
@@ -43,7 +40,7 @@ export const ResolverModal: FC<{
     const { mutate: refreshCaches } = useSWRConfig();
     const shouldFetch = show && id !== "" && !isNew;
     const { data, error, isLoading, mutate } = useSWR(
-        shouldFetch ? `/api/v2/resolvers/${id}` : null,
+        shouldFetch ? keys.resolvers.detail(id) : null,
         () => getResolver(id),
         { shouldRetryOnError: false, keepPreviousData: false, revalidateOnFocus: false },
     );
@@ -66,7 +63,7 @@ export const ResolverModal: FC<{
             await mutate(saved, { revalidate: false });
             commit(saved);
             onSaved?.(saved);
-            await refreshCaches(key => typeof key === "string" && key.startsWith("/api/v2/resolvers"));
+            await refreshCaches(under("/api/v2/resolvers"));
             if (presentation === "modal") onHide(true);
         });
     };
@@ -131,17 +128,6 @@ export const ResolverEditor: FC<{ value: Resolver, onChange: (x: Resolver) => vo
                         <details className="md:col-span-2"><summary className="cursor-pointer text-sm font-medium">{t("advancedEditor")}</summary>
                         <SettingInputVertical label={uiT("subnet")} value={value.subnet ?? ""} onChange={(subnet) => patch({ subnet })} placeholder={uiT("optionalEcsSubnet")} />
                         {hasTLSName && <SettingInputVertical label={uiT("tlsServerName")} value={value.tlsServerName ?? ""} onChange={(tlsServerName) => patch({ tlsServerName })} placeholder="dns.example" />}
-                        {hasTLSName && (
-                            <SettingSelectVertical
-                                label={uiT("pqMode")}
-                                value={value.pqMode === "require" ? "require" : "prefer"}
-                                values={[
-                                    [uiT("pqModePrefer"), "prefer"],
-                                    [uiT("pqModeRequire"), "require"],
-                                ]}
-                                onChange={(pqMode) => patch({ pqMode: pqMode === "require" ? "require" : "" })}
-                            />
-                        )}
                         </details>
                     </div>
                 )}

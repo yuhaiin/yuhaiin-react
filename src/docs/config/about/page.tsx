@@ -1,26 +1,31 @@
-import { confirmAction } from '@/component/v2/confirmation';
+import { keys } from '@/api/keys';
+import { formatBytes } from "@/common/format";
+import { confirmAction } from '@/ui/confirmation';
 import { ProtectedUpdateDialog, UpdateRecoveryReadiness, UpdateOperationPanel, canInstallUpdate } from './protected-update';
 import { FrontendUpdatePanel } from './frontend-update';
 import { AndroidAppUpdate } from '@/docs/android/update/app-update';
 import { useAndroidPlatform } from '@/hooks/use-android-platform';
 import { createID } from '@/common/id';
 import { UpdateCompatibilityDetails } from './update-compatibility';
-import { PageHeader } from '@/component/v2/page-header';
+import { PageHeader } from '@/ui/page-header';
 import { useUpdateRecovery } from '@/hooks/use-update-recovery';
 import { usePermission } from '@/auth/context';
 import { useTranslation } from 'react-i18next';
 
 import { applyUpdate, checkUpdate, getUpdateHistory, rollbackUpdate, cancelUpdate } from "@/api/update";
 import { getInfo } from "@/api/settings";
-import { Card, CardBody, CardFooter, CardHeader, IconBox, IconBoxRounded, ListItem, MainContainer, SettingLabel } from '@/component/v2/card';
-import { Button } from "@/component/v2/button";
-import { ToggleGroup, ToggleItem } from "@/component/v2/togglegroup";
-import { GlobalToastContext } from "@/component/v2/toast";
+import { Card, CardBody, CardFooter, CardHeader, MainContainer } from '@/ui/card';
+import { IconBox, IconBoxRounded } from '@/ui/icon-box';
+import { ListItem } from '@/ui/list-item';
+import { SettingLabel } from '@/ui/setting-label';
+import { Button } from "@/ui/button";
+import { ToggleGroup, ToggleItem } from "@/ui/togglegroup";
+import { GlobalToastContext } from "@/ui/toast";
 import type { UpdateChannel, UpdateCheck, UpdateHistoryEntry, UpdateConsent } from "@/contract/update";
 import { BadgeCheck, Calendar, Check, Code, Cpu, Download, ExternalLink, GitBranch, GitFork, Info, Laptop, Layers, LayoutGrid, RefreshCw, Rocket, Terminal, RotateCcw, History } from 'lucide-react';
 import React, { FC, useContext, useEffect, useState } from "react";
 import useSWR from "swr";
-import Loading, { Error } from "../../../component/v2/loading";
+import Loading, { Error } from "@/ui/loading";
 
 const updateChannelKey = "yuhaiin_update_channel";
 const updateChannels: Array<{ value: UpdateChannel; label: string }> = [
@@ -31,10 +36,7 @@ const updateChannels: Array<{ value: UpdateChannel; label: string }> = [
 
 const COPYRIGHT_YEAR = new Date().getFullYear();
 
-function formatBytes(value: number): string {
-    if (value < 1024 * 1024) return `${Math.max(1, Math.round(value / 1024))} KB`;
-    return `${(value / (1024 * 1024)).toFixed(1)} MB`;
-}
+const formatSize = (value: number) => formatBytes(value, value < 1024 * 1024 ? 0 : 1, " ");
 
 function updateErrorMessage(error: unknown): string {
     if (error instanceof globalThis.Error) return error.message;
@@ -94,7 +96,7 @@ export default function About() {
     const { t: uiT } = useTranslation('ui');
 
     const ctx = useContext(GlobalToastContext);
-    const { data: info, isLoading, error, mutate: refreshInfo } = useSWR("/api/v2/info", () => getInfo());
+    const { data: info, isLoading, error, mutate: refreshInfo } = useSWR(keys.info, () => getInfo());
     const [channel, setChannel] = useState<UpdateChannel>(() => {
         if (typeof window === "undefined") return "stable";
         const saved = window.localStorage.getItem(updateChannelKey);
@@ -110,7 +112,7 @@ export default function About() {
     // Inside the Android app the Core ships with the APK, so the app update replaces the desktop self-update.
     const android = useAndroidPlatform();
     const { data: history, error: historyError, mutate: refreshHistory } = useSWR(
-        canManageUpdates ? "/api/v2/update/history" : null,
+        canManageUpdates ? keys.updateHistory : null,
         getUpdateHistory,
         { revalidateOnFocus: false },
     );
@@ -292,7 +294,7 @@ export default function About() {
                                 </div>
                                 {(updateStatus?.totalBytes ?? 0) > 0 && (
                                     <div className="mt-2 text-xs text-ui-muted">
-                                        {formatBytes((updateStatus?.bytesDownloaded ?? 0))} / {formatBytes((updateStatus?.totalBytes ?? 0))}
+                                        {formatSize((updateStatus?.bytesDownloaded ?? 0))} / {formatSize((updateStatus?.totalBytes ?? 0))}
                                     </div>
                                 )}
                             </div>
@@ -357,7 +359,7 @@ export default function About() {
                                         <div className="min-w-0 flex-1">
                                             <div className="font-mono text-sm font-semibold break-all">{entry.version || entry.id.slice(0, 12)}</div>
                                             <div className="mt-1 text-xs text-ui-muted">
-                                                {new Date(entry.savedAt).toLocaleString()} · {formatBytes(entry.size)}
+                                                {new Date(entry.savedAt).toLocaleString()} · {formatSize(entry.size)}
                                                 {entry.commit ? ` · ${entry.commit.slice(0, 7)}` : ""}
                                             </div>
                                             <UpdateCompatibilityDetails value={entry.compatibility} />

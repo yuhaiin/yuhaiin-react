@@ -1,13 +1,14 @@
+import { keys } from '@/api/keys';
 import { StageChangeButton } from "@/component/configuration-change";
 import { authAPI, type User } from '@/auth/api';
 import { useSession } from '@/auth/context';
 import { authScope, updatePrincipal, type Principal } from '@/auth/session';
-import { Button } from '@/component/v2/button';
-import { Card, CardBody, CardHeader } from '@/component/v2/card';
-import { confirmAction } from '@/component/v2/confirmation';
-import { Input, Textarea } from '@/component/v2/input';
-import { Select } from '@/component/v2/select';
-import { MultiSelectChips } from '@/component/v2/multi-select';
+import { Button } from '@/ui/button';
+import { Card, CardBody, CardHeader } from '@/ui/card';
+import { confirmAction } from '@/ui/confirmation';
+import { Input, Textarea } from '@/ui/input';
+import { Select } from '@/ui/select';
+import { MultiSelectChips } from '@/ui/multi-select';
 import { PermissionPicker } from './permission-picker';
 import { useState, type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -38,9 +39,9 @@ function RoleWorkspace({ permissions, userId }: { permissions: string[]; userId:
     const scope = authScope();
     const writable = permissions.includes('roles:write');
     const assignable = writable && permissions.includes('users:manage');
-    const { data: roles, error, mutate } = useSWR([scope, 'management-roles'], () => authAPI<ManagementRole[]>('GET', '/roles'), { revalidateOnFocus: false, revalidateOnReconnect: false });
-    const { data: catalog, error: catalogError } = useSWR([scope, 'permission-catalog'], () => authAPI<Permission[]>('GET', '/permissions'));
-    const { data: users } = useSWR(permissions.includes('users:manage') ? [scope, 'role-users'] : null, () => authAPI<User[]>('GET', '/users'));
+    const { data: roles, error, mutate } = useSWR(keys.auth.roles(scope), () => authAPI<ManagementRole[]>('GET', '/roles'), { revalidateOnFocus: false, revalidateOnReconnect: false });
+    const { data: catalog, error: catalogError } = useSWR(keys.auth.permissions(scope), () => authAPI<Permission[]>('GET', '/permissions'));
+    const { data: users } = useSWR(permissions.includes('users:manage') ? keys.auth.users(scope) : null, () => authAPI<User[]>('GET', '/users'));
     const [creating, setCreating] = useState(false);
     const [busy, setBusy] = useState(false);
     const [failure, setFailure] = useState('');
@@ -93,7 +94,7 @@ function RoleAssignments({ roles, users, userId, writable }: { roles: Management
     const { t } = useTranslation('auth');
     const [owner, setOwner] = useState(userId);
     const scope = authScope();
-    const { data, error, mutate } = useSWR([scope, 'role-assignment', owner], () => authAPI<RoleAssignment>('GET', `/users/${encodeURIComponent(owner)}/roles`), { revalidateOnFocus: false, revalidateOnReconnect: false });
+    const { data, error, mutate } = useSWR(keys.auth.roleAssignment(scope, owner), () => authAPI<RoleAssignment>('GET', `/users/${encodeURIComponent(owner)}/roles`), { revalidateOnFocus: false, revalidateOnReconnect: false });
     return <section className="space-y-3 border-t border-ui-border pt-4"><h3 className="font-medium">{t('roles.assignments')}</h3><p className="text-sm text-ui-muted">{t('roles.assignmentHelp')}</p>
         {users.length > 0 && <Select ariaLabel={t('roles.owner')} value={owner} onValueChange={setOwner} items={users.map(user => ({ value: user.id, label: user.login }))} />}
         <Button size="sm" onClick={async () => { if (await confirmAction(t('roles.reloadConfirm')) && scope === authScope()) void mutate(); }}>{t('refresh')}</Button>

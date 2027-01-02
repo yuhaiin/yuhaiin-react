@@ -1,8 +1,9 @@
+import { keys } from '@/api/keys';
 import { listPeerTunnelPeers } from "@/api/nodes";
-import { Badge } from "@/component/v2/badge";
-import { Button } from "@/component/v2/button";
-import { Modal, ModalBody, ModalContent, ModalFooter, ModalHeader, ModalTitle, ModalTrigger } from "@/component/v2/modal";
-import { Pagination } from "@/component/v2/pagination";
+import { Badge } from "@/ui/badge";
+import { Button } from "@/ui/button";
+import { Modal, ModalBody, ModalContent, ModalFooter, ModalHeader, ModalTitle, ModalTrigger } from "@/ui/modal";
+import { Pagination } from "@/ui/pagination";
 import { Network, RefreshCw } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -13,7 +14,7 @@ export function PeerTunnelPeers() {
     const [open, setOpen] = useState(false);
     const [page, setPage] = useState(1);
     const { data, error, isValidating, mutate } = useSWR(
-        open ? ["peer-tunnel-peers", page] : null, () => listPeerTunnelPeers(page),
+        open ? keys.nodes.peerTunnelPeers(page) : null, () => listPeerTunnelPeers(page),
         { revalidateOnFocus: false, refreshInterval: 15_000, shouldRetryOnError: false },
     );
 

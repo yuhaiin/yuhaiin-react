@@ -1,7 +1,7 @@
 import { useSession } from '@/auth/context';
-import { MainContainer } from '@/component/v2/card';
-import { PageHeader } from '@/component/v2/page-header';
-import { PageTabs } from '@/component/v2/page-tabs';
+import { MainContainer } from '@/ui/card';
+import { PageHeader } from '@/ui/page-header';
+import { PageTabs } from '@/ui/page-tabs';
 import { useTranslation } from 'react-i18next';
 import { ProxyCredentials, UpstreamCredentials } from '../proxy-credentials';
 import { Tokens } from '../tokens';

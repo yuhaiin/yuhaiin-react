@@ -39,6 +39,7 @@ export function normalizeResolver(value: Partial<Resolver> | undefined): Resolve
   const resolver = value ?? {};
   const id = resolver.id ?? "resolver";
   const type = resolver.type ?? (id === "bootstrap" ? "system" : "udp");
+  const { pqMode } = resolver as { pqMode?: string };
   return {
     id,
     name: resolver.name ?? id,
@@ -46,8 +47,9 @@ export function normalizeResolver(value: Partial<Resolver> | undefined): Resolve
     host: resolver.host ?? (type === "system" ? "system default" : ""),
     subnet: resolver.subnet ?? "",
     tlsServerName: resolver.tlsServerName ?? "",
-    pqMode: resolver.pqMode ?? "",
     system: resolver.system ?? (id === "bootstrap" || type === "system"),
+    // Kept only for an older Core, which enforces it and would otherwise clear it on save.
+    ...(pqMode ? { pqMode } : {}),
   };
 }
 

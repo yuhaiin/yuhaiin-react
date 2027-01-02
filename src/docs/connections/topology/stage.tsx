@@ -1,6 +1,7 @@
+import { useMediaQuery } from "@/hooks/use-media-query";
 import { useTheme } from "@/common/ThemeProvider";
-import { cn } from "@/component/v2/styles";
-import { Tooltip } from "@/component/v2/tooltip";
+import { cn } from "@/ui/styles";
+import { Tooltip } from "@/ui/tooltip";
 import { Maximize, Minimize, Minus, Plus, RotateCcw, Scan } from "lucide-react";
 import { forwardRef, memo, useCallback, useEffect, useImperativeHandle, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
@@ -116,23 +117,11 @@ function readPalette(): Palette {
     };
 }
 
-function useReducedMotion() {
-    const [reduced, setReduced] = useState(() => typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches);
-    useEffect(() => {
-        const media = window.matchMedia?.("(prefers-reduced-motion: reduce)");
-        if (!media) return;
-        const update = () => setReduced(media.matches);
-        media.addEventListener("change", update);
-        return () => media.removeEventListener("change", update);
-    }, []);
-    return reduced;
-}
-
 export const TopologyStage = memo(forwardRef<StageHandle, StageProps>(function TopologyStage(props, ref) {
     const { layout, dns, scene, bundles, onDetailChange, emphasis, selection, paused, compact, mapping, columnLabels, fullscreenTarget, onSelect, children } = props;
     const { t } = useTranslation("topology");
     const { resolved, accent } = useTheme();
-    const reducedMotion = useReducedMotion();
+    const reducedMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
     const container = useRef<HTMLDivElement>(null);
     const world = useRef<HTMLDivElement>(null);
     const canvas = useRef<HTMLCanvasElement>(null);

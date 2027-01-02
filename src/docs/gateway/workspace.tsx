@@ -1,8 +1,8 @@
 import { navigation } from "@/hooks/navigation";
-import { DetailBack } from "@/component/v2/detail-back";
+import { DetailBack } from "@/ui/detail-back";
 import { parentLocation, useWorkspaceNavigation } from "@/hooks/use-workspace-navigation";
 import { createID } from "@/common/id";
-import { Button } from "@/component/v2/button";
+import { Button } from "@/ui/button";
 import {
   WorkspaceDetail,
   WorkspaceDirectory,

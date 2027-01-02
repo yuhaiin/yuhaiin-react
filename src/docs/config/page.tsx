@@ -1,18 +1,21 @@
+import { keys } from '@/api/keys';
 import { useSecretIsolation } from "@/component/secret-values";
 import { isValidTimezone, timezoneOptions } from "@/common/timezones";
 import { useSession } from "@/auth/context";
-import { PageHeader } from '@/component/v2/page-header';
+import { PageHeader } from '@/ui/page-header';
 import { useAsyncAction, useCloseGuard, useEditorDraft } from "@/hooks/use-editor-draft";
 import { useTranslation } from 'react-i18next';
 
 import { saveSettings, loadSettings } from "@/api/settings";
-import { Button } from "@/component/v2/button";
-import { Card, CardBody, CardHeader, IconBox, MainContainer, SettingLabel } from "@/component/v2/card";
-import { SettingInputVertical, SettingRangeVertical, SwitchCard } from "@/component/v2/forms";
-import { Textarea } from "@/component/v2/input";
-import Loading from "@/component/v2/loading";
-import { GlobalToastContext } from "@/component/v2/toast";
-import { ToggleGroup, ToggleItem } from "@/component/v2/togglegroup";
+import { Button } from "@/ui/button";
+import { Card, CardBody, CardHeader, MainContainer } from "@/ui/card";
+import { IconBox } from "@/ui/icon-box";
+import { SettingLabel } from "@/ui/setting-label";
+import { SettingInputVertical, SettingRangeVertical, SwitchCard } from "@/ui/forms";
+import { Textarea } from "@/ui/input";
+import Loading from "@/ui/loading";
+import { GlobalToastContext } from "@/ui/toast";
+import { ToggleGroup, ToggleItem } from "@/ui/togglegroup";
 import type { Settings } from "@/contract/settings";
 import { Cpu, Globe, NotebookText, Save, ShieldCheck, Terminal } from "lucide-react";
 import { useContext, useMemo, useState } from "react";
@@ -41,7 +44,7 @@ function ConfigComponent() {
     const { t: uiT } = useTranslation('ui');
 
     const ctx = useContext(GlobalToastContext);
-    const { data: server, error, isLoading, mutate } = useSWR("/api/v2/settings", loadSettings, {
+    const { data: server, error, isLoading, mutate } = useSWR(keys.settings, loadSettings, {
         revalidateOnFocus: false,
     });
     const interfaces = useInterfaces();

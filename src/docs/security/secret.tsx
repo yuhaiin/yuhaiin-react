@@ -1,7 +1,7 @@
-import { Button } from '@/component/v2/button';
-import { useClipboard } from '@/component/v2/clipboard';
-import { Textarea } from '@/component/v2/input';
-import { Modal, ModalBody, ModalContent, ModalFooter, ModalHeader, ModalTitle } from '@/component/v2/modal';
+import { Button } from '@/ui/button';
+import { useClipboard } from '@/ui/clipboard';
+import { Textarea } from '@/ui/input';
+import { Modal, ModalBody, ModalContent, ModalFooter, ModalHeader, ModalTitle } from '@/ui/modal';
 import { useTranslation } from 'react-i18next';
 import type { Issued } from '@/auth/api';
 export function IssuedSecret({ value, onClose }: { value: Pick<Issued, 'secret' | 'kind' | 'userId' | 'expiresAt'> & { scopes?: string[] }; onClose: () => void }) {

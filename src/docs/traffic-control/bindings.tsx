@@ -1,7 +1,8 @@
+import { keys } from '@/api/keys';
 import { listInbounds } from '@/api/inbounds';
 import { listRules } from '@/api/route';
-import { Pagination } from '@/component/v2/pagination';
-import { Select } from '@/component/v2/select';
+import { Pagination } from '@/ui/pagination';
+import { Select } from '@/ui/select';
 import { useServerPageClamp } from '@/hooks/use-pagination';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -28,13 +29,9 @@ export function BindingTable({
 }) {
     const [page, onPageChange] = useState(1);
     const [assignedOnly, setAssignedOnly] = useState(false);
-    const query =
-        kind === 'inbound'
-            ? '/api/v2/inbounds?qos-bindings'
-            : '/api/v2/route/rules?qos-bindings';
     const loader = kind === 'inbound' ? listInbounds : listRules;
     const { data, error, isLoading } = useSWR(
-        [query, page],
+        keys.trafficControl.bindings(kind, page),
         async () => {
             const result = await loader({ page, pageSize: BINDING_PAGE_SIZE });
             return {

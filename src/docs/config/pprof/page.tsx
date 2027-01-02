@@ -1,10 +1,11 @@
-import { PageHeader } from '@/component/v2/page-header';
+import { PageHeader } from '@/ui/page-header';
 import { apiURL, directJSON } from "@/auth/transport";
 import { profileDocument, downloadProfile } from "./authenticated-view";
-import { Button } from "@/component/v2/button";
-import { Card, CardBody, CardHeader, MainContainer, SettingLabel } from "@/component/v2/card";
-import { SettingSelectVertical } from "@/component/v2/forms";
-import { Select } from "@/component/v2/select";
+import { Button } from "@/ui/button";
+import { Card, CardBody, CardHeader, MainContainer } from "@/ui/card";
+import { SettingLabel } from "@/ui/setting-label";
+import { SettingSelectVertical } from "@/ui/forms";
+import { Select } from "@/ui/select";
 import { Activity, Download, Maximize2, Minimize2, Play, Square, Trash2, TriangleAlert } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";

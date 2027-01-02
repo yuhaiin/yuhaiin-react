@@ -1,16 +1,17 @@
+import { keys } from '@/api/keys';
 import { SecretValues } from "@/component/secret-values";
 import { isSecretPlaceholder } from "@/auth/secret-fields";
 import { getSubscriptionSecrets } from "@/api/subscriptions";
-import { confirmAction } from '@/component/v2/confirmation';
+import { confirmAction } from '@/ui/confirmation';
 import { ResourceEditorFrame, ResourceWorkspace, useResourceSelection, EditorDeleteButton, editorActionsClass } from '@/component/resource-workspace';
 import { deleteSubscriptions, listSubscriptions, saveSubscriptions, updateSubscriptions } from '@/api/subscriptions';
-import { Button } from '@/component/v2/button';
-import { MainContainer } from '@/component/v2/card';
-import { SettingInputVertical, SettingSelectVertical, SettingValue } from '@/component/v2/forms';
-import { useClipboard } from '@/component/v2/clipboard';
-import Loading from '@/component/v2/loading';
-import { Spinner } from '@/component/v2/spinner';
-import { GlobalToastContext } from '@/component/v2/toast';
+import { Button } from '@/ui/button';
+import { MainContainer } from '@/ui/card';
+import { SettingInputVertical, SettingSelectVertical, SettingValue } from '@/ui/forms';
+import { useClipboard } from '@/ui/clipboard';
+import Loading from '@/ui/loading';
+import { Spinner } from '@/ui/spinner';
+import { GlobalToastContext } from '@/ui/toast';
 import { normalizeLink, type Link } from '@/contract/subscription';
 import { useAsyncAction, useCloseGuard, useEditorDraft } from '@/hooks/use-editor-draft';
 import { Check, Copy, RefreshCw, Rss } from 'lucide-react';
@@ -75,7 +76,7 @@ function SubscriptionEditor({ item, creating, onClose, onSaved, onDeleted, refre
 export default function Subscribe() {
     const { t } = useTranslation('routing');
     const { t: uiT } = useTranslation('ui');
-    const { data, error, isLoading, mutate } = useSWR('/api/v2/subscriptions', listSubscriptions, { revalidateOnFocus: false });
+    const { data, error, isLoading, mutate } = useSWR(keys.subscriptions, listSubscriptions, { revalidateOnFocus: false });
     const [query, setQuery] = useState('');
     const all = [...(data?.items ?? [])].sort((a, b) => a.name.localeCompare(b.name));
     const items = all.filter(item => `${item.name} ${subscriptionSource(item.url)} ${item.type}`.toLowerCase().includes(query.toLowerCase()));

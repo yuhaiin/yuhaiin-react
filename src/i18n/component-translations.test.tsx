@@ -3,7 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { useTranslation } from 'react-i18next';
 import { expect, it } from 'vitest';
 import i18n from './index';
-import { SettingInputBytes } from '@/component/v2/forms';
+import { SettingInputBytes } from '@/ui/forms';
 
 it('updates dynamic accessible names on language change while preserving the local input draft', async () => {
     function Probe() {

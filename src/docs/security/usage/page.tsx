@@ -1,5 +1,5 @@
-import { MainContainer } from '@/component/v2/card';
-import { PageHeader } from '@/component/v2/page-header';
+import { MainContainer } from '@/ui/card';
+import { PageHeader } from '@/ui/page-header';
 import { useTranslation } from 'react-i18next';
 import { UserUsage } from '../usage';
 

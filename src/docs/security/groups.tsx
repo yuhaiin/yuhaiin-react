@@ -1,10 +1,12 @@
+import { keys } from '@/api/keys';
+import { authScope } from '@/auth/session';
 import { StageChangeButton } from "@/component/configuration-change";
 import { authAPI, type User } from '@/auth/api';
-import { Button } from '@/component/v2/button';
-import { Card, CardBody, CardHeader } from '@/component/v2/card';
-import { confirmAction } from '@/component/v2/confirmation';
-import { Input, Textarea } from '@/component/v2/input';
-import { MultiSelectChips } from '@/component/v2/multi-select';
+import { Button } from '@/ui/button';
+import { Card, CardBody, CardHeader } from '@/ui/card';
+import { confirmAction } from '@/ui/confirmation';
+import { Input, Textarea } from '@/ui/input';
+import { MultiSelectChips } from '@/ui/multi-select';
 import { useState, type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import useSWR from 'swr';
@@ -16,8 +18,8 @@ export interface TrafficGroup {
 
 export function Groups() {
     const { t } = useTranslation('auth');
-    const { data, error, mutate } = useSWR('auth-groups', () => authAPI<TrafficGroup[]>('GET', '/groups'));
-    const { data: users, error: usersError } = useSWR('auth-users', () => authAPI<User[]>('GET', '/users'));
+    const { data, error, mutate } = useSWR(keys.auth.groups(authScope()), () => authAPI<TrafficGroup[]>('GET', '/groups'));
+    const { data: users, error: usersError } = useSWR(keys.auth.users(authScope()), () => authAPI<User[]>('GET', '/users'));
     const [busy, setBusy] = useState(false);
     const [failure, setFailure] = useState('');
     const [creating, setCreating] = useState(false);

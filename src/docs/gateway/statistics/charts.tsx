@@ -1,9 +1,9 @@
-import { BucketHistogram, LineChart, useStatsPalette } from "@/component/v2/stats/charts";
+import { BucketHistogram, LineChart, useStatsPalette } from "@/ui/stats/charts";
 import { type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { type HistoryPoint, type LatencyBucket } from "./model";
 
-export { BarList, ChartFrame, Legend } from "@/component/v2/stats/charts";
+export { BarList, ChartFrame, Legend } from "@/ui/stats/charts";
 
 export function RequestsChart({ points }: { points: HistoryPoint[] }) {
   const { t } = useTranslation("gateway");

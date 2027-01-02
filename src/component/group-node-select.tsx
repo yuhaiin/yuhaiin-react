@@ -1,8 +1,9 @@
+import { keys } from '@/api/keys';
 import { listNodes, type NodeGroup } from '@/api/nodes';
 import { nodeGroupName, type Node } from '@/contract/node';
-import { Button } from '@/component/v2/button';
-import { SettingSelectVertical } from '@/component/v2/forms';
-import { Input } from '@/component/v2/input';
+import { Button } from '@/ui/button';
+import { SettingSelectVertical } from '@/ui/forms';
+import { Input } from '@/ui/input';
 import { Check, ChevronLeft, ChevronRight, Search } from 'lucide-react';
 import clsx from 'clsx';
 import { useServerPageClamp } from '@/hooks/use-pagination';
@@ -40,7 +41,7 @@ export function GroupNodeSelect({ label, value, selected, preferredGroup, groups
     const initialGroup = [selected && nodeGroupName(selected), preferredGroup, 'manual'].find(name => groups.some(item => item.name === name));
     const group = chosenGroup || initialGroup || groups[0]?.name || '';
     const { data, error, isLoading, mutate } = useSWR(
-        enabled && group ? ['/api/v2/nodes/group-page', group, page, query, enabledOnly] : null,
+        enabled && group ? keys.nodes.list({ group, page, pageSize: PAGE_SIZE, query, enabledOnly }) : null,
         () => listNodes({ page, pageSize: PAGE_SIZE, group, query, enabledOnly }),
         { revalidateOnFocus: false, keepPreviousData: false },
     );

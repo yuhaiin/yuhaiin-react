@@ -1,13 +1,14 @@
-import Switch from '@/component/v2/switch';
+import { keys } from '@/api/keys';
+import Switch from '@/ui/switch';
 import { StageChangeButton } from "@/component/configuration-change";
 import type { Go } from '@/api/generated-contracts';
 import { authAPI } from '@/auth/api';
 import { usePermission } from '@/auth/context';
 import { authScope } from '@/auth/session';
 import { createID } from '@/common/id';
-import { Button } from '@/component/v2/button';
-import { Card, CardBody, CardHeader } from '@/component/v2/card';
-import { confirmAction } from '@/component/v2/confirmation';
+import { Button } from '@/ui/button';
+import { Card, CardBody, CardHeader } from '@/ui/card';
+import { confirmAction } from '@/ui/confirmation';
 import { blankProfile } from '@/contract/traffic-control';
 import { ChevronRight, Plus } from 'lucide-react';
 import { useRef, useState, type ReactNode } from 'react';
@@ -22,7 +23,7 @@ export function IdentityResourcePolicies() {
     const readable = usePermission('resources:read');
     const writable = usePermission('resources:write');
     const scope = authScope();
-    const { data, error, mutate } = useSWR(readable ? [scope, 'resources'] : null, () => authAPI<ResourceConfig>('GET', '/resources'));
+    const { data, error, mutate } = useSWR(readable ? keys.auth.resources(scope) : null, () => authAPI<ResourceConfig>('GET', '/resources'));
     const [generation, setGeneration] = useState(0);
     const [reloadFailed, setReloadFailed] = useState(false);
     if (!readable) return null;
@@ -43,7 +44,7 @@ const statusFields = ['windows', 'pendingWrites', 'denied', 'persistenceFailures
 export function ResourceStatus() {
     const { t } = useTranslation('trafficControl');
     const scope = authScope();
-    const { data: status, error } = useSWR([scope, 'resource-status'], () => authAPI<Go.resource.Status>('GET', '/resources/status'), { refreshInterval: 5000 });
+    const { data: status, error } = useSWR(keys.auth.resourceStatus(scope), () => authAPI<Go.resource.Status>('GET', '/resources/status'), { refreshInterval: 5000 });
     return <Card noMargin><CardHeader><h2 className="font-medium">{t('resources.statusTitle')}</h2></CardHeader><CardBody>
         {error && <p role="alert" className="text-sm text-ui-danger">{t('resources.requestFailed')}</p>}
         {status && <dl className="grid grid-cols-2 gap-3 text-sm md:grid-cols-4">{statusFields.map(field => <div key={field}>

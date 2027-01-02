@@ -1,17 +1,19 @@
+import { keys } from '@/api/keys';
 import { useAsyncAction, useCloseGuard, useEditorDraft } from '@/hooks/use-editor-draft';
 import { useTranslation } from 'react-i18next';
 import { getFakeDNS, saveFakeDNS } from '@/api/resolvers';
 import { collectPages } from '@/api/paging';
 import { listRouteLists } from '@/api/route';
 import { usePermission } from '@/auth/context';
-import { Button } from '@/component/v2/button';
-import { Card, CardBody, CardFooter, CardHeader, IconBox } from '@/component/v2/card';
-import { SettingInputVertical } from '@/component/v2/forms';
-import { InputList } from '@/component/v2/listeditor';
-import { MultiSelectChips } from '@/component/v2/multi-select';
-import { Spinner } from '@/component/v2/spinner';
-import Switch from '@/component/v2/switch';
-import { GlobalToastContext } from '@/component/v2/toast';
+import { Button } from '@/ui/button';
+import { Card, CardBody, CardFooter, CardHeader } from '@/ui/card';
+import { IconBox } from '@/ui/icon-box';
+import { SettingInputVertical } from '@/ui/forms';
+import { InputList } from '@/ui/listeditor';
+import { MultiSelectChips } from '@/ui/multi-select';
+import { Spinner } from '@/ui/spinner';
+import Switch from '@/ui/switch';
+import { GlobalToastContext } from '@/ui/toast';
 import { FakeDNS, isLegacyFakeDNS, normalizeFakeDNS } from '@/contract/resolver';
 import type { ListItem } from '@/contract/route';
 import { Plus, RotateCw, Save, Wand2 } from 'lucide-react';
@@ -19,7 +21,7 @@ import { FC, useContext, useState } from "react";
 import { Link } from 'wouter';
 import { CreateListModal } from '../list/page';
 import useSWR from "swr";
-import Loading from "../../../component/v2/loading";
+import Loading from "@/ui/loading";
 
 const HOST_LIST_TYPES = ['host', 'hosts_as_host'];
 
@@ -63,14 +65,14 @@ export const Fakedns: FC = () => {
 
     const ctx = useContext(GlobalToastContext);
 
-    const { data: server, error, isLoading, mutate } = useSWR("/api/v2/resolver/fakedns", getFakeDNS, { revalidateOnFocus: false });
+    const { data: server, error, isLoading, mutate } = useSWR(keys.resolver.fakeDNS, getFakeDNS, { revalidateOnFocus: false });
     const { value: data, setValue, dirty: isDirty, commit } = useEditorDraft("fakedns", server, () => undefined);
     const { pending: saving, run } = useAsyncAction(error => ctx.Error(String((error as { msg?: string })?.msg ?? error)));
     useCloseGuard(isDirty, saving, () => undefined);
 
     const canReadLists = usePermission('routes:read');
     const { data: sharedLists, mutate: mutateLists } = useSWR(
-        canReadLists ? "/api/v2/route/lists/options" : null,
+        canReadLists ? keys.route.listOptions : null,
         () => collectPages(listRouteLists),
         { revalidateOnFocus: false },
     );

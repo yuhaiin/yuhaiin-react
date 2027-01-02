@@ -1,12 +1,13 @@
+import { keys } from '@/api/keys';
 import { getGatewayConfig } from '@/api/gateway';
-import { Select } from '@/component/v2/select';
+import { Select } from '@/ui/select';
 import type { RouteTarget } from '@/contract/route';
 import { useTranslation } from 'react-i18next';
 import useSWR from 'swr';
 
 export function GatewayPicker({ value, onChange }: { value: RouteTarget; onChange: (target: RouteTarget) => void }) {
     const { t } = useTranslation('routing');
-    const { data, error } = useSWR('/api/v2/gateway/config', getGatewayConfig, { revalidateOnFocus: false });
+    const { data, error } = useSWR(keys.gateway.config, getGatewayConfig, { revalidateOnFocus: false });
     const items = (data?.gateways ?? []).map(g => ({ value: g.id, label: `${g.name}${g.enabled ? '' : ` (${t('gatewayDisabled')})`}` }));
     if (value.id && !items.some(item => item.value === value.id)) items.push({ value: value.id, label: `${t('unavailableDestination')}: ${value.id}` });
     return <div className="space-y-2">

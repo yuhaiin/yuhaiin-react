@@ -1,10 +1,9 @@
 import type { NodeProtocolConfig } from "@/contract/node";
 import { FC } from "react";
 import { useTranslation } from "react-i18next";
-import { PostQuantumModeSelect } from "@/component/post-quantum";
-import { SettingLabel } from "@/component/v2/card";
-import { SettingInputVertical } from "@/component/v2/forms";
-import { Textarea } from "@/component/v2/input";
+import { SettingLabel } from "@/ui/setting-label";
+import { SettingInputVertical } from "@/ui/forms";
+import { Textarea } from "@/ui/input";
 import { BoolField, StringField, NumberField } from "./fields";
 
 type Props<T extends "ikev2" | "anyconnect" | "sstp" | "fortinet"> = {
@@ -24,7 +23,6 @@ export const IKEv2Form: FC<Props<"ikev2">> = ({ config, editable, onChange }) =>
     <SettingInputVertical secret label={t("nodeForm.eapPassword")} type="password" value={config.password ?? ""} disabled={!editable} onChange={(password) => onChange({ password })} />
     <BoolField label={t("nodeForm.tcpEncapsulation")} value={config.tcp} disabled={!editable} onChange={(tcp) => onChange({ tcp })} />
     <NumberField label="MTU" value={config.mtu} disabled={!editable} onChange={(mtu) => onChange({ mtu })} />
-    <PostQuantumModeSelect off value={config.post_quantum} disabled={!editable} onChange={(post_quantum) => onChange({ post_quantum })} />
     <p className="@xl:col-span-2 text-sm text-ui-muted">{t("nodeForm.ikev2Help")}</p>
   </div>;
 };

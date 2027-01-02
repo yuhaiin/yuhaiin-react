@@ -1,10 +1,11 @@
-import { getNetworkProtectionRules, systemNetworkKeys } from '@/api/system-network';
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/component/v2/accordion';
-import { Badge } from '@/component/v2/badge';
-import { Button } from '@/component/v2/button';
-import { useClipboard } from '@/component/v2/clipboard';
+import { keys } from '@/api/keys';
+import { getNetworkProtectionRules } from '@/api/system-network';
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/ui/accordion';
+import { Badge } from '@/ui/badge';
+import { Button } from '@/ui/button';
+import { useClipboard } from '@/ui/clipboard';
 import { formatBytes } from '@/common/format';
-import { cn, ui } from '@/component/v2/styles';
+import { cn, ui } from '@/ui/styles';
 import type { ProtectionRules, ProtectionRuleset } from '@/contract/system-network';
 import { useLocaleFormat } from '@/i18n/useLocaleFormat';
 import { Copy, RefreshCw } from 'lucide-react';
@@ -25,7 +26,7 @@ const categoryVariant: Record<string, 'success' | 'info' | 'primary' | 'danger' 
 export function ProtectionRulesCard() {
     const { t } = useTranslation('systemNetwork');
     const [open, setOpen] = useState('');
-    const rules = useSWR(open === 'rules' ? systemNetworkKeys.protectionRules : null, getNetworkProtectionRules, { revalidateOnFocus: false });
+    const rules = useSWR(open === 'rules' ? keys.systemNetwork.protectionRules : null, getNetworkProtectionRules, { revalidateOnFocus: false });
     const error = rules.error ? String((rules.error as { msg?: string })?.msg ?? rules.error) : undefined;
     return <Accordion type="single" collapsible value={open} onValueChange={setOpen}>
         <AccordionItem value="rules">

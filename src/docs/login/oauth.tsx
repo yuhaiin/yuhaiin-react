@@ -1,7 +1,7 @@
 import { beginOAuth, providerID, providerLabel, oauthProviders, type OAuthProvider, type OAuthChoice } from '@/auth/oauth';
 import { setApiUrl } from '@/common/apiurl';
 import { landingPath } from '@/auth/oauth-server';
-import { Button } from '@/component/v2/button';
+import { Button } from '@/ui/button';
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 export function OAuthLogin({ controller }: { controller: string }) {

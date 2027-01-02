@@ -1,10 +1,11 @@
+import { keys } from '@/api/keys';
 import { getMonitoring, saveMonitoring } from '@/api/monitoring';
 import type { Go } from '@/api/generated-contracts';
 import { SpeedTestFields } from './speed-test-fields';
-import { Button } from './v2/button';
-import { Select, SettingInputVertical } from './v2/forms';
-import SwitchComponent from './v2/switch';
-import { Modal, ModalContent, ModalHeader, ModalTitle, ModalBody, ModalFooter } from './v2/modal';
+import { Button } from '@/ui/button';
+import { Select, SettingInputVertical } from '@/ui/forms';
+import SwitchComponent from '@/ui/switch';
+import { Modal, ModalContent, ModalHeader, ModalTitle, ModalBody, ModalFooter } from '@/ui/modal';
 import { useAsyncAction, useCloseGuard, useEditorDraft } from '@/hooks/use-editor-draft';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -62,7 +63,7 @@ export function MonitoringSettings() {
     const { t } = useTranslation('routing');
     const [open, setOpen] = useState(false);
     const [error, setError] = useState('');
-    const { data, error: loadError, mutate } = useSWR(open ? 'node-monitoring' : null, getMonitoring, { revalidateOnFocus: false, refreshInterval: 5000 });
+    const { data, error: loadError, mutate } = useSWR(open ? keys.nodes.monitoring : null, getMonitoring, { revalidateOnFocus: false, refreshInterval: 5000 });
     const { value, setValue, dirty, commit } = useEditorDraft(open ? 'monitoring' : null, data?.config, emptyMonitoring);
     const { pending, run } = useAsyncAction(e => setError(e instanceof Error ? e.message : String((e as { msg?: string }).msg ?? e)));
     const close = useCloseGuard(dirty, pending, () => setOpen(false));

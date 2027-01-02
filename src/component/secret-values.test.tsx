@@ -5,7 +5,7 @@ import { afterEach, expect, it, vi } from 'vitest';
 import { clearSession, establishSession, updatePrincipal } from '@/auth/session';
 import { setApiUrl } from '@/common/apiurl';
 import { secretPlaceholder, isSecretPlaceholder } from '@/auth/secret-fields';
-import { Input, Textarea } from './v2/input';
+import { Input, Textarea } from '@/ui/input';
 import { SecretValues, revealedFields } from './secret-values';
 
 vi.mock('react-i18next', () => { const t = (key: string) => key; return { useTranslation: () => ({ t }) }; });

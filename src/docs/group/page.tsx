@@ -1,12 +1,11 @@
-import { PageHeader } from '@/component/v2/page-header';
-import { DetailBack } from '@/component/v2/detail-back';
+import { keys } from '@/api/keys';
+import { errorOf, errorRaw } from "@/common/error";
+import { PageHeader } from '@/ui/page-header';
+import { DetailBack } from '@/ui/detail-back';
 import { useTranslation } from 'react-i18next';
 import { PeerTunnelPeers } from "./peer-tunnel-peers";
 import NodeImportModal from "./NodeImportModal";
-
-import { APIError } from "@/api/client";
-import { getNodeStatuses, type OutboundRuntimeStatus } from "@/api/node-observability";
-import { NodeRuntimeOverview, outboundStateVariant, formatNodeBytes } from "./NodeRuntimeOverview";
+import { getNodeStatuses } from "@/api/node-observability";
 import { deleteNode, getNode, latencyNode, listNodeGroups, listNodes, selectedNodes, useNode as selectNode, type NodeLatencyType } from "@/api/nodes";
 import {
     LatencyDNSUrlDefault,
@@ -28,424 +27,26 @@ import { navigation } from "@/hooks/navigation";
 import { parentLocation, useWorkspaceNavigation } from "@/hooks/use-workspace-navigation";
 import { useServerPageClamp } from "@/hooks/use-pagination";
 import { useAsyncAction } from "@/hooks/use-editor-draft";
-import { Badge } from "@/component/v2/badge";
-import { Button } from "@/component/v2/button";
-import { MainContainer } from "@/component/v2/card";
-import { WorkspaceDetail, WorkspaceDirectory, WorkspaceLayout, WorkspaceSelectionMarker } from "@/component/workspace-layout";
-import { Dropdown, DropdownContent, DropdownItem, DropdownTrigger } from "@/component/v2/dropdown";
-import { Input } from "@/component/v2/input";
-import { Spinner } from "@/component/v2/spinner";
-import { GlobalToastContext } from "@/component/v2/toast";
-import { nodeGroupName, type Node, type NodeLatencyResponse } from "@/contract/node";
-import clsx from "clsx";
-import { Check, ChevronDown, ChevronLeft, ChevronRight, Gauge, Layers, Network, Plus, Power, Search, Upload } from "lucide-react";
-import { FC, memo, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { Button } from "@/ui/button";
+import { MainContainer } from "@/ui/card";
+import { WorkspaceDetail, WorkspaceDirectory, WorkspaceLayout } from "@/component/workspace-layout";
+import { Input } from "@/ui/input";
+import { GlobalToastContext } from "@/ui/toast";
+import { nodeGroupName, type Node } from "@/contract/node";
+import { ChevronLeft, ChevronRight, Network, Plus, Search, Upload } from "lucide-react";
+import { useContext, useEffect, useMemo, useRef, useState } from "react";
 import useSWR from "swr";
-import { useDebounceValue, useLocalStorage } from "usehooks-ts";
+import { useDebouncedValue } from "@/hooks/use-debounced-value";
+import { useLocalStorage } from "@/hooks/use-local-storage";
 import { VList } from "virtua";
-import Loading, { Error as ErrorDisplay } from "../../component/v2/loading";
+import Loading, { Error as ErrorDisplay } from "@/ui/loading";
 import { NodeModal } from "../node/modal";
+import { GROUP_VIRTUALIZE_THRESHOLD, GroupPicker } from "./group-picker";
+import { type NodeLatencyState, latencyResultValue, pruneLatencyMap, clearBusyLatency, pruneBusyLatency } from "./latency";
+import { NodeDirectoryItem } from "./node-directory-item";
+import { NodeOverview } from "./node-overview";
 
-const LATENCY_STORAGE_LIMIT = 500;
-const GROUP_VIRTUALIZE_THRESHOLD = 60;
 const NODE_PAGE_SIZE = 80;
-
-function errorOf(error: unknown): APIError | undefined {
-    if (!error) return undefined;
-    if (typeof error === "object" && "code" in error && "msg" in error) return error as APIError;
-    return { code: 500, msg: error instanceof Error ? error.message : String(error) };
-}
-
-function errorRaw(raw: unknown): string | undefined {
-    if (raw === undefined || raw === null) return undefined;
-    if (typeof raw === "string") return raw;
-    try {
-        return JSON.stringify(raw);
-    } catch {
-        return String(raw);
-    }
-}
-
-function chainLabel(node: Node): string {
-    return node.chain.map((item) => item.type).join(" -> ");
-}
-
-type NodeIPLatency = NonNullable<NodeLatencyResponse["ip"]>;
-type NodeSTUNLatency = NonNullable<NodeLatencyResponse["stun"]>;
-type NodeLatencyError = { error: string };
-type NodeLatencyValue = string | NodeIPLatency | NodeSTUNLatency | NodeLatencyError;
-type NodeLatencyState = Partial<Record<NodeLatencyType, NodeLatencyValue>>;
-
-const latencyActions: Array<{ type: NodeLatencyType; label: string }> = [
-    { type: "tcp", label: "TCP Ping" },
-    { type: "udp", label: "UDP Ping" },
-    { type: "stun", label: "STUN Test" },
-    { type: "stun_tcp", label: "STUN TCP Test" },
-    { type: "ip", label: "IP Check" },
-];
-
-function latencyText(value: NodeLatencyValue | undefined): string {
-    if (!value) return "N/A";
-    if (typeof value === "string") return value;
-    if (isLatencyError(value)) return value.error;
-    if (isIPLatency(value)) {
-        return [value.ipv4, value.ipv6].filter(Boolean).join(" / ") || "N/A";
-    }
-    return value.mapping || value.mappedAddress || value.xorMappedAddress || value.filtering || "N/A";
-}
-
-type LatencyDetailKey = "ipv4" | "ipv6" | "mapping" | "filtering" | "mappedAddress" | "xorMappedAddress";
-
-function latencyDetail(value: NodeLatencyValue | undefined, key: LatencyDetailKey): string {
-    if (!value || typeof value === "string" || isLatencyError(value)) return "N/A";
-    if (isIPLatency(value)) {
-        switch (key) {
-            case "ipv4":
-                return value.ipv4 || "N/A";
-            case "ipv6":
-                return value.ipv6 || "N/A";
-            default:
-                return "N/A";
-        }
-    }
-    switch (key) {
-        case "mapping":
-            return value.mapping || "N/A";
-        case "filtering":
-            return value.filtering || "N/A";
-        case "mappedAddress":
-            return value.mappedAddress || "N/A";
-        case "xorMappedAddress":
-            return value.xorMappedAddress || "N/A";
-        default:
-            return "N/A";
-    }
-}
-
-export function isLatencyError(value: NodeLatencyValue | undefined): value is NodeLatencyError {
-    return typeof value === "object" && value !== null && "error" in value;
-}
-
-function isIPLatency(value: NodeIPLatency | NodeSTUNLatency): value is NodeIPLatency {
-    return "ipv4" in value || "ipv6" in value;
-}
-
-function latencyMilliseconds(value: NodeLatencyValue | undefined): number | undefined {
-    if (typeof value !== "string") return undefined;
-    const match = /^\s*(\d+(?:\.\d+)?)\s*ms\s*$/i.exec(value);
-    return match ? Number(match[1]) : undefined;
-}
-
-function latencyVariant(value: NodeLatencyValue | undefined): "secondary" | "success" | "warning" | "danger" {
-    if (!value) return "secondary";
-    if (isLatencyError(value)) return "danger";
-    if (typeof value === "string") {
-        if (value.trim().toLowerCase() === "n/a") return "secondary";
-        if (value.toLowerCase().includes("error")) return "danger";
-    }
-    const milliseconds = latencyMilliseconds(value);
-    if (milliseconds === undefined) return "success";
-    if (milliseconds < 200) return "success";
-    if (milliseconds <= 1000) return "warning";
-    return "danger";
-}
-
-function latencyTextClass(value: NodeLatencyValue | undefined): string {
-    if (isLatencyError(value)) return "text-ui-danger";
-    if (!value || typeof value !== "string" || value.trim().toLowerCase() === "n/a") return "text-ui-muted";
-    if (value.toLowerCase().includes("error")) return "text-ui-danger";
-    if (latencyMilliseconds(value) === undefined) return "text-ui-fg";
-    return {
-        success: "text-ui-success",
-        warning: "text-ui-warning",
-        danger: "text-ui-danger",
-        secondary: "text-ui-muted",
-    }[latencyVariant(value)];
-}
-
-export function latencyResultValue(result: NodeLatencyResponse): NodeLatencyValue {
-    if (!result.ok) return { error: result.error || "error" };
-    if (result.latencyMs !== undefined) return `${result.latencyMs}ms`;
-    if (result.ip) return result.ip;
-    if (result.stun) return result.stun;
-    return "ok";
-}
-
-
-function isEmptyLatency(value: NodeLatencyValue | undefined): boolean {
-    if (value === undefined || value === null) return true;
-    if (typeof value === "string") {
-        const normalized = value.trim().toLowerCase();
-        return !normalized || normalized === "n/a" || normalized === "該当なし";
-    }
-    return false;
-}
-
-const ResultChip: FC<{ label: string; value: NodeLatencyValue | undefined; loading?: boolean }> = ({ label, value, loading }) => {
-    const { t: uiT } = useTranslation('ui');
-    if (!loading && isEmptyLatency(value)) return null;
-    const failed = !loading && isLatencyError(value);
-    return (
-        <div title={failed ? value.error : undefined} className="inline-flex min-w-0 max-w-full items-center gap-2 rounded-full border border-ui-border/80 bg-ui-bg px-3 py-1.5">
-            <span className="shrink-0 text-xs font-medium uppercase tracking-wide text-ui-muted">{label}</span>
-            {loading
-                ? <Spinner size="sm" />
-                : <span className={clsx("truncate text-sm font-medium", !failed && "font-mono", latencyTextClass(value))}>{failed ? uiT('failedLabel') : latencyText(value)}</span>}
-        </div>
-    );
-};
-
-const ResultRow: FC<{ label: string; value: NodeLatencyValue | undefined; loading?: boolean }> = ({ label, value, loading }) => {
-    if (!loading && isEmptyLatency(value)) return null;
-    return (
-        <div className="flex min-w-0 items-start gap-3 rounded-ui-md border border-ui-border/70 bg-ui-bg/80 px-3 py-2">
-            <span className="mt-0.5 w-16 shrink-0 text-xs font-medium uppercase tracking-wide text-ui-muted">{label}</span>
-            {loading
-                ? <Spinner size="sm" className="mt-0.5" />
-                : (
-                    <span className={clsx("min-w-0 break-all text-sm font-medium font-mono leading-snug", latencyTextClass(value))}>
-                        {latencyText(value)}
-                    </span>
-                )}
-        </div>
-    );
-};
-
-const ResultGroup: FC<{ title: string; children: ReactNode }> = ({ title, children }) => (
-    <div className="min-w-0 space-y-2">
-        <div className="text-xs font-medium text-ui-muted">{title}</div>
-        <div className="space-y-2">{children}</div>
-    </div>
-);
-
-const GroupPicker: FC<{
-    groups: string[];
-    counts: Map<string, number>;
-    value: string;
-    onChange: (group: string) => void;
-}> = ({ groups, counts, value, onChange }) => {
-    const { t: uiT } = useTranslation('ui');
-
-    const [open, setOpen] = useState(false);
-    const [filter, setFilter] = useState("");
-
-    const changeOpen = (next: boolean) => {
-        setOpen(next);
-        if (!next) setFilter("");
-    };
-
-    const filtered = filter.trim()
-        ? groups.filter((group) => group.toLowerCase().includes(filter.trim().toLowerCase()))
-        : groups;
-    const selectedCount = counts.get(value) ?? 0;
-
-    return (
-        <Dropdown open={open} onOpenChange={changeOpen}>
-            <DropdownTrigger asChild>
-                <Button
-                    type="button"
-                    variant="outline-secondary"
-                    className="h-8 w-full min-w-0 justify-between gap-2 rounded-ui-md border-transparent bg-transparent px-1 text-sm font-medium"
-                >
-                    <span className="flex min-w-0 items-center gap-2">
-                        <Layers size={15} className="shrink-0 opacity-70" />
-                        <span className="truncate">{value || "Select group"}</span>
-                    </span>
-                    <span className="flex shrink-0 items-center gap-1.5">
-                        {value && (
-                            <span className="rounded-ui-sm bg-ui-surface-muted px-1.5 py-0.5 text-xs tabular-nums text-ui-muted">
-                                {selectedCount}
-                            </span>
-                        )}
-                        <ChevronDown size={14} className="opacity-60" />
-                    </span>
-                </Button>
-            </DropdownTrigger>
-            <DropdownContent
-                align="start"
-                className="min-w-[min(320px,calc(100vw-2rem))] w-[var(--radix-dropdown-menu-trigger-width)] max-w-[min(420px,calc(100vw-2rem))]"
-            >
-                <div
-                    className="sticky top-0 z-10 border-b border-ui-border bg-ui-surface px-2 pb-2 pt-1"
-                    onKeyDown={(e) => e.stopPropagation()}
-                    onPointerDown={(e) => e.stopPropagation()}
-                >
-                    <div className="relative">
-                        <Search size={14} className="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-ui-muted" />
-                        <Input
-                            value={filter}
-                            onChange={(e) => setFilter(e.target.value)}
-                            placeholder={uiT("filterGroups")}
-                            onKeyDown={event => {
-                                if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
-                                    event.preventDefault();
-                                    const choices = event.currentTarget.closest('[role="menu"]')?.querySelectorAll<HTMLElement>('[role="menuitem"]');
-                                    const choice = event.key === 'ArrowDown' ? choices?.[0] : choices?.[choices.length - 1];
-                                    choice?.focus();
-                                } else if (event.key === 'Escape') {
-                                    event.preventDefault(); changeOpen(false);
-                                }
-                            }}
-                            className="h-8 pl-8 text-sm"
-                        />
-                    </div>
-                </div>
-                {filtered.length === 0 ? (
-                    <div className="px-3 py-4 text-center text-xs text-ui-muted">{uiT("noMatchingGroups")}</div>
-                ) : (
-                    filtered.map((group) => {
-                        const active = group === value;
-                        const count = counts.get(group) ?? 0;
-                        return (
-                            <DropdownItem
-                                key={group}
-                                className={clsx("gap-2", active && "bg-ui-primary-soft text-ui-primary")}
-                                onSelect={() => onChange(group)}
-                            >
-                                <span className="min-w-0 flex-1 truncate font-medium">{group}</span>
-                                <span className={clsx(
-                                    "rounded-full px-1.5 py-0.5 text-xs font-semibold",
-                                    active ? "bg-ui-primary/15 text-ui-primary" : "bg-ui-chip text-ui-chip-fg"
-                                )}>
-                                    {count}
-                                </span>
-                                {active && <Check size={14} className="shrink-0 text-ui-primary" />}
-                            </DropdownItem>
-                        );
-                    })
-                )}
-            </DropdownContent>
-        </Dropdown>
-    );
-};
-
-export function pruneLatencyMap(
-    current: Record<string, NodeLatencyState>,
-    keepIds: Iterable<string>,
-    limit = LATENCY_STORAGE_LIMIT,
-): Record<string, NodeLatencyState> {
-    const keep = new Set(keepIds);
-    const next: Record<string, NodeLatencyState> = {};
-    for (const id of keep) {
-        if (current[id]) next[id] = current[id];
-    }
-    if (Object.keys(next).length <= limit) {
-        const currentIds = Object.keys(current);
-        if (currentIds.length === Object.keys(next).length && currentIds.every((id) => next[id] === current[id])) {
-            return current;
-        }
-        return next;
-    }
-
-    const entries = Object.entries(next);
-    entries.sort(([a], [b]) => a.localeCompare(b));
-    return Object.fromEntries(entries.slice(-limit));
-}
-
-export function clearBusyLatency(
-    current: Record<string, Partial<Record<NodeLatencyType, boolean>>>,
-    id: string,
-    type: NodeLatencyType,
-): Record<string, Partial<Record<NodeLatencyType, boolean>>> {
-    const node = current[id];
-    if (!node || !(type in node)) return current;
-
-    const nextNode = { ...node };
-    delete nextNode[type];
-    const next = { ...current };
-    if (Object.keys(nextNode).length === 0) delete next[id];
-    else next[id] = nextNode;
-    return next;
-}
-
-export function pruneBusyLatency(
-    current: Record<string, Partial<Record<NodeLatencyType, boolean>>>,
-    keepIds: Iterable<string>,
-): Record<string, Partial<Record<NodeLatencyType, boolean>>> {
-    const keep = new Set(keepIds);
-    const entries = Object.entries(current).filter(([id]) => keep.has(id));
-    if (entries.length === Object.keys(current).length) {
-        return current;
-    }
-    return Object.fromEntries(entries);
-}
-
-const NodeDirectoryItem = memo(function NodeDirectoryItem({ item, selected, onOpen, latency, busy, defaults, runtime }: {
-    item: Node; selected: boolean; onOpen: () => void; latency?: NodeLatencyState;
-    busy?: Partial<Record<NodeLatencyType, boolean>>; defaults: { tcp?: Node; udp?: Node } | undefined;
-    runtime?: OutboundRuntimeStatus;
-}) {
-    const { t: uiT } = useTranslation('ui');
-    const { t } = useTranslation('routing');
-    return <button type="button" aria-label={item.name || item.id} aria-current={selected ? 'true' : undefined} title={item.name || item.id} onClick={onOpen}
-        className={clsx('relative flex w-full min-w-0 items-center gap-2.5 rounded-ui-md px-3 py-2.5 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ui-focus', !selected && 'hover:bg-ui-surface-muted/75')}>
-        {selected && <WorkspaceSelectionMarker />}
-        <div className="min-w-0 flex-1">
-            <div className="flex min-w-0 items-center gap-2"><span className="min-w-0 flex-1 truncate text-sm font-medium leading-5 text-ui-heading">{item.name || item.id}</span>
-                <span className={clsx('h-1.5 w-1.5 shrink-0 rounded-full', item.enabled ? 'bg-ui-success' : 'bg-ui-muted/50')} role="img" aria-label={item.enabled ? uiT('enabled') : uiT('off')} />
-                {(defaults?.tcp?.id === item.id || defaults?.udp?.id === item.id) && <Check size={13} aria-label={t('defaultNode')} className="shrink-0 text-ui-primary" />}
-                {runtime && <Badge pill variant={outboundStateVariant(runtime.state)}>{t(`outboundState_${runtime.state}`)}</Badge>}
-            </div>
-            <div className="mt-0.5 flex min-w-0 items-center gap-2">
-                <span className="min-w-0 flex-1 truncate text-xs leading-4 text-ui-muted">{chainLabel(item) || t('noProtocol')}{!item.enabled && ` · ${uiT('off')}`}</span>
-                {runtime && <span className="shrink-0 font-mono text-xs tabular-nums text-ui-muted" title={t('outboundTrafficHelp')}>
-                    ↓ {formatNodeBytes(runtime.downloadBps)}/s
-                </span>}
-                {busy?.tcp ? <Spinner size="sm" /> : latency?.tcp && (isLatencyError(latency.tcp)
-                    ? <span className="shrink-0 text-xs text-ui-danger" title={latency.tcp.error}>{uiT('failedLabel')}</span>
-                    : <span className={clsx('shrink-0 font-mono text-xs tabular-nums', latencyTextClass(latency.tcp))}>{latencyText(latency.tcp)}</span>)}
-            </div>
-        </div>
-    </button>;
-});
-
-function NodeOverview({ item, latency, busy, defaults, onLatency, onUse, onBack, using, locked, runtime, runtimeError }: {
-    item: Node; latency?: NodeLatencyState; busy?: Partial<Record<NodeLatencyType, boolean>>;
-    defaults?: { tcp?: Node; udp?: Node }; onLatency: (type: NodeLatencyType) => void;
-    onUse: () => void; onBack: () => void; using: boolean; locked: boolean;
-    runtime?: OutboundRuntimeStatus; runtimeError?: string;
-}) {
-    const { t: uiT } = useTranslation('ui');
-    const { t } = useTranslation('routing');
-    const hasLatency = Boolean(busy?.tcp || busy?.udp || !isEmptyLatency(latency?.tcp) || !isEmptyLatency(latency?.udp));
-    const hasIp = Boolean(busy?.ip || latency?.ip);
-    const hasStun = Boolean(busy?.stun || busy?.stun_tcp || latency?.stun || latency?.stun_tcp);
-    return <>
-        <header className="mb-5 border-b border-ui-border/60 pb-5">
-            <DetailBack label={t('backToNodes')} onBack={onBack} />
-            <p className="mb-1 text-xs text-ui-muted">{t('nodeDetails')}</p>
-            <h2 className="break-words text-xl font-medium tracking-tight text-ui-heading">{item.name || item.id}</h2>
-            <div className="mt-3 flex flex-wrap items-center gap-2 text-xs">
-                <Badge pill variant={item.enabled ? 'success' : 'secondary'}>{item.enabled ? uiT('enabled') : uiT('off')}</Badge>
-                <span className="text-ui-muted">{item.group || 'manual'}</span>
-                {defaults?.tcp?.id === item.id && <span className="text-ui-muted">{t('defaultForTCP')}</span>}
-                {defaults?.udp?.id === item.id && <span className="text-ui-muted">{t('defaultForUDP')}</span>}
-            </div>
-        </header>
-        <NodeRuntimeOverview status={runtime} error={runtimeError} />
-        <section className="mb-6 border-b border-ui-border/60 pb-6" aria-label={t('connectivityChecks')}>
-            <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
-                <h3 className="text-base font-medium text-ui-heading">{t('connectivityChecks')}</h3>
-                <div className="flex flex-wrap gap-2">
-                    <Dropdown><DropdownTrigger asChild><Button permission="nodes:write" size="sm" variant="outline-secondary" className="gap-2" disabled={locked}><Gauge size={15} />{uiT('test')}<ChevronDown size={14} /></Button></DropdownTrigger>
-                        <DropdownContent align="end">{latencyActions.map(action => <DropdownItem key={action.type} disabled={locked || busy?.[action.type]} onSelect={() => onLatency(action.type)}>{busy?.[action.type] ? <Spinner size="sm" className="mr-2" /> : <Gauge size={15} className="mr-2" />}{action.label}</DropdownItem>)}</DropdownContent>
-                    </Dropdown>
-                    <Button permission="nodes:write" size="sm" variant="outline-secondary" className="gap-2" disabled={locked || using || !item.enabled} onClick={onUse}>{using ? <Spinner size="sm" /> : <Power size={15} />}{t('setDefaultNode')}</Button>
-                </div>
-            </div>
-            {hasLatency || hasIp || hasStun ? <div className="grid gap-4 sm:grid-cols-2">
-                {hasLatency && <ResultGroup title={t('lastLatencyResults')}><div className="flex flex-wrap gap-2"><ResultChip label="TCP" value={latency?.tcp} loading={busy?.tcp} /><ResultChip label="UDP" value={latency?.udp} loading={busy?.udp} /></div>
-                    {(['tcp', 'udp'] as const).map(kind => {
-                        const value = latency?.[kind];
-                        return !busy?.[kind] && isLatencyError(value) && <p key={kind} className="break-all font-mono text-xs leading-snug text-ui-danger"><span className="mr-2 uppercase text-ui-muted">{kind}</span>{value.error}</p>;
-                    })}
-                </ResultGroup>}
-                {hasIp && <ResultGroup title={uiT('ip')}><ResultRow label="IPv4" value={latencyDetail(latency?.ip, 'ipv4')} loading={busy?.ip} /><ResultRow label="IPv6" value={latencyDetail(latency?.ip, 'ipv6')} loading={busy?.ip} /></ResultGroup>}
-                {hasStun && <ResultGroup title="STUN"><div className="flex flex-wrap gap-2"><ResultChip label="NAT" value={latencyDetail(latency?.stun, 'mapping')} loading={busy?.stun} /><ResultChip label="Filter" value={latencyDetail(latency?.stun, 'filtering')} loading={busy?.stun} /></div><ResultRow label="Mapped" value={latencyDetail(latency?.stun, 'mappedAddress')} loading={busy?.stun} /><ResultRow label="TCP" value={latencyDetail(latency?.stun_tcp, 'mappedAddress')} loading={busy?.stun_tcp} /></ResultGroup>}
-            </div> : <p className="text-sm text-ui-muted">{uiT('noTestResultsYet')}</p>}
-        </section>
-    </>;
-}
 
 export default function Group() {
     const { t: uiT } = useTranslation('ui');
@@ -463,7 +64,7 @@ export default function Group() {
     const [preferredGroup, setSelectedGroup] = useState("");
     const [query, setQuery] = useState("");
     const [page, setPage] = useState(1);
-    const [debouncedQuery] = useDebounceValue(query.trim(), 250);
+    const debouncedQuery = useDebouncedValue(query.trim(), 250);
     const querySettled = debouncedQuery === query.trim();
     const [selectedPreview, setSelectedPreview] = useState<Node>();
     // Immediate test results are ephemeral; the backend stores authoritative
@@ -476,10 +77,10 @@ export default function Group() {
     const [latencyIPUrl] = useLocalStorage(LatencyIPUrlKey, LatencyIPUrlDefault);
     const [latencyStunUrl] = useLocalStorage(LatencyStunUrlKey, LatencyStunUrlDefault);
     const [latencyStunTCPUrl] = useLocalStorage(LatencyStunTCPUrlKey, LatencyStunTCPUrlDefault);
-    const { data: defaults, error: defaultsError, isLoading: defaultsLoading, mutate: mutateDefaults } = useSWR("/api/v2/nodes/selected", selectedNodes, { revalidateOnFocus: false });
-    const { data: routeNode, isLoading: routeNodeLoading } = useSWR(linkedId ? ['/api/v2/nodes/detail', linkedId] : null, () => getNode(linkedId!), { revalidateOnFocus: false });
+    const { data: defaults, error: defaultsError, isLoading: defaultsLoading, mutate: mutateDefaults } = useSWR(keys.nodes.selected, selectedNodes, { revalidateOnFocus: false });
+    const { data: routeNode, isLoading: routeNodeLoading } = useSWR(linkedId ? keys.nodes.detail(linkedId) : null, () => getNode(linkedId!), { revalidateOnFocus: false });
     const { pending: using, run: runUse } = useAsyncAction(error => ctx.Error(errorOf(error)?.msg ?? t("defaultNodeFailed")));
-    const { data: groupData, error: groupsError, mutate: mutateGroups } = useSWR('/api/v2/nodes/groups', listNodeGroups, { revalidateOnFocus: false });
+    const { data: groupData, error: groupsError, mutate: mutateGroups } = useSWR(keys.nodes.groups, listNodeGroups, { revalidateOnFocus: false });
     const groups = useMemo(() => groupData?.items.map(group => group.name) ?? [], [groupData]);
     // Open on the linked node's group, then the default node's. Decided once per
     // visit, so later changes to the default never move the list being browsed.
@@ -492,7 +93,7 @@ export default function Group() {
     const groupCounts = useMemo(() => new Map(groupData?.items.map(group => [group.name, group.count])), [groupData]);
     const nodeCount = groupData?.items.reduce((sum, group) => sum + group.count, 0) ?? 0;
     const { data, error, isLoading, mutate } = useSWR(
-        selectedGroup && querySettled && !inferringGroup ? ['/api/v2/nodes/directory', selectedGroup, page, debouncedQuery] : null,
+        selectedGroup && querySettled && !inferringGroup ? keys.nodes.list({ group: selectedGroup, page, pageSize: NODE_PAGE_SIZE, query: debouncedQuery }) : null,
         () => listNodes({ group: selectedGroup, page, pageSize: NODE_PAGE_SIZE, query: debouncedQuery }),
         { revalidateOnFocus: false, keepPreviousData: false },
     );
@@ -500,12 +101,12 @@ export default function Group() {
     const apiError = errorOf(groupsError || error);
     const items = useMemo(() => data?.items ?? [], [data?.items]);
     const { data: linkedNode } = useSWR(showdata.show && !showdata.new && showdata.id && selectedPreview?.id !== showdata.id && !items.some(item => item.id === showdata.id)
-        ? ['/api/v2/nodes/detail', showdata.id] : null, () => getNode(showdata.id), { revalidateOnFocus: false });
+        ? keys.nodes.detail(showdata.id) : null, () => getNode(showdata.id), { revalidateOnFocus: false });
     const selectedItem = selectedPreview?.id === showdata.id ? selectedPreview : items.find(item => item.id === showdata.id) ?? linkedNode;
     const nodeIds = useMemo(() => [...new Set([...items.map(item => item.id), ...(selectedItem ? [selectedItem.id] : [])])], [items, selectedItem]);
     const nodeIdsRef = useRef<string[]>([]);
     const { data: nodeStatuses, error: statusesError, mutate: mutateNodeStatuses } = useSWR(
-        nodeIds.length ? ["/api/v2/nodes/status", ...nodeIds] : null,
+        nodeIds.length ? keys.nodes.statuses(nodeIds) : null,
         () => getNodeStatuses(nodeIds),
         { refreshInterval: 5000, revalidateOnFocus: true },
     );

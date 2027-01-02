@@ -1,10 +1,11 @@
+import { keys } from '@/api/keys';
 import { getDNSHistoryRecord, type DNSHistoryRecord, type DNSResourceRecord } from "@/api/dns-history";
 import { can } from "@/auth/session";
-import { Badge } from "@/component/v2/badge";
-import { Button } from "@/component/v2/button";
-import { DataListCustomItem, DataListItem, DataSection } from "@/component/v2/datalist";
-import Loading from "@/component/v2/loading";
-import { Modal, ModalBody, ModalContent, ModalFooter, ModalHeader, ModalTitle } from "@/component/v2/modal";
+import { Badge } from "@/ui/badge";
+import { Button } from "@/ui/button";
+import { DataListCustomItem, DataListItem, DataSection } from "@/ui/datalist";
+import Loading from "@/ui/loading";
+import { Modal, ModalBody, ModalContent, ModalFooter, ModalHeader, ModalTitle } from "@/ui/modal";
 import { navigation } from "@/hooks/navigation";
 import { ExternalLink } from "lucide-react";
 import { useTranslation } from "react-i18next";
@@ -43,7 +44,7 @@ function Flags({ record }: { record: DNSHistoryRecord }) {
 export function DNSHistoryDetail({ summary, onClose }: { summary?: DNSHistoryRecord; onClose: () => void }) {
     const { t } = useTranslation("dns");
     const id = summary?.id;
-    const { data, error, isLoading, mutate } = useSWR(id ? ["/api/v2/dns/history/get", id] : null, () => getDNSHistoryRecord(id!), { revalidateOnFocus: false });
+    const { data, error, isLoading, mutate } = useSWR(id ? keys.dnsHistory.detail(id) : null, () => getDNSHistoryRecord(id!), { revalidateOnFocus: false });
     const record = data ?? summary;
     const value = (v?: string | number | boolean) => v === undefined || v === "" || v === 0 ? undefined : String(v);
     const yesNo = (v?: boolean) => t(v ? "detail.yes" : "detail.no");

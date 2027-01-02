@@ -1,10 +1,11 @@
+import { keys } from '@/api/keys';
 import { authScope } from '@/auth/session';
 import { useSession } from '@/auth/context';
 import { authAPI } from '@/auth/api';
 import { beginOAuth, providerID, providerLabel, normalizeOAuthChoices, type OAuthLink, type OAuthProvider } from '@/auth/oauth';
-import { Button } from '@/component/v2/button';
-import { Card, CardBody, CardHeader } from '@/component/v2/card';
-import { confirmAction } from '@/component/v2/confirmation';
+import { Button } from '@/ui/button';
+import { Card, CardBody, CardHeader } from '@/ui/card';
+import { confirmAction } from '@/ui/confirmation';
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import useSWR from 'swr';
@@ -13,8 +14,8 @@ export function OAuthLinks() {
     const permissions = useSession()?.principal.permissions ?? [];
     const scope = authScope();
     const admin = permissions.includes('security:read') || permissions.includes('security:write');
-    const { data: links, error, mutate } = useSWR([scope, 'auth-oauth-links'], () => authAPI<OAuthLink[]>('GET', '/oauth/links'));
-    const { data: providers, error: providerError } = useSWR([scope, 'auth-oauth-providers'], async () => normalizeOAuthChoices(await authAPI<unknown>('GET', '/oauth/providers?details=1')));
+    const { data: links, error, mutate } = useSWR(keys.auth.oauthLinks(scope), () => authAPI<OAuthLink[]>('GET', '/oauth/links'));
+    const { data: providers, error: providerError } = useSWR(keys.auth.oauthProviders(scope), async () => normalizeOAuthChoices(await authAPI<unknown>('GET', '/oauth/providers?details=1')));
     const request = useRef<AbortController | null>(null);
     useEffect(() => () => request.current?.abort(), [scope]);
     const [busy, setBusy] = useState(false); const [failure, setFailure] = useState('');

@@ -532,7 +532,6 @@ export namespace Go {
       listen: string;
       allowedSources: string[];
       tlsMode: string;
-      pqMode?: string;
       certificateFile: string;
       keyFile: string;
       managedCertificateIds?: string[];
@@ -600,7 +599,6 @@ export namespace Go {
       failureThreshold: number;
       recoveryMs: number;
       retries: number;
-      pqMode?: string;
     }
     export interface Backend {
       url: string;
@@ -615,7 +613,6 @@ export namespace Go {
       sources: string[];
       processes: string[];
       unknownTls: string;
-      pqMode?: string;
     }
     export interface FilterList {
       id: string;
@@ -774,7 +771,6 @@ export namespace Go {
       listen: string;
       allowedSources: string[];
       tlsMode: string;
-      pqMode?: string;
       certificateFile?: string;
       keyFile?: string;
       managedCertificateIds?: string[];
@@ -788,7 +784,6 @@ export namespace Go {
       sources: string[];
       processes: string[];
       unknownTls: string;
-      pqMode?: string;
     }
   }
   export namespace inbound {
@@ -1116,7 +1111,6 @@ export namespace Go {
       addresses: string[];
       mtu?: number;
       peers: WireguardPeer[];
-      requirePreSharedKey?: boolean;
     }
     export interface WireguardPeer {
       publicKey: string;
@@ -1153,7 +1147,6 @@ export namespace Go {
       maxSessions?: number;
       allowUnsafeShell: boolean;
       hostLoopback?: SSHHostLoopback;
-      pqMode?: string;
     }
     export interface SSHHostLoopback {
       enabled: boolean;
@@ -1219,7 +1212,6 @@ export namespace Go {
       caKeyBase64: string;
       caAlgorithm?: string;
       cas?: TLSAutoCA[];
-      pqMode?: string;
       ech?: ECHConfig;
     }
     export interface ECHConfig {
@@ -1242,7 +1234,6 @@ export namespace Go {
       certificates: Certificate[];
       nextProtos: string[];
       serverNameCertificate: Record<string, Certificate>;
-      pqMode?: string;
     }
     export interface Certificate {
       certBase64: string;
@@ -1878,7 +1869,6 @@ export namespace Go {
       private_key_passphrase?: string;
       host_key: string;
       keep_alive_seconds?: number;
-      pq_mode?: string;
     }
     export interface HTTP {
       user: string;
@@ -1898,7 +1888,6 @@ export namespace Go {
       mldsa65_verify?: string;
       short_id?: string;
       debug?: boolean;
-      require_pq?: boolean;
     }
     export interface TLS {
       enable: boolean;
@@ -1907,13 +1896,11 @@ export namespace Go {
       insecure_skip_verify?: boolean;
       next_protos?: string[];
       ech_config?: string;
-      pq_mode?: string;
     }
     export interface ServerTLS {
       certificates?: Certificate[];
       next_protos?: string[];
       serverNameCertificate?: Record<string, Certificate>;
-      pq_mode?: string;
     }
     export interface Certificate {
       cert?: string;
@@ -1934,7 +1921,6 @@ export namespace Go {
       password?: string;
       tcp?: boolean;
       mtu?: number;
-      post_quantum?: string;
     }
     export interface AnyConnect {
       tcpSettings?: Go.transport.TCPSettings;
@@ -1990,7 +1976,6 @@ export namespace Go {
       peers?: WireguardPeer[];
       mtu?: number;
       reserved?: string;
-      requirePreSharedKey?: boolean;
     }
     export interface AmneziaWG {
       tcpSettings?: Go.transport.TCPSettings;
@@ -2018,7 +2003,6 @@ export namespace Go {
       content_padding_addition?: string;
       random_trailers?: boolean;
       disable_cookies?: boolean;
-      requirePreSharedKey?: boolean;
     }
     export interface WireguardPeer {
       publicKey: string;
@@ -2057,7 +2041,6 @@ export namespace Go {
       local_addresses?: string[];
       mtu?: number;
       transport?: string;
-      pq_mode?: string;
     }
     export interface Masque {
       tcpSettings?: Go.transport.TCPSettings;
@@ -2072,7 +2055,6 @@ export namespace Go {
       local_addresses: string[];
       mtu?: number;
       transport?: string;
-      pq_mode?: string;
     }
     export interface PointAsEndpoint {
       hash: string;
@@ -2117,7 +2099,6 @@ export namespace Go {
       enabled: boolean;
       target: string;
       recipient: string;
-      requirePostQuantum?: boolean;
       intervalMinutes: number;
       timeoutMinutes: number;
       keepCount: number;
@@ -2285,7 +2266,6 @@ export namespace Go {
       host: string;
       subnet?: string;
       tlsServerName?: string;
-      pqMode?: string;
       system?: boolean;
     }
     export interface Hosts {

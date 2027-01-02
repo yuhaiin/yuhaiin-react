@@ -2,13 +2,12 @@ import { base64ToBytes, bytesToBase64 } from "@/common/base64";
 
 import { StringField, NumberField, BoolField, MoreOptions, stringValue, numberValue } from "./fields";
 
-import { PostQuantumSetting } from "@/component/post-quantum";
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/component/v2/accordion";
-import { Input } from "@/component/v2/input";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/ui/accordion";
+import { Input } from "@/ui/input";
 
-import { Button } from "@/component/v2/button";
-import { SettingInputBytes } from "@/component/v2/forms";
-import { InputList } from "@/component/v2/listeditor";
+import { Button } from "@/ui/button";
+import { SettingInputBytes } from "@/ui/forms";
+import { InputList } from "@/ui/listeditor";
 import type { NodeProtocolConfig } from "@/contract/node";
 
 import { ArrowDown, ArrowUp, Plus, Trash } from "lucide-react";
@@ -164,10 +163,6 @@ const WireguardForm: FC<{
                 disabled={!editable}
                 onChange={(reserved) => onChange({ reserved: bytesToBase64(reserved) })}
             />}
-            <PostQuantumSetting active={!!config.requirePreSharedKey}>
-                <BoolField label={uiT("requirePreSharedKey")} description={uiT("requirePreSharedKeyHelp")} value={config.requirePreSharedKey} disabled={!editable}
-                    onChange={(requirePreSharedKey) => onChange({ requirePreSharedKey: requirePreSharedKey || undefined })} />
-            </PostQuantumSetting>
             <InputList title={uiT("localAddress")} data={config.endpoint ?? []} disabled={!editable} onChange={(endpoint) => onChange({ endpoint })} />
 
             <div>

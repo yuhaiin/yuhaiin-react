@@ -1,6 +1,6 @@
 import { getNodeExtraInfo } from "@/api/nodes";
-import { Button } from "@/component/v2/button";
-import { SettingInputVertical } from "@/component/v2/forms";
+import { Button } from "@/ui/button";
+import { SettingInputVertical } from "@/ui/forms";
 import type { L2TPInfo, NodeProtocolConfig } from "@/contract/node";
 import { FC, useState } from "react";
 import { useTranslation } from "react-i18next";

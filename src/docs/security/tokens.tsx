@@ -1,11 +1,13 @@
+import { keys } from '@/api/keys';
+import { authScope } from '@/auth/session';
 import { authAPI, type Issued, type Token, type User } from '@/auth/api';
 import { useSession } from '@/auth/context';
-import { Button } from '@/component/v2/button';
-import { Card, CardBody, CardHeader } from '@/component/v2/card';
-import { confirmAction } from '@/component/v2/confirmation';
-import { DateTimeField } from '@/component/v2/date-time-field';
-import { Input, Textarea } from '@/component/v2/input';
-import { Select } from '@/component/v2/select';
+import { Button } from '@/ui/button';
+import { Card, CardBody, CardHeader } from '@/ui/card';
+import { confirmAction } from '@/ui/confirmation';
+import { DateTimeField } from '@/ui/date-time-field';
+import { Input, Textarea } from '@/ui/input';
+import { Select } from '@/ui/select';
 import { useEffect, useState, type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import useSWR from 'swr';
@@ -24,8 +26,8 @@ export function Tokens() {
     const [editing, setEditing] = useState<string | null>(null); const [editName, setEditName] = useState(''); const [editNote, setEditNote] = useState('');
     const [expires, setExpires] = useState(''); const [issued, setIssued] = useState<Issued | null>(null);
     const [busy, setBusy] = useState(false); const [error, setError] = useState('');
-    const { data: users } = useSWR(session.principal.permissions.includes('users:manage') && session.principal.permissions.includes('tokens:manage') ? 'auth-users' : null, () => authAPI<User[]>('GET', '/users'));
-    const { data: tokens, error: loadError, mutate } = useSWR(['auth-tokens', owner], () => authAPI<Token[]>('GET', `/tokens?owner=${encodeURIComponent(owner)}`));
+    const { data: users } = useSWR(session.principal.permissions.includes('users:manage') && session.principal.permissions.includes('tokens:manage') ? keys.auth.users(authScope()) : null, () => authAPI<User[]>('GET', '/users'));
+    const { data: tokens, error: loadError, mutate } = useSWR(keys.auth.tokens(authScope(), owner), () => authAPI<Token[]>('GET', `/tokens?owner=${encodeURIComponent(owner)}`));
     const target = users?.find(user => user.id === owner);
     const available = session.principal.permissions.filter(permission => target?.role === 'none' ? ['identity:read', 'proxy-credentials:own'].includes(permission) : target?.role !== 'read-only' || readerScopes.has(permission));
     const run = async (operation: () => Promise<void>) => {

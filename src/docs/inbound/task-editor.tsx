@@ -1,9 +1,10 @@
-import { Button } from '@/component/v2/button';
-import { SettingInputVertical, SwitchCard } from '@/component/v2/forms';
+import { Button } from '@/ui/button';
+import { SettingInputVertical, SwitchCard } from '@/ui/forms';
 import type { Inbound } from '@/contract/inbound';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { InboundEditor, ProtocolConfigEditor } from './editor';
+import { InboundEditor } from './editor';
+import { ProtocolConfigEditor } from './protocol-editor';
 import { supportsSimpleInbound, proxyInstructions } from './presets';
 
 export function InboundTaskEditor({ value, onChange, protocols, platform, defaultAdvanced = false }: { value: Inbound; onChange: (value: Inbound) => void; protocols?: string[]; platform?: string; defaultAdvanced?: boolean }) {

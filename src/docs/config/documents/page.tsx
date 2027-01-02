@@ -1,6 +1,6 @@
-import { IFramePage } from "../../../component/v2/iframe";
+import { IFramePage } from "@/ui/iframe";
 
-import { MainContainer } from "@/component/v2/card";
+import { MainContainer } from "@/ui/card";
 
 const DocumentsPage = () => {
     return <MainContainer>

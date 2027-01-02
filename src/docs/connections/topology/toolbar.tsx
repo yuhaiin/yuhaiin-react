@@ -1,8 +1,8 @@
-import { Badge } from "@/component/v2/badge";
-import { Button } from "@/component/v2/button";
-import { Dropdown, DropdownCheckboxItem, DropdownContent, DropdownItem, DropdownLabel, DropdownRadioGroup, DropdownRadioItem, DropdownTrigger } from "@/component/v2/dropdown";
-import { Input } from "@/component/v2/input";
-import { cn } from "@/component/v2/styles";
+import { Badge } from "@/ui/badge";
+import { Button } from "@/ui/button";
+import { Dropdown, DropdownCheckboxItem, DropdownContent, DropdownItem, DropdownLabel, DropdownRadioGroup, DropdownRadioItem, DropdownTrigger } from "@/ui/dropdown";
+import { Input } from "@/ui/input";
+import { cn } from "@/ui/styles";
 import { ArrowDown, ArrowUp, Layers, Pause, Play, Search, SlidersHorizontal, X } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import type { StreamState } from "../v2/use-connection-stream";

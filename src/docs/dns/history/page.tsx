@@ -1,13 +1,15 @@
+import { keys } from '@/api/keys';
 import { getDNSHistorySettings, getDNSHistoryStats, listDNSHistory, type DNSHistoryRecord } from "@/api/dns-history";
 import { listInbounds } from "@/api/inbounds";
 import { can } from "@/auth/session";
-import { Badge } from "@/component/v2/badge";
-import { Button } from "@/component/v2/button";
-import { FilterSearch, MainContainer } from "@/component/v2/card";
-import { HistoryList, HistoryListSkeleton, HistorySortMenu, HistoryTitle, formatHistoryTime, historyToolbarButton, nextHistorySort, type HistoryColumn, type HistorySortOrder } from "@/component/v2/history-list";
-import Loading from "@/component/v2/loading";
-import { PageHeader } from "@/component/v2/page-header";
-import { Spinner } from "@/component/v2/spinner";
+import { Badge } from "@/ui/badge";
+import { Button } from "@/ui/button";
+import { FilterSearch } from "@/ui/filter-search";
+import { MainContainer } from "@/ui/card";
+import { HistoryList, HistoryListSkeleton, HistorySortMenu, HistoryTitle, formatHistoryTime, historyToolbarButton, nextHistorySort, type HistoryColumn, type HistorySortOrder } from "@/ui/history-list";
+import Loading from "@/ui/loading";
+import { PageHeader } from "@/ui/page-header";
+import { Spinner } from "@/ui/spinner";
 import { useServerPageClamp } from "@/hooks/use-pagination";
 import { Database, ListFilter, RotateCw, Settings2 } from "lucide-react";
 import { useMemo, useState } from "react";
@@ -48,12 +50,12 @@ export default function DNSHistoryPage() {
     const view = `${listKey}|${anchor}`;
     // Each result remembers the view it belongs to: while the next page loads
     // the previous rows stay, and the page transition runs when the new rows arrive.
-    const list = useSWR(["/api/v2/dns/history", listKey, anchor, page], async () => ({ ...await listDNSHistory({ ...request, to: anchor + 1 }, page, PAGE_SIZE), view }), { keepPreviousData: true, revalidateOnFocus: false });
+    const list = useSWR(keys.dnsHistory.list(listKey, anchor, page), async () => ({ ...await listDNSHistory({ ...request, to: anchor + 1 }, page, PAGE_SIZE), view }), { keepPreviousData: true, revalidateOnFocus: false });
     useServerPageClamp(list.data ? { page: list.data.page, pageSize: list.data.limit, total: list.data.total } : undefined, page, setPage);
-    const stats = useSWR(["/api/v2/dns/history/stats", range, anchor], () => getDNSHistoryStats(rangeStart(range, anchor) ?? 1), { revalidateOnFocus: false, shouldRetryOnError: false });
-    const settings = useSWR("/api/v2/dns/history/settings", getDNSHistorySettings, { revalidateOnFocus: false });
+    const stats = useSWR(keys.dnsHistory.stats(range, anchor), () => getDNSHistoryStats(rangeStart(range, anchor) ?? 1), { revalidateOnFocus: false, shouldRetryOnError: false });
+    const settings = useSWR(keys.dnsHistory.settings, getDNSHistorySettings, { revalidateOnFocus: false });
     const readsInbounds = can("inbounds:read");
-    const inbounds = useSWR(filtersOpen && readsInbounds ? "/api/v2/inbounds/dns-history-filter" : null, () => listInbounds({ pageSize: 200 }), { revalidateOnFocus: false });
+    const inbounds = useSWR(filtersOpen && readsInbounds ? keys.inbounds.list({ pageSize: 200 }) : null, () => listInbounds({ pageSize: 200 }), { revalidateOnFocus: false });
 
     const restart = () => { setPage(1); setAnchor(Date.now()); };
     // A new anchor is a new key for the list and the overview: one request each.

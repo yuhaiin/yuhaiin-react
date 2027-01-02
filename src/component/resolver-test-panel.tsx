@@ -1,11 +1,12 @@
+import { keys } from '@/api/keys';
 import { listDNSQueryTypes, testResolver } from '@/api/resolvers';
 import type { Go } from '@/api/generated-contracts';
 import type { Resolver } from '@/contract/resolver';
 import { useAsyncAction } from '@/hooks/use-editor-draft';
-import { Button } from './v2/button';
-import { Input } from './v2/input';
-import { Select } from './v2/select';
-import { Spinner } from './v2/spinner';
+import { Button } from '@/ui/button';
+import { Input } from '@/ui/input';
+import { Select } from '@/ui/select';
+import { Spinner } from '@/ui/spinner';
 import { FlaskConical, Play, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -14,7 +15,7 @@ import useSWR from 'swr';
 const commonTypes = ['A', 'AAAA', 'HTTPS', 'TXT', 'MX'];
 export function ResolverTestPanel({ resolver, disabled, onPendingChange }: { resolver: Resolver; disabled: boolean; onPendingChange: (pending: boolean) => void }) {
     const { t } = useTranslation('routing');
-    const { data, error: typesError, mutate } = useSWR('/api/v2/resolvers/query-types', listDNSQueryTypes, { revalidateOnFocus: false });
+    const { data, error: typesError, mutate } = useSWR(keys.resolvers.queryTypes, listDNSQueryTypes, { revalidateOnFocus: false });
     const [domain, setDomain] = useState('example.com');
     const [queryType, setType] = useState('A');
     const [result, setResult] = useState<Go.resolver.TestResponse>();

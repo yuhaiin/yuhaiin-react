@@ -1,4 +1,4 @@
-import { confirmAction } from '@/component/v2/confirmation';
+import { confirmAction } from '@/ui/confirmation';
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { SWRConfig } from 'swr';
@@ -8,7 +8,7 @@ import { FakeIPList } from './fakeip';
 const api = vi.hoisted(() => ({ listFakeIPEntries: vi.fn(), deleteFakeIPEntry: vi.fn() }));
 vi.mock('@/api/resolvers', () => api);
 vi.mock('react-i18next', () => ({ useTranslation: () => ({ t: (key: string, values?: { domain: string; ip: string }) => values?.domain ? `${key} ${values.domain} ${values.ip}` : key }) }));
-vi.mock('@/component/v2/confirmation', () => ({ confirmAction: vi.fn(async () => true) }));
+vi.mock('@/ui/confirmation', () => ({ confirmAction: vi.fn(async () => true) }));
 let root: Root, host: HTMLDivElement;
 let items: { domain: string; ip: string }[];
 beforeEach(() => {

@@ -1,9 +1,10 @@
+import { numberValue } from "@/common/number";
 import { createContext, useContext, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { AlertTriangle, Check, Copy } from "lucide-react";
 import type { TelemetryGroup, TelemetrySummary } from "@/contract/connection";
-import { useClipboard } from "@/component/v2/clipboard";
-import { formatBytes } from "./format";
+import { useClipboard } from "@/ui/clipboard";
+import { formatBytes } from "@/common/format";
 
 type TelemetryItem = TelemetryGroup["items"][number];
 
@@ -25,11 +26,6 @@ const addressDimensions = new Set<TelemetryGroup["dimension"]>(["source", "addr"
 const COLLAPSED_ROWS = 5;
 
 const CopyContext = createContext<{ copy: (key: string, value: string) => void; copiedKey?: string }>({ copy: () => undefined });
-
-function numberValue(value: string): number {
-    const number = Number(value);
-    return Number.isFinite(number) ? number : 0;
-}
 
 function total(item: TelemetryItem): number {
     return numberValue(item.download) + numberValue(item.upload);

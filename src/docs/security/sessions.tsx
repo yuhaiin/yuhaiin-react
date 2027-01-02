@@ -1,8 +1,9 @@
+import { keys } from '@/api/keys';
 import { authAPI } from '@/auth/api';
-import { clearSession, getSession } from '@/auth/session';
-import { Button } from '@/component/v2/button';
-import { Card, CardBody, CardHeader } from '@/component/v2/card';
-import { confirmAction } from '@/component/v2/confirmation';
+import { authScope, clearSession, getSession } from '@/auth/session';
+import { Button } from '@/ui/button';
+import { Card, CardBody, CardHeader } from '@/ui/card';
+import { confirmAction } from '@/ui/confirmation';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import useSWR from 'swr';
@@ -10,7 +11,7 @@ import useSWR from 'swr';
 export interface LoginSession { id: string; createdAt: number; expiresAt: number; lastSeen: number; userAgent: string; remoteAddr: string; authMethod: string; current: boolean }
 export function Sessions() {
     const { t } = useTranslation('auth');
-    const { data, error: loadError, mutate } = useSWR('auth-sessions', () => authAPI<LoginSession[]>('GET', '/sessions'), { refreshInterval: 60000 });
+    const { data, error: loadError, mutate } = useSWR(keys.auth.sessions(authScope()), () => authAPI<LoginSession[]>('GET', '/sessions'), { refreshInterval: 60000 });
     const [busy, setBusy] = useState(false); const [error, setError] = useState('');
     const revoke = async (item: LoginSession) => {
         if (!await confirmAction(t(item.current ? 'endCurrentSessionConfirm' : 'endSessionConfirm'))) return;

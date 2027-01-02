@@ -1,8 +1,9 @@
+import { keys } from '@/api/keys';
 import { getNode, listNodeGroups } from '@/api/nodes';
 import type { Node } from '@/contract/node';
 import { GroupNodeSelect } from './group-node-select';
-import { Button } from './v2/button';
-import { Modal, ModalBody, ModalContent, ModalHeader, ModalTitle } from './v2/modal';
+import { Button } from '@/ui/button';
+import { Modal, ModalBody, ModalContent, ModalHeader, ModalTitle } from '@/ui/modal';
 import { ChevronDown, Network } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -15,7 +16,7 @@ export function NodeSelectionDialog({ open, value, selected, preferredGroup, lab
     excludeId?: string;
 }) {
     const { t } = useTranslation('routing');
-    const { data, error, mutate } = useSWR(open ? '/api/v2/nodes/groups' : null, listNodeGroups, { revalidateOnFocus: false });
+    const { data, error, mutate } = useSWR(open ? keys.nodes.groups : null, listNodeGroups, { revalidateOnFocus: false });
     return <Modal open={open} onOpenChange={next => !next && onClose()}><ModalContent width={600}>
         <ModalHeader closeButton><ModalTitle>{label}</ModalTitle></ModalHeader>
         <ModalBody>
@@ -33,7 +34,7 @@ export function NodeSelect({ value, onChange, label, disabled = false }: {
 }) {
     const { t } = useTranslation('routing');
     const [open, setOpen] = useState(false);
-    const { data: selected } = useSWR(value ? ['/api/v2/nodes/detail', value] : null, () => getNode(value), { revalidateOnFocus: false });
+    const { data: selected } = useSWR(value ? keys.nodes.detail(value) : null, () => getNode(value), { revalidateOnFocus: false });
     return <>
         <Button type="button" variant="outline-secondary" disabled={disabled} aria-label={label} aria-haspopup="dialog"
             className="w-full min-w-0 justify-between gap-3 text-left font-normal" onClick={() => setOpen(true)}>

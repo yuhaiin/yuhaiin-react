@@ -1,7 +1,9 @@
+import { keys } from '@/api/keys';
+import { authScope } from '@/auth/session';
 import { authAPI, type User } from '@/auth/api';
 import { useSession } from '@/auth/context';
-import { DropdownSelect } from '@/component/v2/forms';
-import { Input } from '@/component/v2/input';
+import { DropdownSelect } from '@/ui/forms';
+import { Input } from '@/ui/input';
 import type { RuleExpr } from '@/contract/route';
 import type { TrafficGroup } from '@/docs/security/groups';
 import { useTranslation } from 'react-i18next';
@@ -21,8 +23,8 @@ export function IdentityCondition({ kind, ids, onChange }: { kind: IdentityCondi
     const { t } = useTranslation('auth');
     const session = useSession();
     const canRead = session?.principal.permissions.includes('users:manage');
-    const { data: users, error: usersError } = useSWR(canRead && kind === 'user' ? 'auth-users' : null, () => authAPI<User[]>('GET', '/users'));
-    const { data: groups, error: groupsError } = useSWR(canRead && kind === 'group' ? 'auth-groups' : null, () => authAPI<TrafficGroup[]>('GET', '/groups'));
+    const { data: users, error: usersError } = useSWR(canRead && kind === 'user' ? keys.auth.users(authScope()) : null, () => authAPI<User[]>('GET', '/users'));
+    const { data: groups, error: groupsError } = useSWR(canRead && kind === 'group' ? keys.auth.groups(authScope()) : null, () => authAPI<TrafficGroup[]>('GET', '/groups'));
     const choices = kind === 'user' ? users?.map(user => ({ id: user.id, name: user.login })) : groups;
     const source = ids.join(',');
     const [edit, setEdit] = useState({ source, text: source });

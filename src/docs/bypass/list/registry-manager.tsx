@@ -1,20 +1,20 @@
-import { confirmAction } from '@/component/v2/confirmation';
+import { keys } from '@/api/keys';
+import { confirmAction } from '@/ui/confirmation';
 import { createRouteRegistry, deleteRouteRegistry, listRouteRegistries, saveRouteRegistry } from "@/api/route";
-import { Badge } from "@/component/v2/badge";
-import { Button } from "@/component/v2/button";
-import { SettingLabel } from "@/component/v2/card";
-import { SettingInputVertical } from "@/component/v2/forms";
-import Loading from "@/component/v2/loading";
-import { Modal, ModalBody, ModalContent, ModalFooter, ModalHeader, ModalTitle } from "@/component/v2/modal";
-import { Spinner } from "@/component/v2/spinner";
-import { Switch } from "@/component/v2/switch";
-import { GlobalToastContext } from "@/component/v2/toast";
+import { Badge } from "@/ui/badge";
+import { Button } from "@/ui/button";
+import { SettingLabel } from "@/ui/setting-label";
+import { SettingInputVertical } from "@/ui/forms";
+import Loading from "@/ui/loading";
+import { Modal, ModalBody, ModalContent, ModalFooter, ModalHeader, ModalTitle } from "@/ui/modal";
+import { Spinner } from "@/ui/spinner";
+import { Switch } from "@/ui/switch";
+import { GlobalToastContext } from "@/ui/toast";
 import type { Registry } from "@/contract/route";
 import { Pencil, Plus, Settings2, Trash2, X } from "lucide-react";
 import { useContext, useState } from "react";
 import useSWR from "swr";
 
-export const REGISTRY_LIST_KEY = "/api/v2/route/registries";
 
 export function RegistryManagerModal({
     open,
@@ -33,7 +33,7 @@ export function RegistryManagerModal({
     const [editingID, setEditingID] = useState("");
 
     const { data, error, isLoading, mutate } = useSWR(
-        open ? REGISTRY_LIST_KEY : null,
+        open ? keys.route.registries : null,
         listRouteRegistries,
         { revalidateOnFocus: false },
     );

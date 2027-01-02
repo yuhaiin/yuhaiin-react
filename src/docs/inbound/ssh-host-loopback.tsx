@@ -1,10 +1,10 @@
 import type { Go } from "@/api/generated-contracts";
-import { Badge } from "@/component/v2/badge";
-import { Button } from "@/component/v2/button";
-import { SwitchCard } from "@/component/v2/forms";
-import { Input } from "@/component/v2/input";
-import { Select } from "@/component/v2/select";
-import { ui } from "@/component/v2/styles";
+import { Badge } from "@/ui/badge";
+import { Button } from "@/ui/button";
+import { SwitchCard } from "@/ui/forms";
+import { Input } from "@/ui/input";
+import { Select } from "@/ui/select";
+import { ui } from "@/ui/styles";
 import { ArrowRight, Plus, Trash } from "lucide-react";
 import { FC, useId, useState } from "react";
 import { useTranslation } from "react-i18next";

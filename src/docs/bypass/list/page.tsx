@@ -1,23 +1,26 @@
+import { keys } from '@/api/keys';
 import { StageChangeButton } from "@/component/configuration-change";
 import { SecretValues } from "@/component/secret-values";
 import { hasSecretPlaceholder, isSecretPlaceholder, useProtectedSetting } from "@/auth/secret-fields";
-import { confirmAction } from '@/component/v2/confirmation';
+import { confirmAction } from '@/ui/confirmation';
 import { ResourceEditorFrame, ResourceWorkspace, useResourceSelection, EditorDeleteButton, editorActionsClass } from '@/component/resource-workspace';
 import { useServerPageClamp } from "@/hooks/use-pagination";
 import { useTranslation } from 'react-i18next';
 import { useAsyncAction, useCloseGuard, useEditorDraft } from "@/hooks/use-editor-draft";
 
 import { applyRouteChanges, createRouteList, deleteRouteList, getRouteActivationStatus, getRouteList, getRouteListSecrets, getRouteListConfig, listRouteLists, refreshRouteLists, saveRouteList, saveRouteListConfig } from "@/api/route";
-import { Badge } from "@/component/v2/badge";
-import { Button } from "@/component/v2/button";
-import { Card, CardBody, CardFooter, CardHeader, IconBox, MainContainer, SettingLabel, SettingsBox } from "@/component/v2/card";
-import { SettingInputVertical, SettingRangeVertical, SettingSelectVertical, SwitchCard } from "@/component/v2/forms";
-import { InputList } from "@/component/v2/listeditor";
-import Loading from "@/component/v2/loading";
-import { RouteActivationProgress } from "@/component/v2/route-activation-progress";
-import { Spinner } from "@/component/v2/spinner";
-import { GlobalToastContext } from "@/component/v2/toast";
-import { ToggleGroup, ToggleItem } from "@/component/v2/togglegroup";
+import { Badge } from "@/ui/badge";
+import { Button } from "@/ui/button";
+import { Card, CardBody, CardFooter, CardHeader, MainContainer, SettingsBox } from "@/ui/card";
+import { IconBox } from "@/ui/icon-box";
+import { SettingLabel } from "@/ui/setting-label";
+import { SettingInputVertical, SettingRangeVertical, SettingSelectVertical, SwitchCard } from "@/ui/forms";
+import { InputList } from "@/ui/listeditor";
+import Loading from "@/ui/loading";
+import { RouteActivationProgress } from "@/ui/route-activation-progress";
+import { Spinner } from "@/ui/spinner";
+import { GlobalToastContext } from "@/ui/toast";
+import { ToggleGroup, ToggleItem } from "@/ui/togglegroup";
 import type { RouteListDetail } from "@/contract/route";
 import { createDefaultRouteList, normalizeRouteList } from "@/contract/route";
 import { RegistryCatalogModal } from "./registry-catalog";
@@ -55,11 +58,11 @@ function Lists() {
     const [creatingDraft, setCreatingDraft] = useState<RouteListDetail | undefined>();
     const [registryOpen, setRegistryOpen] = useState(false);
     const [isRefreshing, setIsRefreshing] = useState(false);
-    const { data: activation, mutate: mutateActivation } = useSWR('/api/v2/route/activation', getRouteActivationStatus, {
+    const { data: activation, mutate: mutateActivation } = useSWR(keys.route.activation, getRouteActivationStatus, {
         revalidateOnFocus: false,
         refreshInterval: status => Math.max(status?.hostIndexRefreshAt ?? 0, status?.ruleApplyAt ?? 0) > 0 || (status?.savedRevision ?? 0) > (status?.appliedRevision ?? 0) ? 1000 : 0,
     });
-    const { data, error, isLoading, mutate } = useSWR(['/api/v2/route/lists', page, query], () => listRouteLists({ page, pageSize: PAGE_SIZE, query }), { revalidateOnFocus: false, keepPreviousData: true });
+    const { data, error, isLoading, mutate } = useSWR(keys.route.lists({ page, pageSize: PAGE_SIZE, query }), () => listRouteLists({ page, pageSize: PAGE_SIZE, query }), { revalidateOnFocus: false, keepPreviousData: true });
     useServerPageClamp(data?.page, page, setPage);
     const items = data?.items ?? [];
     const selection = useResourceSelection(items.map(item => item.id), 'list');
@@ -97,10 +100,10 @@ function ListConfigCard({ onSaved }: { onSaved: () => void }) {
     const [actionError, setActionError] = useState('');
 
     const ctx = useContext(GlobalToastContext);
-    const { data: server, error, isLoading, mutate } = useSWR("/api/v2/route/lists/config", getRouteListConfig, { revalidateOnFocus: false });
+    const { data: server, error, isLoading, mutate } = useSWR(keys.route.listConfig, getRouteListConfig, { revalidateOnFocus: false });
 
     const { value: data, setValue: setDraft, commit, dirty } = useEditorDraft("getRouteListConfig", server, () => undefined);
-    const { pending: saving, run } = useAsyncAction(error => { const message = String((error as { msg?: string })?.msg ?? error); setActionError(message); ctx.Error(message); void refreshCache("/api/v2/route/activation"); });
+    const { pending: saving, run } = useAsyncAction(error => { const message = String((error as { msg?: string })?.msg ?? error); setActionError(message); ctx.Error(message); void refreshCache(keys.route.activation); });
     useCloseGuard(dirty, saving, () => undefined);
     const patch = (patchValue: Partial<NonNullable<typeof data>>) => setDraft(prev => prev ? { ...prev, ...patchValue } : prev);
     const save = () => {
@@ -112,7 +115,7 @@ function ListConfigCard({ onSaved }: { onSaved: () => void }) {
                 commit(next);
                 await mutate(next, { revalidate: false });
             }
-            void refreshCache("/api/v2/route/activation");
+            void refreshCache(keys.route.activation);
             await applyRouteChanges();
             onSaved();
             ctx.Info("list config saved");
@@ -196,10 +199,10 @@ function ListEditorModal({ name, onSaved, onClose, presentation = "modal" }: { n
     }
 
     const ctx = useContext(GlobalToastContext);
-    const { data, error, isLoading, mutate } = useSWR(name ? ["/api/v2/route/lists/detail", name] : null, () => getRouteList(name!), { revalidateOnFocus: false });
+    const { data, error, isLoading, mutate } = useSWR(name ? keys.route.list(name) : null, () => getRouteList(name!), { revalidateOnFocus: false });
 
     const { value: draft, setValue: setDraft, dirty, commit } = useEditorDraft(name, data, createDefaultRouteList);
-    const { pending, run } = useAsyncAction(error => { const message = error instanceof Error ? error.message : String((error as { msg?: string })?.msg ?? error); setActionError(message); ctx.Error(message); void refreshCache("/api/v2/route/activation"); });
+    const { pending, run } = useAsyncAction(error => { const message = error instanceof Error ? error.message : String((error as { msg?: string })?.msg ?? error); setActionError(message); ctx.Error(message); void refreshCache(keys.route.activation); });
     const close = useCloseGuard(dirty, pending, onClose);
     const invalidPatterns = routeListPatternIssues(draft).length > 0;
     const save = () => {
@@ -207,7 +210,7 @@ function ListEditorModal({ name, onSaved, onClose, presentation = "modal" }: { n
         void run(async () => {
             setActionError('');
             if (dirty && !deleted) { const saved = await saveRouteList(name, draft); commit(saved); await mutate(saved, { revalidate: false }); }
-            void refreshCache("/api/v2/route/activation");
+            void refreshCache(keys.route.activation);
             await applyRouteChanges();
             ctx.Info("list saved");
             onSaved(deleted);
@@ -219,7 +222,7 @@ function ListEditorModal({ name, onSaved, onClose, presentation = "modal" }: { n
             await deleteRouteList(name);
             setDeleted(true);
             commit(draft);
-            void refreshCache("/api/v2/route/activation");
+            void refreshCache(keys.route.activation);
             await applyRouteChanges();
             ctx.Info("list deleted");
             onSaved(true);
@@ -262,7 +265,7 @@ export function CreateListModal({ open, initialName, initialValue, onSaved, onCl
     const ctx = useContext(GlobalToastContext);
     const createDraft = useCallback(() => initialValue ? normalizeRouteList(initialValue) : createDefaultRouteList(initialName ?? ''), [initialName, initialValue]);
     const { value: draft, setValue: setDraft, commit, dirty } = useEditorDraft(open ? `new-list:${initialName ?? ''}` : null, undefined, createDraft);
-    const { pending, run } = useAsyncAction(error => { const message = String((error as { msg?: string })?.msg ?? error); setActionError(message); ctx.Error(message); void refreshCache("/api/v2/route/activation"); });
+    const { pending, run } = useAsyncAction(error => { const message = String((error as { msg?: string })?.msg ?? error); setActionError(message); ctx.Error(message); void refreshCache(keys.route.activation); });
     const close = useCloseGuard(dirty, pending, onClose);
     const invalidPatterns = routeListPatternIssues(draft).length > 0;
 
@@ -272,8 +275,8 @@ export function CreateListModal({ open, initialName, initialValue, onSaved, onCl
         setActionError('');
         const saved = dirty || draft.revision === 0 ? (draft.revision > 0 ? await saveRouteList(draft.id, draft) : await createRouteList(draft)) : draft;
         commit(saved);
-        await refreshCache(["/api/v2/route/lists/detail", saved.id], saved, { revalidate: false });
-        void refreshCache("/api/v2/route/activation");
+        await refreshCache(keys.route.list(saved.id), saved, { revalidate: false });
+        void refreshCache(keys.route.activation);
         await applyRouteChanges();
         ctx.Info("list created");
         onSaved(saved.id);

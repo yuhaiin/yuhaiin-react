@@ -1,15 +1,15 @@
 import { ApiCacheBoundary } from '@/common/ApiCacheBoundary';
 import { useSession, SessionMonitor } from '@/auth/context';
 import { PagePermissions } from '@/auth/policy';
-import { ConfirmationHost } from '@/component/v2/confirmation';
+import { ConfirmationHost } from '@/ui/confirmation';
 import { useSmartAnimation } from "@/hooks/useSmartAnimation";
 import { ThemeProvider } from '@/common/ThemeProvider';
-import { GlobalToastProvider } from '@/component/v2/toast';
+import { GlobalToastProvider } from '@/ui/toast';
 import NavBarContainer from '@/docs/nav/NavBarContainer';
 import { useHashLocation } from '@/hooks/useHashLocation';
 import clsx from 'clsx';
 import { MotionConfig, motion, useReducedMotion } from 'motion/react';
-import { motionEase, motionTiming } from '@/component/v2/styles';
+import { motionEase, motionTiming } from '@/ui/styles';
 import { useMediaQuery } from '@/hooks/use-media-query';
 import { useNavigationSnapshot } from '@/hooks/navigation';
 import { useEffect, useMemo, useState } from 'react';
@@ -25,6 +25,11 @@ import { rememberReturn } from '@/auth/oauth-server';
 
 // WebUI preferences are local to this browser and need no controller session.
 const publicPaths = ['/login', '/docs/webui'];
+
+const pages = appRoutes.map(({ path, component: Page }) => (
+    <Route key={path} path={path}><PagePermissions path={path}><Page /></PagePermissions></Route>
+));
+const publicPages = pages.filter(page => publicPaths.includes(page.props.path));
 
 /**
  * Sessions live in memory, so every load starts without one. A loopback
@@ -90,16 +95,7 @@ function AppContent() {
                 )}
                 transition={{ duration: reducedMotion ? 0 : motionTiming.slow, ease: motionEase.standard }}
             >
-                <Router hook={() => [location, navigate]}>
-                    <Switch>
-                        {appRoutes.filter(route => session || publicPaths.includes(route.path)).map(({ path, component }) => (
-                            <Route key={path} path={path}>{() => {
-                                const Page = component;
-                                return <PagePermissions path={path}><Page /></PagePermissions>;
-                            }}</Route>
-                        ))}
-                    </Switch>
-                </Router>
+                <Switch>{session ? pages : publicPages}</Switch>
             </motion.div>
         </div>
     );
