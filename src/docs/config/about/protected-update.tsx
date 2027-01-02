@@ -1,9 +1,7 @@
-import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'wouter';
-import type { UpdateCompatibility, UpdateConsent, UpdateOperation, UpdateRecoveryReadiness as Readiness } from '@/contract/update';
+import type { UpdateCompatibility, UpdateOperation, UpdateRecoveryReadiness as Readiness } from '@/contract/update';
 import { Button } from '@/ui/button';
-import Switch from '@/ui/switch';
 import { Modal, ModalBody, ModalContent, ModalFooter, ModalHeader, ModalTitle } from '@/ui/modal';
 
 export function canInstallUpdate(compatibility?: UpdateCompatibility, recovery?: Readiness): boolean {
@@ -46,28 +44,22 @@ export function UpdateRecoveryReadiness({ value, compatibility, assetUrl, releas
 }
 
 export function ProtectedUpdateDialog({ target, recovery, pending, onClose, onConfirm }: {
-    target: string; recovery?: Readiness; pending: boolean; onClose: () => void; onConfirm: (consent: UpdateConsent) => void;
+    target: string; recovery?: Readiness; pending: boolean; onClose: () => void; onConfirm: (unprotected: boolean) => void;
 }) {
     const { t } = useTranslation('ui');
-    const [maintenance, setMaintenance] = useState(false);
-    const [manual, setManual] = useState(false);
-    const [noPoint, setNoPoint] = useState(false);
     const unprotected = !recovery?.enabled;
-    const ready = maintenance && manual && (!unprotected || noPoint) && (!recovery || recovery.ready);
+    const consequences = ['maintenance', ...(unprotected ? ['manualUnprotected', 'noPoint'] : ['manual'])];
     return <Modal open onOpenChange={open => { if (!open && !pending) onClose(); }}><ModalContent width={600}>
         <ModalHeader><ModalTitle>{t('protectedUpdate.confirmTitle')}</ModalTitle></ModalHeader>
         <ModalBody>
             <p className="break-all text-sm font-medium">{target}</p>
             <UpdateRecoveryReadiness value={recovery} />
             <p className="my-3 text-sm text-ui-muted">{t('protectedUpdate.flow')}</p>
-            <fieldset disabled={pending} className="grid min-w-0 gap-3">
-                <Switch label={t('protectedUpdate.maintenance')} checked={maintenance} onCheckedChange={setMaintenance} />
-                <Switch label={t(unprotected ? 'protectedUpdate.manualUnprotected' : 'protectedUpdate.manual')} checked={manual} onCheckedChange={setManual} />
-                {unprotected && <Switch label={t('protectedUpdate.noPoint')} checked={noPoint} onCheckedChange={setNoPoint} />}
-            </fieldset>
+            <p className="text-sm font-medium">{t('protectedUpdate.consent')}</p>
+            <ul className="mt-2 list-disc space-y-1 pl-5 text-sm">{consequences.map(key => <li key={key}>{t(`protectedUpdate.${key}`)}</li>)}</ul>
         </ModalBody>
         <ModalFooter><Button disabled={pending} onClick={onClose}>{t('cancel')}</Button>
-            <Button permission="update:manage" disabled={!ready || pending} onClick={() => onConfirm({ confirmMaintenance: maintenance, confirmManualRecovery: manual, confirmNoRecoveryPoint: noPoint })}>{t('protectedUpdate.confirm')}</Button>
+            <Button permission="update:manage" disabled={pending || recovery?.ready === false} onClick={() => onConfirm(unprotected)}>{t('protectedUpdate.confirm')}</Button>
         </ModalFooter>
     </ModalContent></Modal>;
 }

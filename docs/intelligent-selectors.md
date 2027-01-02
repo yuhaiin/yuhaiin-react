@@ -227,15 +227,14 @@ Original-instance recovery explicitly acknowledges revived credentials and
 reverted quota state. Clone recovery disables restored nodes/listeners, resets
 management identities and selected native machine identities, and disables S3/
 measurement schedules pending administrator review. The restore UI presents these backend warnings and requires confirmation of
-the exact preview and backup/source/target/resulting identifiers; it must not overwrite live SQLite files through the legacy route.
+the exact preview; it must not overwrite live SQLite files.
 See the backend [offline operator workflow](https://github.com/yuhaiin/yuhaiin/blob/codex/reliability-selector/docs/recovery-archive.md)
 for current support, tests and platform limits.
 
 
 ## Managed full backups
 
-Open **Backup** to distinguish the existing configuration-only S3 snapshot from
-**Full disaster recovery backup**. Set a public age recipient, local/S3 target,
+Open **Backup → Full disaster recovery backup**. Set a public age recipient, local/S3 target,
 maintenance consent, timeout and count/age retention. Scheduling is opt-in and
 runs in the backend. Save before creating a backup; the confirmation explains
 the temporary service interruption. Automatic maintenance currently requires a
@@ -245,17 +244,9 @@ rollback require an elevated account with deployment access on local NTFS.
 This does not provide a Windows automatic service-maintenance coordinator.
 Native crash/rollback and CLI/TLS qualification run separately from compilation.
 
-Updated servers refuse new unencrypted configuration backups when route,
-registry, GeoIP, DNS, S3 endpoint, health-probe or speed-test URLs have user credentials, queries or fragments.
-The API explains that an encrypted full backup is required; it does not change
-the configured resource or routing policy. The configuration panel explains
-this in EN/JA/KO. Source paths can also contain secrets, so private URLs still
-require an encrypted full backup. Historical SQLite objects remain locally
-restorable without changing their source URLs.
-New configuration backups omit unused historical configuration copies, while
-keeping current nodes, Sets and Selector settings. The EN/JA/KO hint explains
-this distinction; private historical imports and encrypted full recovery retain
-the old records.
+Current backends no longer upload unencrypted configuration snapshots, so the
+page has no controls for them. An earlier backend keeps its saved snapshot
+schedule when the page saves other settings; disable S3 there to stop it.
 
 History shows size, target, finite job state and failures. Ciphertext S3 readback
 and authenticated archive verification are distinct: **Verify archive** accepts
@@ -329,12 +320,12 @@ restart, listener-failure and crash drills run in the backend.
 ## Confirmed Web restore
 
 On a supported Linux systemd system or lingering user service, **Review and restore** opens a
-separate destructive-action dialog. Administrators type the target instance ID
-and acknowledge downtime/data replacement and restored TLS/auth/listener inputs.
-Original-instance mode requires stopped-source and revoked-credential/device/
-quota-rewind consent. Clone mode requires new administrator setup, protocol
-re-enrollment and disabled restored resources/schedules. A changed resulting
-identity has its own acknowledgement. All submitted identifiers are bound to one
+separate destructive-action dialog. It names the target and resulting instance
+and lists every consequence: downtime and data replacement, restored TLS/auth/
+listener inputs, and for an original instance the stopped source and the return
+of revoked credentials, devices and quota state, or for a clone the new
+administrator setup, re-enrollment and disabled resources/schedules. One
+confirmation accepts all of them for that preview and is bound to one
 server-issued preview revision; replacing a preview invalidates prior consent.
 
 The backend seals projected files and SQLite schemas after authenticating the
@@ -359,7 +350,7 @@ by its maintenance lease and excluded from expiry cleanup. Web restoration
 requires a matching application version/platform; reviewed version changes and
 other maintenance hosts use the offline CLI.
 
-EN/JA/KO, typed-target/consent/uncertain-request unit tests and the existing
+EN/JA/KO, consequence/uncertain-request unit tests and the existing
 1440/360/320 px real-browser regression cover the flow. Its MSW state remains
 synthetic. The backend's actual systemd/HTTPS drill separately restores changed
 configuration and tests clone certificate rotation, fresh administrator setup
@@ -372,9 +363,9 @@ managed ACME certificates are covered separately in the certificate guide.
 
 The About page displays recovery readiness beside observed database catalogs.
 A database-migrating target is enabled only with configured protection and a
-supported host. The confirmation dialog requires maintenance and external-key /
-offline-recovery acknowledgement, with a separate no-point confirmation when an
-administrator disables protection. Missing protection is enabled by default in
+supported host. The confirmation dialog states the interruption and what manual
+recovery needs, and that no recovery point is made when an administrator
+disables protection; one confirmation accepts all of it. Missing protection is enabled by default in
 the existing Backup settings; periodic backup scheduling remains independent.
 A target must also declare support for the backend's startup-receipt protocol.
 

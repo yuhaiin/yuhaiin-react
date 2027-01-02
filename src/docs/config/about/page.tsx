@@ -21,7 +21,7 @@ import { SettingLabel } from '@/ui/setting-label';
 import { Button } from "@/ui/button";
 import { ToggleGroup, ToggleItem } from "@/ui/togglegroup";
 import { GlobalToastContext } from "@/ui/toast";
-import type { UpdateChannel, UpdateCheck, UpdateHistoryEntry, UpdateConsent } from "@/contract/update";
+import type { UpdateChannel, UpdateCheck, UpdateHistoryEntry } from "@/contract/update";
 import { BadgeCheck, Calendar, Check, Code, Cpu, Download, ExternalLink, GitBranch, GitFork, Info, Laptop, Layers, LayoutGrid, RefreshCw, Rocket, Terminal, RotateCcw, History } from 'lucide-react';
 import React, { FC, useContext, useEffect, useState } from "react";
 import useSWR from "swr";
@@ -144,14 +144,14 @@ export default function About() {
         }
     };
 
-    const handleApplyUpdate = async (consent: UpdateConsent) => {
+    const handleApplyUpdate = async (unprotected: boolean) => {
         if (!update?.updateAvailable || !update.targetTag || !canInstallUpdate(update.compatibility, update.recovery) || recovery.active || !info) return;
         setApplyingUpdate(true);
         const operationId = update.recovery?.supported ? createID() : undefined;
         recovery.begin(update, info, operationId);
         setConfirmation(undefined);
         try {
-            await applyUpdate(channel, update.targetTag, update.assetSha256, update.recovery ? consent : undefined, operationId);
+            await applyUpdate(channel, update.targetTag, update.assetSha256, update.recovery && unprotected, operationId);
             ctx.Info("Update started. The service will restart shortly.");
         } catch (err) {
             // A network disconnect may be the service restarting after accepting the update.
@@ -163,7 +163,7 @@ export default function About() {
         }
     };
 
-    const handleRollback = async (entry: UpdateHistoryEntry, consent: UpdateConsent) => {
+    const handleRollback = async (entry: UpdateHistoryEntry, unprotected: boolean) => {
         if (recovery.active || restoringVersion || applyingUpdate || !info || entry.compatibility?.state !== 'compatible') return;
         if (recoveryReadiness && !recoveryReadiness.ready) return;
         setRestoringVersion(true);
@@ -171,7 +171,7 @@ export default function About() {
         recovery.beginTarget(entry.version || entry.id, info, operationId, entry.id, Boolean(recoveryReadiness?.supported));
         setConfirmation(undefined);
         try {
-            await rollbackUpdate(entry.id, recoveryReadiness ? consent : undefined, operationId);
+            await rollbackUpdate(entry.id, recoveryReadiness && unprotected, operationId);
             ctx.Info(uiT("restoreVersionStarted"));
         } catch (err) {
             if (err && typeof err === "object" && "code" in err && err.code !== 0) {
@@ -195,7 +195,7 @@ export default function About() {
             {confirmation && <ProtectedUpdateDialog key={confirmation === 'apply' ? 'apply' : confirmation.id}
                 target={confirmation === 'apply' ? update?.targetVersion ?? '' : confirmation.version || confirmation.id}
                 recovery={confirmation === 'apply' ? update?.recovery : recoveryReadiness} pending={applyingUpdate || restoringVersion}
-                onClose={() => setConfirmation(undefined)} onConfirm={consent => { if (confirmation === 'apply') void handleApplyUpdate(consent); else void handleRollback(confirmation, consent); }} /> }
+                onClose={() => setConfirmation(undefined)} onConfirm={unprotected => { if (confirmation === 'apply') void handleApplyUpdate(unprotected); else void handleRollback(confirmation, unprotected); }} /> }
             <PageHeader title={uiT("about")} className="order-first" />
             <Card className="order-2">
                 <CardHeader className="py-3">

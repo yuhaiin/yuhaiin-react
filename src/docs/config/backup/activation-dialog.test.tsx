@@ -24,38 +24,22 @@ async function mount(mode = 'original') {
     return document.querySelector('[role=dialog]')!;
 }
 function confirmButton(dialog: Element) { return [...dialog.querySelectorAll('button')].find(button => button.textContent === 'recoveryActivation.activate')!; }
-async function consent(dialog: Element) {
-    const input = dialog.querySelector<HTMLInputElement>('input')!;
-    await act(async () => { Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!.call(input, 'target-instance'); input.dispatchEvent(new Event('input', { bubbles: true })); });
-    for (const control of dialog.querySelectorAll<HTMLButtonElement>('[role=switch]')) await act(async () => control.click());
-}
 
-it('requires typed target identity and each destructive consent before submitting the exact preview', async () => {
-    const dialog = await mount();
-    expect(confirmButton(dialog).disabled).toBe(true);
+it.each(['original', 'clone'])('states every consequence and submits the reviewed preview after one confirmation (%s)', async mode => {
+    const dialog = await mount(mode);
+    expect(dialog.querySelector('input, [role=switch]')).toBeNull();
+    for (const key of ['maintenance', 'startup', 'replacement']) expect(dialog.textContent).toContain(`recoveryActivation.${key}`);
+    for (const key of ['sourceStopped', 'revival']) expect(dialog.textContent!.includes(`recoveryActivation.${key}`)).toBe(mode === 'original');
+    expect(dialog.textContent!.includes('recoveryActivation.enrollment')).toBe(mode === 'clone');
     expect(activateRecoveryImport).not.toHaveBeenCalled();
-    await consent(dialog);
-    expect(confirmButton(dialog).disabled).toBe(false);
-    vi.mocked(activateRecoveryImport).mockResolvedValue({ ...point(), state: 'activating' });
+    vi.mocked(activateRecoveryImport).mockResolvedValue({ ...point(mode), state: 'activating' });
     await act(async () => confirmButton(dialog).click());
-    expect(activateRecoveryImport).toHaveBeenCalledExactlyOnceWith({ id: 'import', confirmPreviewId: 'preview-revision', confirmBackupId: 'backup', confirmSourceInstanceId: 'source-instance',
-        confirmTargetInstanceId: 'target-instance', confirmResultInstanceId: 'restored-instance', confirmMaintenance: true, confirmStartupChanges: true,
-        confirmSourceStopped: true, confirmCredentialRevival: true, confirmIdentityReplacement: true, confirmCloneEnrollment: false });
+    expect(activateRecoveryImport).toHaveBeenCalledExactlyOnceWith(point(mode));
     expect(admitted).toHaveBeenCalledWith(false);
 });
 
-it('requires clone re-enrollment consent and does not claim source credential revival', async () => {
-    const dialog = await mount('clone');
-    expect(dialog.textContent).toContain('recoveryActivation.enrollment');
-    expect(dialog.textContent).not.toContain('recoveryActivation.revival');
-    await consent(dialog);
-    vi.mocked(activateRecoveryImport).mockResolvedValue({ ...point('clone'), state: 'activating' });
-    await act(async () => confirmButton(dialog).click());
-    expect(activateRecoveryImport).toHaveBeenCalledWith(expect.objectContaining({ confirmCloneEnrollment: true, confirmSourceStopped: false, confirmCredentialRevival: false }));
-});
-
 it('observes an uncertain disconnect once without automatically replaying a destructive request', async () => {
-    const dialog = await mount(); await consent(dialog);
+    const dialog = await mount();
     vi.mocked(activateRecoveryImport).mockRejectedValue({ code: 0, msg: 'unreachable' });
     await act(async () => confirmButton(dialog).click());
     expect(activateRecoveryImport).toHaveBeenCalledOnce();
@@ -64,7 +48,7 @@ it('observes an uncertain disconnect once without automatically replaying a dest
 });
 
 it('keeps explicit server rejection visible without inventing an accepted operation', async () => {
-    const dialog = await mount(); await consent(dialog);
+    const dialog = await mount();
     vi.mocked(activateRecoveryImport).mockRejectedValue({ code: 400, msg: 'Preview expired' });
     await act(async () => confirmButton(dialog).click());
     expect(dialog.querySelector('[role=alert]')?.textContent).toBe('Preview expired');
@@ -72,7 +56,7 @@ it('keeps explicit server rejection visible without inventing an accepted operat
 });
 
 it('keeps a durable admission with uncertain helper launch visible as pending', async () => {
-    const dialog = await mount(); await consent(dialog);
+    const dialog = await mount();
     vi.mocked(activateRecoveryImport).mockResolvedValue({ ...point(), state: 'activating', errorCode: 'launch_uncertain' });
     await act(async () => confirmButton(dialog).click());
     expect(admitted).toHaveBeenCalledWith(true);

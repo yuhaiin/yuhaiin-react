@@ -122,8 +122,6 @@
   "routeRules": "라우트 규칙",
   "rules": "규칙",
   "definedLists": "정의된 목록",
-  "backupInstance": "백업 인스턴스",
-  "identificationAndTiming": "식별 및 타이밍",
   "activeNodes": "활성 노드",
   "liveOutboundConnectionInstances": "실시간 아웃바운드 연결 인스턴스",
   "liveLogcat": "실시간 Logcat",
@@ -215,12 +213,9 @@
   "mode": "모드",
   "resolveStrategy": "해석 전략",
   "ruleEntries": "규칙 항목",
-  "instanceName": "인스턴스 이름",
-  "uniqueIdentifierForThisNode": "이 노드의 고유 식별자",
   "backupIntervalSeconds": "백업 간격 (초)",
-  "lastBackupHash": "마지막 백업 해시",
   "s3BackupEnabled": "S3 백업 활성화",
-  "enableAutomaticS3Sync": "자동 S3 동기화 활성화",
+  "enableAutomaticS3Sync": "전체 백업에서 이 버킷을 사용합니다",
   "usePathStyle": "경로 스타일 사용",
   "compatibilityForMinioS3Clones": "MinIO/S3 호환 스토리지용",
   "endpointUrl": "엔드포인트 URL",
@@ -230,10 +225,7 @@
   "secretKey": "시크릿 키",
   "enterAccessKey": "액세스 키 입력",
   "enterSecretKey": "시크릿 키 입력",
-  "triggerImmediateBackup": "즉시 백업 실행",
-  "restoreFromCloud": "클라우드에서 복원",
   "saveConfigurationChanges": "설정 변경 저장",
-  "restoreBackup": "백업 복원",
   "thirdPartyCreditsAndLegalInfo": "서드파티 크레딧 및 법적 정보",
   "closeThisNodeConnection": "이 노드 연결 닫기",
   "subscriptionUrl": "구독 URL",
@@ -309,8 +301,6 @@
   "connectionDetails": "연결 세부 정보",
   "deletePeer": "피어 삭제",
   "areYouSureToDelete": "삭제하시겠습니까",
-  "areYouSureYouWantToRestoreThisWill": "복원하시겠습니까? 이 작업은",
-  "overwriteAllCurrentConfigurations": "현재 모든 설정을 덮어씁니다",
   "areYouSureYouWantTo": "다음을 실행하시겠습니까:",
   "terminate": "종료",
   "thisActiveNodeConnection": "이 활성 노드 연결",
@@ -365,9 +355,6 @@
   "published": "게시 날짜:",
   "copy": "©",
   "yuhaiinProjectDistributedUnderMitLicense": "yuhaiin 프로젝트. MIT 라이선스로 배포됩니다.",
-  "backupNow": "지금 백업",
-  "restoreNow": "지금 복원",
-  "backupsIncludeAllListsRulesAndNodeConfigurations": "백업에는 모든 목록, 규칙 및 노드 설정이 포함됩니다.",
   "licenseSource": "라이선스 출처",
   "core": "코어",
   "android": "Android",
@@ -803,8 +790,6 @@
       "failed": "마지막 보관 파일 인증에 실패했습니다. 키와 파일을 확인하세요",
       "cancelled": "보관 파일 검증 취소됨"
     },
-    "legacyTitle": "기존 S3 설정 스냅샷",
-    "legacyHint": "업데이트된 서버는 새 스냅샷에서 알려진 자격 증명을 제거하고 해당 노드, 리스너 및 Gateway를 비활성화합니다. 사용하지 않는 이전 형식 설정 사본은 제외되며 현재 노드, Set 및 Selector 설정은 유지됩니다. Gateway 가져오기 보호를 지원하는 서버에만 복원하세요. 이전 버전은 비활성화된 Gateway 정책을 우회할 수 있습니다. 복원 후 구독 링크를 다시 만들고 해당 정책과 게시 경로, 암호, 대상을 확인하고 다시 설정하세요. 스냅샷은 암호화되지 않으며 URL 경로나 사용자 지정 데이터에 비밀 정보가 남을 수 있습니다. 이전 객체에는 개인 키가 남을 수 있습니다.",
     "retrieve": "로컬 사본 가져오기 / 복구",
     "retrieveWarning": "기록된 S3 객체에서 {{size}} MiB를 다운로드합니다. 크기와 SHA-256이 일치할 때만 이 백업의 로컬 사본을 교체합니다. 배포를 복원하거나 복호화된 내용을 인증하지는 않습니다.",
     "retrieving": "암호화된 S3 아카이브를 가져오는 중…",
@@ -829,7 +814,6 @@
     "localPointsWarning": "기본값은 비활성입니다. 최신 확정 사본, 진행 중인 복원, 최근 복원 결과, 설정에서 참조하는 파일 및 열려 있다고 확인된 SQLite 사본을 보호합니다. 시작마다 최대 32개를 삭제하며 활성 상태에서 중단된 정리를 재개합니다. 보호 사본은 설정된 개수나 기간을 초과하여 보관될 수 있습니다.",
     "localPointsCount": "보관할 로컬 롤백 사본 수",
     "localPointsDays": "로컬 롤백 사본 보관 일수",
-    "privateURLHint": "업데이트된 서버는 암호화되지 않은 설정 백업에서 사용자 정보, 쿼리 또는 프래그먼트가 포함된 라우팅, 레지스트리, GeoIP, DNS, S3 엔드포인트, 상태 검사 및 속도 측정 URL을 거부합니다. 비공개 URL에는 암호화된 전체 복구 백업을 사용하세요. URL 경로에도 비밀 정보가 포함될 수 있습니다.",
     "requirements": {
       "identity_not_initialized": "백업 시점에 프로토콜 ID가 초기화되지 않았습니다. 복원 후 등록이 필요할 수 있습니다.",
       "missing_dependency": "설정된 파일이 없었습니다. 복원 시 참조를 격리하고 관련 리소스를 비활성화합니다. 파일을 제공하고 설정을 확인한 뒤 활성화하세요.",
@@ -867,7 +851,6 @@
       "unknown": "백업 생성에 실패했습니다. 유지보수 로그와 서비스 상태를 확인하세요."
     }
   },
-  "backupIntervalMinutes": "설정 스냅샷 간격 (분)",
   "recoveryImport": {
     "title": "전체 백업에서 복원",
     "description": "전체 백업을 업로드하고 인증한 뒤 계획을 검토하고 유지보수 복원을 명시적으로 승인하세요.",
@@ -938,7 +921,6 @@
     "listener": "복원된 관리 리스너",
     "hostListener": "현재 서비스 리스너",
     "tls": "복원된 TLS 모드",
-    "typeTarget": "위에 표시된 현재 대상 인스턴스 ID 전체를 입력하세요.",
     "maintenance": "서비스 중지와 데이터 교체를 승인합니다.",
     "startup": "복원된 인증, HTTPS 및 리스너 설정에 동의합니다. 세션, 인증서 또는 주소가 변경될 수 있습니다.",
     "sourceStopped": "원본 인스턴스가 중지되었거나 이 유지보수에서 동일한 인스턴스를 중지합니다.",
@@ -950,7 +932,8 @@
     "error": "복원 접수에 실패했습니다.",
     "failed": "복원이 완료되지 않았습니다. 최신 복원 결과를 확인한 뒤 새 미리보기를 인증하고 다시 시도하세요.",
     "cleanupFailed": "비공개 스테이징 정리에 실패했습니다. 복원 결과를 확인하고 저장소 접근을 복구한 뒤 이 가져오기를 폐기하고 다시 업로드하세요.",
-    "managedCertificate": "관리 HTTPS 인증서 ID"
+    "managedCertificate": "관리 HTTPS 인증서 ID",
+    "consent": "계속하면 다음 사항에 모두 동의하게 됩니다:"
   },
   "updateSafety": {
     "configuration": "설정 스키마",
@@ -967,8 +950,8 @@
   },
   "protectedUpdate": {
     "protection": "소프트웨어 업데이트 전에 복구 지점 만들기",
-    "protectionHint": "암호화된 업데이트 복구를 지원하는 호스트에서는 기본적으로 활성화됩니다. 지원하지 않는 호스트에서는 설정이 없을 때 기본적으로 꺼집니다. 지원 호스트에서는 외부 백업 공개 수신자와 기존 전체 백업 정책을 사용합니다. 업데이트할 때 서비스를 잠시 중지하고 기록을 포함한 필수 상태를 저장합니다. 개인 복구 키는 별도로 보관하세요. 비활성화하면 매번 명시적으로 동의한 경우에만 호환되는 스키마 업데이트를 허용합니다. 필수 업데이트 복구 지점은 로컬에 저장합니다. 설정된 S3 업로드는 서비스 복구 후 재개되며 읽기 검증 후에만 원격 저장이 확인됩니다.",
-    "unsupportedPlatformHint": "이 호스트는 암호화된 업데이트 복구를 감독할 수 없습니다. 이 설정이 지정되지 않았다면 여기서는 기본적으로 꺼지며 저장되지 않은 변경으로 표시됩니다. 보호를 끄면 수동 복구에 명시적으로 동의한 후 동일한 스키마의 업데이트를 진행할 수 있습니다. 데이터베이스 마이그레이션이 필요한 업데이트는 오프라인 복구가 필요합니다.",
+    "protectionHint": "기본적으로 활성화됩니다. 암호화된 업데이트 복구를 지원하는 호스트에서는 외부 백업 공개 수신자와 기존 전체 백업 정책을 사용합니다. 업데이트할 때 서비스를 잠시 중지하고 기록을 포함한 필수 상태를 저장합니다. 개인 복구 키는 별도로 보관하세요. 비활성화하면 매번 명시적으로 동의한 경우에만 호환되는 스키마 업데이트를 허용합니다. 필수 업데이트 복구 지점은 로컬에 저장합니다. 설정된 S3 업로드는 서비스 복구 후 재개되며 읽기 검증 후에만 원격 저장이 확인됩니다.",
+    "unsupportedPlatformHint": "이 호스트는 암호화된 업데이트 복구를 감독할 수 없습니다. 이 설정이 켜져 있는 동안(기본값)에는 업데이트할 수 없습니다. 끄고 저장하면 수동 복구에 명시적으로 동의한 후 동일한 스키마의 업데이트를 진행할 수 있습니다. 데이터베이스 마이그레이션이 필요한 업데이트는 오프라인 복구가 필요합니다.",
     "configure": "암호화된 백업 설정",
     "confirmTitle": "소프트웨어 유지 관리 확인",
     "flow": "독립 서비스 도우미가 대상을 검증하고 서비스를 중지한 뒤 암호화된 복구 지점을 완성하고 실행 파일을 교체합니다. 데이터베이스, 리스너, 애플리케이션의 실제 준비 상태를 확인해야 성공으로 확정됩니다. 데이터가 마이그레이션되었을 수 있으면 일치하는 이전 실행 파일과 데이터베이스 백업으로 복구해야 합니다. 마이그레이션되었을 수 있는 데이터에 이전 바이너리를 자동으로 실행하지 않습니다.",
@@ -1015,7 +998,8 @@
     "manualRollback": "시작에 실패하면 서비스를 중지한 상태에서 일치하는 백업과 이전 실행 파일을 함께 복원하세요. 실행 파일만 되돌려도 데이터베이스는 복원되지 않습니다.",
     "manualGuide": "오프라인 업데이트 절차",
     "downloadTarget": "선택한 플랫폼 파일 다운로드",
-    "releaseFiles": "릴리스 파일 및 체크섬"
+    "releaseFiles": "릴리스 파일 및 체크섬",
+    "consent": "계속하면 다음 사항에 모두 동의하게 됩니다:"
   },
   "sstpRootlessHelp": "TLS 및 PPP 기반 루트리스 SSTP입니다. 내장 사용자 공간 TCP/IP 스택을 사용하므로 시스템 TUN이나 호스트 라우트가 필요하지 않습니다. TCP 전용 리스너를 사용하고 여기에서 TLS를 종료하세요.",
   "sstpServerAddress": "서버 IPv4 주소",
@@ -1599,5 +1583,7 @@
   "certificateExpired": "만료됨",
   "certificateNotYetValid": "아직 유효하지 않음",
   "certificateUnreadable": "읽을 수 없는 인증서",
-  "certificateInvalid": "올바른 PEM 형식의 인증서를 입력하세요."
+  "certificateInvalid": "올바른 PEM 형식의 인증서를 입력하세요.",
+  "s3Storage": "S3 스토리지",
+  "s3StorageHint": "암호화된 전체 백업을 이 버킷에 업로드할 수 있습니다. 아래에서 저장 대상으로 S3를 선택하세요."
 }

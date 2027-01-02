@@ -21,8 +21,6 @@ export const operationPermissions: Record<RPCOperation, string> = {
     "frontend.reset": "update:manage",
     "update.history": "update:manage",
     "update.rollback": "update:manage",
-    "backup.run": "backup:manage",
-    "backup.restore": "backup:manage",
     "backup.recovery.status": "backup:manage",
     "backup.recovery.create": "backup:manage",
     "backup.recovery.download": "backup:manage",

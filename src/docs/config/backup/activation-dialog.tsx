@@ -3,8 +3,6 @@ import { useTranslation } from 'react-i18next';
 import { activateRecoveryImport } from '@/api/backup-import';
 import type { RecoveryImport } from '@/api/backup-import';
 import { Button } from '@/ui/button';
-import Switch from '@/ui/switch';
-import { Input } from '@/ui/input';
 import { Modal, ModalBody, ModalContent, ModalFooter, ModalHeader, ModalTitle } from '@/ui/modal';
 import { GlobalToastContext } from '@/ui/toast';
 
@@ -13,29 +11,18 @@ export function RecoveryActivationDialog({ item, onClose, onAdmitted }: {
 }) {
     const { t } = useTranslation('ui');
     const toast = useContext(GlobalToastContext);
-    const [target, setTarget] = useState('');
-    const [maintenance, setMaintenance] = useState(false);
-    const [startup, setStartup] = useState(false);
-    const [sourceStopped, setSourceStopped] = useState(false);
-    const [revival, setRevival] = useState(false);
-    const [replacement, setReplacement] = useState(false);
-    const [enrollment, setEnrollment] = useState(false);
     const [pending, setPending] = useState(false);
     const [error, setError] = useState('');
     const preview = item.preview;
     if (!preview) return null;
     const original = preview.mode === 'original';
     const replacesIdentity = preview.targetInstanceId !== preview.instanceId;
-    const ready = Boolean(item.previewId && target === preview.targetInstanceId && maintenance && startup
-        && (original ? sourceStopped && revival : enrollment) && (!replacesIdentity || replacement));
+    const consequences = ['maintenance', 'startup', ...(original ? ['sourceStopped', 'revival'] : ['enrollment']), ...(replacesIdentity ? ['replacement'] : [])];
     const activate = async () => {
-        if (!ready || pending) return;
+        if (pending) return;
         setPending(true); setError('');
         try {
-            const admission = await activateRecoveryImport({ id: item.id, confirmPreviewId: item.previewId!, confirmBackupId: preview.manifest.id,
-                confirmSourceInstanceId: preview.manifest.instanceId, confirmTargetInstanceId: target, confirmResultInstanceId: preview.instanceId,
-                confirmMaintenance: maintenance, confirmStartupChanges: startup, confirmSourceStopped: sourceStopped,
-                confirmCredentialRevival: revival, confirmIdentityReplacement: replacement, confirmCloneEnrollment: enrollment });
+            const admission = await activateRecoveryImport(item);
             const uncertain = admission.errorCode === 'launch_uncertain';
             toast.Info(t(uncertain ? 'recoveryActivation.uncertain' : 'recoveryActivation.admitted'));
             onAdmitted(uncertain); onClose();
@@ -62,20 +49,11 @@ export function RecoveryActivationDialog({ item, onClose, onAdmitted }: {
                         <dt className="text-ui-muted">{label}</dt><dd className="mt-1 break-all font-mono">{value}</dd>
                     </div>)}
             </dl>
-            <fieldset disabled={pending} className="grid min-w-0 gap-3">
-                <label className="text-sm" htmlFor="recovery-confirm-target">{t('recoveryActivation.typeTarget')}</label>
-                <Input id="recovery-confirm-target" value={target} onChange={event => setTarget(event.target.value)} autoComplete="off" spellCheck={false} />
-                <Switch disabled={pending} label={t('recoveryActivation.maintenance')} checked={maintenance} onCheckedChange={setMaintenance} />
-                <Switch disabled={pending} label={t('recoveryActivation.startup')} checked={startup} onCheckedChange={setStartup} />
-                {original ? <>
-                    <Switch disabled={pending} label={t('recoveryActivation.sourceStopped')} checked={sourceStopped} onCheckedChange={setSourceStopped} />
-                    <Switch disabled={pending} label={t('recoveryActivation.revival')} checked={revival} onCheckedChange={setRevival} />
-                </> : <Switch disabled={pending} label={t('recoveryActivation.enrollment')} checked={enrollment} onCheckedChange={setEnrollment} />}
-                {replacesIdentity && <Switch disabled={pending} label={t('recoveryActivation.replacement')} checked={replacement} onCheckedChange={setReplacement} />}
-            </fieldset>
+            <p className="text-sm font-medium">{t('recoveryActivation.consent')}</p>
+            <ul className="mt-2 list-disc space-y-1 pl-5 text-sm">{consequences.map(key => <li key={key}>{t(`recoveryActivation.${key}`)}</li>)}</ul>
             {error && <p role="alert" className="mt-3 break-words text-sm text-ui-danger">{error}</p>}
         </ModalBody>
         <ModalFooter><Button disabled={pending} onClick={onClose}>{t('recoveryActivation.cancel')}</Button>
-            <Button variant="outline-danger" disabled={!ready || pending} onClick={() => void activate()}>{t('recoveryActivation.activate')}</Button></ModalFooter>
+            <Button variant="outline-danger" disabled={!item.previewId || pending} onClick={() => void activate()}>{t('recoveryActivation.activate')}</Button></ModalFooter>
     </ModalContent></Modal>;
 }

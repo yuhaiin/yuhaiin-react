@@ -13,11 +13,12 @@ beforeAll(() => server.listen({ onUnhandledFrame: 'error' }));
 afterEach(() => { server.resetHandlers(); localStorage.clear(); window.location.hash = '/'; });
 afterAll(() => server.close());
 
-it('loads, saves and refreshes the nested Gateway workspace through its real RPC adapter', async () => {
+// Earlier backends reject a save which loses the revision of a Gateway.
+it.each([{}, { revision: 1 }])('loads, saves and refreshes the nested Gateway workspace through its real RPC adapter %j', async numbered => {
     setApiUrl('http://controller');
     const workspace: GatewayWorkspaceDocument = {
         version: 2, revision: 4, gateways: [{
-            id: 'site', name: 'Site', enabled: true, debug: false, revision: 1,
+            id: 'site', name: 'Site', enabled: true, debug: false, ...numbered,
             policies: [], backendPools: [], filters: [],
             interception: { mode: "https_mitm", domains: ["app.example.com"], excludeDomains: [], ports: [], sources: [], processes: [], unknownTls: "passthrough" },
             fallback: newAction('block'), maxBodyBytes: 0,

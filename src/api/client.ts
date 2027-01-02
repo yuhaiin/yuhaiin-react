@@ -1,5 +1,6 @@
 import { navigation } from '@/hooks/navigation';
-import { resolveRPCRoute, rpcPath } from "@/api/generated";
+import { rpcPath } from "@/api/generated";
+import { resolveRPCRoute } from "@/api/routes";
 import { operationPermissions } from "@/auth/operations";
 import { can, getSession } from "@/auth/session";
 import { authScope } from "@/auth/session";

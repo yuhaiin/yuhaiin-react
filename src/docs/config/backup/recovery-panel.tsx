@@ -24,6 +24,9 @@ export const defaultRecoveryPolicy: RecoveryPolicy = {
 const active = (item: RecoveryBackup) => item.retrieval === 'running' || ['queued', 'capturing', 'uploading', 'deleting'].includes(item.state)
     || (item.state === 'local_ready' && item.target === 's3');
 
+// What has been checked about an archive follows from the state of its job.
+const verifications: Record<string, string> = { local_ready: 'ciphertext_sha256', uploading: 'ciphertext_sha256', verified: 's3_ciphertext_readback' };
+
 type Props = {
     policy: RecoveryPolicy | undefined;
     onChange: (policy: RecoveryPolicy) => void;
@@ -40,7 +43,6 @@ export function RecoveryBackupPanel({ policy, onChange, dirty, saving, onSave }:
     const [verifyPoint, setVerifyPoint] = useState<RecoveryBackup>();
     const [retrievePoint, setRetrievePoint] = useState<RecoveryBackup>();
     const [retrieving, setRetrieving] = useState<string>();
-    const defaultedUpdateProtection = useRef(false);
     const retrieval = useRef<AbortController | undefined>(undefined);
     useEffect(() => () => retrieval.current?.abort(), []);
     const action = useAsyncAction(error => {
@@ -52,19 +54,10 @@ export function RecoveryBackupPanel({ policy, onChange, dirty, saving, onSave }:
         revalidateOnFocus: false,
         onSuccess: current => { if (!current.items.some(active)) setWaiting(false); },
     });
-    const value: RecoveryPolicy = {
-        ...defaultRecoveryPolicy,
-        ...policy,
-        protectUpdates: policy?.protectUpdates ?? (data?.supported !== false),
-    };
+    const value: RecoveryPolicy = { ...defaultRecoveryPolicy, ...policy };
     const points = value.localPoints ?? { enabled: false, keepCount: 3, keepDays: 30 };
     const update = (change: Partial<RecoveryPolicy>) => onChange({ ...value, ...change });
     const disabled = saving || action.pending;
-    useEffect(() => {
-        if (data?.supported !== false || policy?.protectUpdates !== undefined || defaultedUpdateProtection.current) return;
-        defaultedUpdateProtection.current = true;
-        onChange({ ...defaultRecoveryPolicy, ...policy, protectUpdates: false });
-    }, [data?.supported, onChange, policy]);
     const runCreate = () => void action.run(async () => {
         setWaiting(true);
         try {
@@ -122,6 +115,7 @@ export function RecoveryBackupPanel({ policy, onChange, dirty, saving, onSave }:
                     value={String(value.timeoutMinutes)} onChange={input => update({ timeoutMinutes: Number(input) })} />
                 <SwitchCard label={t('recoveryBackup.consent')} description={t('recoveryBackup.maintenanceWarning')}
                     checked={value.allowMaintenance} onCheckedChange={allowMaintenance => update({ allowMaintenance })} />
+                {/* The backend protects updates until this is saved as off, also where it cannot and therefore refuses them. */}
                 <SwitchCard label={t('protectedUpdate.protection')} description={t('protectedUpdate.protectionHint')}
                     checked={value.protectUpdates !== false} onCheckedChange={protectUpdates => update({ protectUpdates })} />
                 {data?.supported === false && <p className="text-sm text-ui-muted">{t('protectedUpdate.unsupportedPlatformHint')}</p>}
@@ -160,14 +154,14 @@ export function RecoveryBackupPanel({ policy, onChange, dirty, saving, onSave }:
                 <Button onClick={() => void mutate()} disabled={disabled}><RefreshCw size={16} /><span>{t('recoveryBackup.refresh')}</span></Button>
             </div>
             <div className="grid min-w-0 gap-3">
-                {data?.items.map(item => <article key={item.id} className="min-w-0 rounded-ui-md border border-ui-border p-3">
+                {data?.items.map(item => { const verification = verifications[item.state]; return <article key={item.id} className="min-w-0 rounded-ui-md border border-ui-border p-3">
                     <div className="flex flex-wrap items-start justify-between gap-2">
                         <div className="min-w-0">
                             {item.updatePoint && <p className="text-xs text-ui-primary">{t('protectedUpdate.point')}</p>}
                             <p className="text-sm font-medium">{new Date(item.createdAt).toLocaleString()} · {item.target === 'local' ? t('recoveryBackup.local') : 'S3'}</p>
                             <p className="text-sm">{t(`recoveryBackup.states.${item.state}`, { defaultValue: item.state })} · {(item.size / 1048576).toFixed(1)} MiB</p>
                             <p className="mt-1 break-all font-mono text-xs text-ui-muted">{item.id}</p>
-                            {item.verification && <p className="mt-1 text-xs text-ui-muted">{t(`recoveryBackup.verification.${item.verification}`, { defaultValue: item.verification })}</p>}
+                            {verification && <p className="mt-1 text-xs text-ui-muted">{t(`recoveryBackup.verification.${verification}`)}</p>}
                             {item.localState && <p className="mt-1 text-xs text-ui-muted">{t(`recoveryBackup.localState.${item.localState}`, { defaultValue: item.localState })}</p>}
                             {item.retrieval && <p className="mt-1 text-xs" role={['failed', 'cancelled', 'interrupted'].includes(item.retrieval) ? 'alert' : undefined}>{t(`recoveryBackup.retrieval.${item.retrieval}`, { defaultValue: item.retrieval })}</p>}
                             {item.archiveCheck && <p className="mt-1 text-xs">{t(`recoveryBackup.archiveCheck.${item.archiveCheck}`, { defaultValue: item.archiveCheck })}</p>}
@@ -191,7 +185,7 @@ export function RecoveryBackupPanel({ policy, onChange, dirty, saving, onSave }:
                             {!active(item) && <Button aria-label={t('recoveryBackup.delete')} disabled={disabled} onClick={() => setConfirm(item)}><Trash2 size={16} /></Button>}
                         </div>
                     </div>
-                </article>)}
+                </article>; })}
                 {data?.items.length === 0 && <p className="text-sm text-ui-muted">{t('recoveryBackup.empty')}</p>}
             </div>
             <p className="mt-4 text-sm text-ui-muted">{t('recoveryBackup.restoreHint')}</p>

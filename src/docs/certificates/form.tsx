@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { Go } from '@/api/generated-contracts';
+import type { Gateway } from '@/contract/gateway';
 import { Button } from '@/ui/button';
 import { Input, Textarea } from '@/ui/input';
 import { Select } from '@/ui/select';
@@ -14,7 +15,7 @@ export const newCertificate = (): Go.certificate.Config => ({ id: createID(), na
 export const newProvider = (): Go.certificate.DNSProvider => ({ id: createID(), name: '', type: 'cloudflare', zoneId: '', zoneName: '', revision: 0, hasCredential: false });
 
 export function CertificateForm({ initial, providers, gateways, pending, save, cancel }: {
-  initial: Go.certificate.Config; providers: Go.certificate.DNSProvider[]; gateways: Go.gateway.Gateway[]; pending: boolean;
+  initial: Go.certificate.Config; providers: Go.certificate.DNSProvider[]; gateways: Gateway[]; pending: boolean;
   save: (certificate: Go.certificate.Config) => void; cancel: () => void;
 }) {
   const { t } = useTranslation('certificates');

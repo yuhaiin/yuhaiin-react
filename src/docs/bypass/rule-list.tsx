@@ -1,9 +1,8 @@
 import { keys } from '@/api/keys';
-import { StageChangeButton } from "@/component/configuration-change";
 import { WorkspaceSelectionMarker } from '@/component/workspace-layout';
 import type { RuleItem } from '@/contract/route';
 import clsx from 'clsx';
-import { ArrowRight, ArrowUp, ArrowUpRight, Ban, GripVertical, Network, type LucideIcon } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Ban, GripVertical, Network, type LucideIcon } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useId } from 'react';
 import { useRuleDrag, type RuleDrop } from './rule-drag';
@@ -17,7 +16,7 @@ const MODE_STYLES: Record<string, { icon: LucideIcon; color: string }> = {
     block: { icon: Ban, color: 'text-ui-danger' },
 };
 
-export function RuleList({ items, selectedId, onOpen, onMove, onDrop, destinations, resolverNames, busy, page, pageSize, total, filtered, onReordered }: {
+export function RuleList({ items, selectedId, onOpen, onMove, onDrop, destinations, resolverNames, busy, page, pageSize, total, filtered }: {
     items: RuleItem[];
     selectedId?: string;
     destinations: Record<string, string>;
@@ -27,7 +26,6 @@ export function RuleList({ items, selectedId, onOpen, onMove, onDrop, destinatio
     pageSize: number;
     total: number;
     filtered: boolean;
-    onReordered?: () => void;
     onOpen: (item: RuleItem) => void;
     onMove: (item: RuleItem, direction: -1 | 1) => void;
     onDrop: (item: RuleItem, drop: RuleDrop) => void;
@@ -84,7 +82,6 @@ export function RuleList({ items, selectedId, onOpen, onMove, onDrop, destinatio
                         {item.resolver && <div className="mt-1 truncate text-xs text-ui-muted">{uiT('resolver')}: {resolverNames[item.resolver] ?? item.resolver}</div>}
                     </div>
                 </button>
-                {index > 0 && <StageChangeButton disabled={busy || filtered} label={t("moveEarlier")} icon={<ArrowUp aria-hidden="true" />} request={{ store: "configuration", kind: "route-order", payload: { source: { id: item.id }, target: { id: items[index - 1].id }, operate: "exchange" } }} onCommitted={() => onReordered?.()} />}
             </li>;
         })}
         {!items.length && <li className="py-12 text-center text-sm text-ui-muted">{uiT('noRecordsFound')}</li>}

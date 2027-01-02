@@ -4,7 +4,6 @@ import { PageHeader } from '@/ui/page-header';
 import { PageTabs } from '@/ui/page-tabs';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ConfigurationChanges } from '../configuration-changes';
 import { Groups } from '../groups';
 import { OAuthSettingsPanel } from '../oauth-settings';
 import { OAuthServerAdmin } from '../oauth-server';
@@ -26,7 +25,6 @@ export default function AdministrationPage() {
     const canAccess = permissions.includes('traffic-access:read');
     const canOAuth = session.principal.credentialType === 'session' && (permissions.includes('security:read') || permissions.includes('security:write'));
     const canEvents = permissions.includes('security:read');
-    const canChanges = permissions.includes('configuration:read');
     const items = [
         ...(manageUsers || canRoles || canAccess ? [{ value: 'access', label: t('securityTabs.access'), className: stacked, content: <>
             {manageUsers && <><Users /><Groups /></>}
@@ -38,9 +36,8 @@ export default function AdministrationPage() {
             {manageUsers && <Card><CardBody><UsageRetention /></CardBody></Card>}
         </> }] : []),
         ...(canOAuth ? [{ value: 'oauth-server', label: t('securityTabs.oauthServer'), className: stacked, content: <OAuthServerAdmin /> }] : []),
-        ...(canEvents || canChanges ? [{ value: 'audit', label: t('securityTabs.audit'), className: stacked, content: <>
-            <ConfigurationChanges />
-            {canEvents && <SecurityEvents />}
+        ...(canEvents ? [{ value: 'audit', label: t('securityTabs.audit'), className: stacked, content: <>
+            <SecurityEvents />
         </> }] : []),
     ];
     return <MainContainer>

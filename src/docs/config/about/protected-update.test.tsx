@@ -18,18 +18,19 @@ it('requires configured recovery for migrations and refuses unknown schema or un
     expect(canInstallUpdate(compatibility,{ enabled:true,supported:true,ready:false,reason:'configure_encrypted_backup' })).toBe(false);
     expect(canInstallUpdate({ ...compatibility,state:'unknown' })).toBe(false);
 });
-it.each([true,false])('requires explicit maintenance and manual recovery consent (protection=%s)',async enabled => {
+it.each([true,false])('states every consequence and asks once (protection=%s)',async enabled => {
     const onConfirm=vi.fn();
-    await act(async () => root.render(<ProtectedUpdateDialog target="v2" recovery={{ enabled,supported:true,ready:true,reason:'ready' }} pending={false} onClose={vi.fn()} onConfirm={onConfirm} />));
+    const recovery={ enabled,supported:true,ready:true,reason:'ready' };
+    await act(async () => root.render(<ProtectedUpdateDialog target="v2" recovery={recovery} pending={false} onClose={vi.fn()} onConfirm={onConfirm} />));
+    const dialog=document.querySelector('[role=dialog]')!;
     const confirm=() => [...document.querySelectorAll('button')].find(button=>button.textContent==='protectedUpdate.confirm')!;
-    expect(confirm().disabled).toBe(true);
-    const switches=[...document.querySelectorAll<HTMLButtonElement>('[role=switch]')];
-    expect(switches.length).toBe(enabled?2:3);
-    await act(async () => { switches[0].click();switches[1].click(); });
-    expect(confirm().disabled).toBe(!enabled);
-    if (!enabled) await act(async () => switches[2].click());
+    expect(dialog.querySelector('[role=switch]')).toBeNull();
+    expect(dialog.textContent).toContain('protectedUpdate.maintenance');
+    expect(dialog.textContent!.includes('protectedUpdate.noPoint')).toBe(!enabled);
     await act(async () => confirm().click());
-    expect(onConfirm).toHaveBeenCalledExactlyOnceWith({ confirmMaintenance:true,confirmManualRecovery:true,confirmNoRecoveryPoint:!enabled });
+    expect(onConfirm).toHaveBeenCalledExactlyOnceWith(!enabled);
+    await act(async () => root.render(<ProtectedUpdateDialog target="v2" recovery={{ ...recovery,ready:false }} pending={false} onClose={vi.fn()} onConfirm={onConfirm} />));
+    expect(confirm().disabled).toBe(true);
 });
 
 it.each([true, false])('offers an offline path instead of backup setup for unsupported migrations (enabled=%s)', async enabled => {

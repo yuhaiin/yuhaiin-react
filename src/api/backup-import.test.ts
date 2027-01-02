@@ -1,9 +1,10 @@
 import { afterEach, expect, it, vi } from 'vitest';
 import { authorizedFetch } from '@/auth/transport';
-import { uploadRecoveryImport } from './backup-import';
+import { activateRecoveryImport, uploadRecoveryImport } from './backup-import';
+import type { RecoveryImport } from './backup-import';
 
 vi.mock('@/auth/transport', () => ({ apiURL: (path: string) => path, authorizedFetch: vi.fn() }));
-vi.mock('@/auth/session', () => ({ getSession: () => undefined, can: () => true }));
+vi.mock('@/auth/session', () => ({ getSession: () => undefined, can: () => true, authScope: () => '' }));
 afterEach(() => vi.clearAllMocks());
 
 it('sends the File itself without buffering the archive in JavaScript', async () => {
@@ -30,4 +31,17 @@ it('cancels the response body when the upload is rejected', async () => {
     vi.mocked(authorizedFetch).mockResolvedValue(response);
     await expect(uploadRecoveryImport(new File(['x'], 'restore.yhb'))).rejects.toThrow('413');
     expect(cancel).toHaveBeenCalled();
+});
+
+it.each(['original', 'clone'])('activates exactly the reviewed preview on current and earlier backends (%s)', async mode => {
+    const original = mode === 'original';
+    const item = { id: 'import', previewId: 'preview', preview: { mode, targetInstanceId: 'target', instanceId: 'result', manifest: { id: 'backup', instanceId: 'source' } } } as RecoveryImport;
+    vi.mocked(authorizedFetch).mockResolvedValue(new Response(JSON.stringify({ ...item, state: 'activating' })));
+    await expect(activateRecoveryImport(item)).resolves.toMatchObject({ state: 'activating' });
+    expect(JSON.parse(String(vi.mocked(authorizedFetch).mock.calls[0][1]?.body))).toEqual({
+        id: 'import', previewId: 'preview', confirmed: true,
+        confirmPreviewId: 'preview', confirmBackupId: 'backup', confirmSourceInstanceId: 'source', confirmTargetInstanceId: 'target', confirmResultInstanceId: 'result',
+        confirmMaintenance: true, confirmStartupChanges: true, confirmSourceStopped: original, confirmCredentialRevival: original,
+        confirmIdentityReplacement: true, confirmCloneEnrollment: !original,
+    });
 });
