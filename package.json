@@ -3,7 +3,7 @@
         "version": "0.1.0",
         "private": true,
         "dependencies": {
-                "@hpcc-js/wasm-graphviz": "1.30.0",
+                "@hpcc-js/wasm-graphviz": "1.32.2",
                 "chart.js": "^4.5.1",
                 "clsx": "^2.1.1",
                 "i18next": "^27.0.0",
@@ -17,7 +17,7 @@
                 "swr": "^2.4.1",
                 "tailwind-merge": "^3.7.0",
                 "uplot": "^1.6.32",
-                "virtua": "^0.55.0",
+                "virtua": "^0.56.0",
                 "wouter": "^3.13.0"
         },
         "scripts": {
