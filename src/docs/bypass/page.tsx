@@ -1,5 +1,4 @@
 import { keys } from '@/api/keys';
-import { StageChangeButton } from "@/component/configuration-change";
 import { PageHeader } from '@/ui/page-header';
 import { useHashSearch } from "@/hooks/useHashLocation";
 import { useWorkspaceNavigation } from "@/hooks/use-workspace-navigation";
@@ -174,7 +173,7 @@ function BypassComponent() {
                         <FilterSearch className="w-full" onSearch={v => { setPage(1); setQuery(v); }} size="sm" />
                     </div>
                     <div className="md:max-h-[min(72vh,900px)] md:overflow-y-auto md:overscroll-contain">
-                        {error ? <Loading code={error.code} onRetry={() => void mutate()}>{error.msg}</Loading> : <RuleList onReordered={refresh} items={data.items} selectedId={creating ? undefined : editing?.id} destinations={destinations}
+                        {error ? <Loading code={error.code} onRetry={() => void mutate()}>{error.msg}</Loading> : <RuleList items={data.items} selectedId={creating ? undefined : editing?.id} destinations={destinations}
                             resolverNames={Object.fromEntries((resolversData?.items ?? []).map(item => [item.id, item.name]))}
                             page={data.page.page || page} pageSize={data.page.pageSize || PAGE_SIZE} total={data.page.total} filtered={Boolean(query.trim())}
                             busy={reordering || isValidating || editorState.pending || editorState.dirty}
@@ -274,7 +273,6 @@ function RouteConfigCard({ onSaved, destinations }: { onSaved: () => void; desti
                 )}
 
             <div className="mt-4 flex flex-wrap justify-end gap-2">
-                {data && <StageChangeButton showDiffIcon disabled={saving || Boolean(error)} request={{ store: "configuration", kind: "route-defaults", payload: data }} onCommitted={async () => { const next = await getRouteConfig(); commit(next); await mutate(next, { revalidate: false }); onSaved(); }} />}
                 <Button permission="routes:write" variant="primary" disabled={saving || !data || Boolean(error)} onClick={save}>
                     {saving ? <Spinner size="sm" /> : <Save size={16} />}
                     {t("saveAndApply")}</Button>

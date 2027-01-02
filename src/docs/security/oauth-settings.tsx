@@ -1,6 +1,5 @@
 import { keys } from '@/api/keys';
 import Switch from '@/ui/switch';
-import { StageChangeButton } from "@/component/configuration-change";
 import { authAPI } from '@/auth/api';
 import { useSession } from '@/auth/context';
 import { authScope } from '@/auth/session';
@@ -93,7 +92,7 @@ function ProviderSettings({ provider, settings, creating, updated, configured, c
         <label className="block space-y-2"><span>{t('oauthRedirectUrl')}</span><Input type="url" required maxLength={2048} disabled={!writable || busy} value={redirectUrl} onChange={event => setRedirectUrl(event.target.value)} /></label>
         <div className="w-fit"><Switch label={t('oidc.enabled')} checked={enabled} onCheckedChange={setEnabled} disabled={!writable || busy} /></div>
         <div className="flex flex-wrap gap-2">
-            {writable && <><Button type="submit" variant="primary" permission="security:write" loading={busy}>{t('save')}</Button><StageChangeButton disabled={busy} request={{ store: "identity", kind: "oidc-provider", resourceId: provider, payload: { provider, clientId, clientSecret: clearSecret ? "" : secret, redirectUrl, revision: settings?.revision ?? 0, enabled, ...(generic ? { issuer, name, clearSecret } : {}) } }} onCommitted={async () => { setSecret(""); setClearSecret(false); await updated(); }} /></>}
+            {writable && <Button type="submit" variant="primary" permission="security:write" loading={busy}>{t('save')}</Button>}
             {settings && <><Button type="button" disabled={busy} onClick={() => void check()}>{t('oidc.check')}</Button>{writable && <Button type="button" permission="security:write" variant="outline-danger" disabled={busy} onClick={() => void remove()}>{t('deleteOAuth')}</Button>}</>}
             {cancel && <Button type="button" disabled={busy} onClick={cancel}>{t('cancel')}</Button>}
         </div>

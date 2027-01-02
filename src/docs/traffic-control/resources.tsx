@@ -1,6 +1,5 @@
 import { keys } from '@/api/keys';
 import Switch from '@/ui/switch';
-import { StageChangeButton } from "@/component/configuration-change";
 import type { Go } from '@/api/generated-contracts';
 import { authAPI } from '@/auth/api';
 import { usePermission } from '@/auth/context';
@@ -165,7 +164,7 @@ function ResourceEditor({ initial, writable, onSaved }: { initial: ResourceConfi
                     <Button type="button" size="sm" variant="outline-danger" disabled={disabled} onClick={() => remove('credentials', index)}>{t('remove')}</Button>
                 </PolicyItem>)}
             </PolicySection>
-            <div className="flex flex-wrap gap-2"><Button type="button" disabled={disabled} onClick={() => void submit(false)}>{t('resources.validate')}</Button><Button type="submit" disabled={disabled} loading={busy}>{t('resources.activate')}</Button><StageChangeButton disabled={disabled} request={{ store: "identity", kind: "resource-policy", payload: config }} onCommitted={async () => { const next = normalizeResources(await authAPI<ResourceConfig>("GET", "/resources")); setConfig(next); await onSaved(next); }} /></div>
+            <div className="flex flex-wrap gap-2"><Button type="button" disabled={disabled} onClick={() => void submit(false)}>{t('resources.validate')}</Button><Button type="submit" disabled={disabled} loading={busy}>{t('resources.activate')}</Button></div>
         </fieldset>
         {failure && <p role="alert" className="text-ui-danger">{failure}</p>}
         {validation.length > 0 && <ul role="alert" className="space-y-1 break-words text-sm text-ui-danger">{validation.map((message, index) => <li key={index}>{message}</li>)}</ul>}

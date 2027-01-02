@@ -33,7 +33,7 @@ export const routePermissions: Record<string, { read: string | string[]; write?:
     '/oauth/consent/:id': { read: 'identity:read' },
     '/docs/security/credentials': { read: ['tokens:own', 'proxy-credentials:own', 'upstream-credentials:manage'] },
     '/docs/security/usage': { read: 'usage:own' },
-    '/docs/security/admin': { read: ['users:manage', 'roles:read', 'traffic-access:read', 'security:read', 'security:write', 'configuration:read'] },
+    '/docs/security/admin': { read: ['users:manage', 'roles:read', 'traffic-access:read', 'security:read', 'security:write'] },
 };
 /** A route listing several read permissions opens with any one of them. */
 export function canReadRoute(path: string, permissions: string[]) {

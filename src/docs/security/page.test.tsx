@@ -59,7 +59,7 @@ it('loads only the selected credential type', async () => {
 });
 
 it('shows administration tabs by permission', async () => {
-    const auditor = await render(<AdministrationPage />, ['identity:read', 'configuration:read']);
+    const auditor = await render(<AdministrationPage />, ['identity:read']);
     try { expect(auditor.tabs()).toEqual([]); expect(auditor.paths().some(path => path.endsWith('/users'))).toBe(false); } finally { auditor.close(); }
     const manager = await render(<AdministrationPage />, ['users:manage', 'security:read']);
     try { expect(manager.tabs()).toEqual(['securityTabs.access', 'securityTabs.settings', 'securityTabs.oauthServer', 'securityTabs.audit']); } finally { manager.close(); }

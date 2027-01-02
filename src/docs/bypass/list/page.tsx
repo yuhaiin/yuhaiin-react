@@ -1,5 +1,4 @@
 import { keys } from '@/api/keys';
-import { StageChangeButton } from "@/component/configuration-change";
 import { SecretValues } from "@/component/secret-values";
 import { hasSecretPlaceholder, isSecretPlaceholder, useProtectedSetting } from "@/auth/secret-fields";
 import { confirmAction } from '@/ui/confirmation';
@@ -238,7 +237,6 @@ function ListEditorModal({ name, onSaved, onClose, presentation = "modal" }: { n
                     </div>
                     <div className={editorActionsClass}>
                         <Button onClick={close} disabled={pending}>{uiT("cancel")}</Button>
-                        <StageChangeButton showDiffIcon disabled={pending || deleted || isLoading || Boolean(error) || !data || invalidPatterns} request={{ store: "configuration", kind: "route-list", resourceId: draft.id, payload: draft }} onCommitted={async () => { const next = await getRouteList(draft.id); commit(next); await mutate(next, { revalidate: false }); onSaved(); }} />
                         <Button permission="routes:write" variant="primary" disabled={pending || isLoading || Boolean(error) || !data || invalidPatterns} onClick={save}><Check className="mr-2" size={16} />{t(actionError && !dirty ? "retryApply" : "saveAndApply")}</Button>
                     </div>
                 </>}>
@@ -286,7 +284,6 @@ export function CreateListModal({ open, initialName, initialValue, onSaved, onCl
     return <ResourceEditorFrame title={uiT("newRouteList")} label={uiT('definedLists')} presentation={presentation} open={open} onClose={close}
         footer={<>
                     <Button onClick={close} disabled={pending}>{uiT("cancel")}</Button>
-                    <StageChangeButton showDiffIcon disabled={pending || !draft.name.trim() || invalidPatterns} request={{ store: "configuration", kind: "route-list", resourceId: draft.id || undefined, payload: draft }} onCommitted={async change => { onSaved(change.resourceId); }} />
                     <Button permission="routes:write" variant="primary" onClick={save} disabled={pending || !draft.name.trim() || invalidPatterns}><Check className="mr-2" size={16} />{t(actionError && !dirty && draft.revision > 0 ? "retryApply" : "saveAndApply")}</Button>
                 </>}>
                     <fieldset disabled={pending} className="contents">
