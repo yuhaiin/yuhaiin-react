@@ -1,7 +1,7 @@
 import { act } from 'react';
 import { createRoot } from 'react-dom/client';
 import { afterEach, expect, it, vi } from 'vitest';
-import type { RecoveryBackup, RecoveryBackupStatus } from '@/api/backup';
+import type { RecoveryBackup, RecoveryBackupStatus, RecoveryPolicy } from '@/api/backup';
 import { createRecoveryBackup, deleteRecoveryBackup, retrieveRecoveryBackup } from '@/api/backup';
 import { defaultRecoveryPolicy, RecoveryBackupPanel } from './recovery-panel';
 
@@ -18,10 +18,10 @@ afterEach(() => {
     vi.clearAllMocks();
 });
 
-async function mount(dirty = false, change = vi.fn()) {
+async function mount(dirty = false, change = vi.fn(), policy: RecoveryPolicy | undefined = { ...defaultRecoveryPolicy, recipient: 'age1-fixture', allowMaintenance: true }) {
     const host = document.createElement('div'); document.body.appendChild(host);
     const root = createRoot(host); roots.push(root);
-    await act(async () => root.render(<RecoveryBackupPanel policy={{ ...defaultRecoveryPolicy, recipient: 'age1-fixture', allowMaintenance: true }}
+    await act(async () => root.render(<RecoveryBackupPanel policy={policy}
         onChange={change} dirty={dirty} saving={false} onSave={vi.fn()} />));
     return host;
 }
@@ -137,4 +137,17 @@ it('separates ciphertext verification, recovery requirements and structured capt
 it('points out classical recipients', async () => {
     const host = await mount(false);
     expect(host.textContent).toContain('recoveryBackup.classicalRecipient');
+});
+
+it('leaves the draft alone on an unsupported host until protection is turned off', async () => {
+    mocked.status = { supported: false, items: [] };
+    const change = vi.fn();
+    const host = await mount(false, change, { ...defaultRecoveryPolicy });
+    expect(change).not.toHaveBeenCalled();
+    expect(host.textContent).toContain('protectedUpdate.unsupportedPlatformHint');
+    // The backend treats an unset policy as protected, so the switch is on.
+    const protection = [...host.querySelectorAll<HTMLElement>('[role=switch]')].find(item => document.getElementById(item.getAttribute('aria-labelledby') ?? '')?.textContent === 'protectedUpdate.protection')!;
+    expect(protection.getAttribute('aria-checked')).toBe('true');
+    await act(async () => protection.click());
+    expect(change).toHaveBeenCalledExactlyOnceWith({ ...defaultRecoveryPolicy, protectUpdates: false });
 });

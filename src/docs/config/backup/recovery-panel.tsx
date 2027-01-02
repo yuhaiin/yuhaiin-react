@@ -43,7 +43,6 @@ export function RecoveryBackupPanel({ policy, onChange, dirty, saving, onSave }:
     const [verifyPoint, setVerifyPoint] = useState<RecoveryBackup>();
     const [retrievePoint, setRetrievePoint] = useState<RecoveryBackup>();
     const [retrieving, setRetrieving] = useState<string>();
-    const defaultedUpdateProtection = useRef(false);
     const retrieval = useRef<AbortController | undefined>(undefined);
     useEffect(() => () => retrieval.current?.abort(), []);
     const action = useAsyncAction(error => {
@@ -55,19 +54,10 @@ export function RecoveryBackupPanel({ policy, onChange, dirty, saving, onSave }:
         revalidateOnFocus: false,
         onSuccess: current => { if (!current.items.some(active)) setWaiting(false); },
     });
-    const value: RecoveryPolicy = {
-        ...defaultRecoveryPolicy,
-        ...policy,
-        protectUpdates: policy?.protectUpdates ?? (data?.supported !== false),
-    };
+    const value: RecoveryPolicy = { ...defaultRecoveryPolicy, ...policy };
     const points = value.localPoints ?? { enabled: false, keepCount: 3, keepDays: 30 };
     const update = (change: Partial<RecoveryPolicy>) => onChange({ ...value, ...change });
     const disabled = saving || action.pending;
-    useEffect(() => {
-        if (data?.supported !== false || policy?.protectUpdates !== undefined || defaultedUpdateProtection.current) return;
-        defaultedUpdateProtection.current = true;
-        onChange({ ...defaultRecoveryPolicy, ...policy, protectUpdates: false });
-    }, [data?.supported, onChange, policy]);
     const runCreate = () => void action.run(async () => {
         setWaiting(true);
         try {
@@ -125,6 +115,7 @@ export function RecoveryBackupPanel({ policy, onChange, dirty, saving, onSave }:
                     value={String(value.timeoutMinutes)} onChange={input => update({ timeoutMinutes: Number(input) })} />
                 <SwitchCard label={t('recoveryBackup.consent')} description={t('recoveryBackup.maintenanceWarning')}
                     checked={value.allowMaintenance} onCheckedChange={allowMaintenance => update({ allowMaintenance })} />
+                {/* The backend protects updates until this is saved as off, also where it cannot and therefore refuses them. */}
                 <SwitchCard label={t('protectedUpdate.protection')} description={t('protectedUpdate.protectionHint')}
                     checked={value.protectUpdates !== false} onCheckedChange={protectUpdates => update({ protectUpdates })} />
                 {data?.supported === false && <p className="text-sm text-ui-muted">{t('protectedUpdate.unsupportedPlatformHint')}</p>}
