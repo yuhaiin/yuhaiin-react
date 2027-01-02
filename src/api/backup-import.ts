@@ -34,6 +34,17 @@ export function discardRecoveryImport(id: string): Promise<void> {
     return requestJSON('DELETE', `/api/v2/backup/recovery/imports/${encodeURIComponent(id)}`, { confirm: true });
 }
 
-export function activateRecoveryImport(request: Go.recovery.ImportActivateRequest): Promise<RecoveryImport> {
-    return requestJSON('POST', `/api/v2/backup/recovery/imports/${encodeURIComponent(request.id)}/activate`, request, undefined, AbortSignal.timeout(15_000));
+export function activateRecoveryImport(item: RecoveryImport): Promise<RecoveryImport> {
+    const { id, previewId, preview } = item;
+    if (!previewId || !preview) throw new Error('recovery_import_preview');
+    const original = preview.mode === 'original';
+    const request: Go.recovery.ImportActivateRequest = { id, previewId, confirmed: true };
+    // Earlier backends identify the preview by these members instead.
+    const legacy = {
+        confirmPreviewId: previewId, confirmBackupId: preview.manifest.id, confirmSourceInstanceId: preview.manifest.instanceId,
+        confirmTargetInstanceId: preview.targetInstanceId, confirmResultInstanceId: preview.instanceId,
+        confirmMaintenance: true, confirmStartupChanges: true, confirmSourceStopped: original, confirmCredentialRevival: original,
+        confirmIdentityReplacement: preview.targetInstanceId !== preview.instanceId, confirmCloneEnrollment: !original,
+    };
+    return requestJSON('POST', `/api/v2/backup/recovery/imports/${encodeURIComponent(id)}/activate`, { ...request, ...legacy }, undefined, AbortSignal.timeout(15_000));
 }

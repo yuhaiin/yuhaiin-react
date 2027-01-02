@@ -34,8 +34,8 @@ establishSession('synthetic-msw-session', principal, Math.floor(Date.now() / 100
 // ?lang=ja|ko previews translated layouts; English otherwise.
 localStorage.setItem('yuhaiin.webui.language',new URLSearchParams(location.search).get('lang')||'en');
 // Synthetic backup state is confined to the reliability UI preview.
-let backupConfig={instanceName:'preview',interval:0,lastBackupHash:'',s3:{enabled:false,accessKey:'',secretKey:'',bucket:'',region:'',endpointUrl:'',usePathStyle:false,storageClass:''},recovery:{enabled:false,target:'local',recipient:'age1-synthetic-public-recipient',intervalMinutes:1440,timeoutMinutes:30,keepCount:10,keepDays:30,includeHistory:false,allowMaintenance:false}};
-let recoveryItems=[{id:'11111111-1111-4111-8111-111111111111',backupId:'22222222-2222-4222-8222-222222222222',instanceId:'33333333-3333-4333-8333-333333333333',target:'s3',state:'verified',localState:'missing',createdAt:'2026-10-26T10:00:00Z',size:1048576,verification:'s3_ciphertext_readback',uploadAttempts:1,includesHistory:false}];
+let backupConfig={s3:{enabled:false,accessKey:'',secretKey:'',bucket:'',region:'',endpointUrl:'',usePathStyle:false,storageClass:''},recovery:{enabled:false,target:'local',recipient:'age1-synthetic-public-recipient',intervalMinutes:1440,timeoutMinutes:30,keepCount:10,keepDays:30,includeHistory:false,allowMaintenance:false}};
+let recoveryItems=[{id:'11111111-1111-4111-8111-111111111111',backupId:'22222222-2222-4222-8222-222222222222',instanceId:'33333333-3333-4333-8333-333333333333',target:'s3',state:'verified',localState:'missing',createdAt:'2026-10-26T10:00:00Z',size:1048576,includesHistory:false}];
 let recoveryStartedAt=0;
 let recoveryImports=[];
 let recoveryRestoreResult={backupId:'22222222-2222-4222-8222-222222222222',transactionId:'44444444-4444-4444-8444-444444444444',instanceId:'33333333-3333-4333-8333-333333333333',recoveryPoint:'.recovery-point-44444444-4444-4444-8444-444444444444',state:'rolled_back',adoptStartup:true,runtime:{managementAuth:true,managementTLS:'files',workingDirectory:'/synthetic-deployment'}};
@@ -324,13 +324,13 @@ const worker=setupWorker(
     else if(scenario==='reliability' && op==='backup.recovery.create'){
       if(!p.confirmMaintenance)return errorResponse('Maintenance confirmation required',400);
       recoveryStartedAt=Date.now();
-      result={id:crypto.randomUUID(),backupId:crypto.randomUUID(),instanceId:'33333333-3333-4333-8333-333333333333',target:'local',state:'queued',createdAt:new Date().toISOString(),size:1048576,verification:'ciphertext_sha256',uploadAttempts:0,includesHistory:false};
+      result={id:crypto.randomUUID(),backupId:crypto.randomUUID(),instanceId:'33333333-3333-4333-8333-333333333333',target:'local',state:'queued',createdAt:new Date().toISOString(),size:1048576,includesHistory:false};
       recoveryItems.unshift(result);
     }
     else if(scenario==='reliability' && op==='backup.recovery.retrieve'){
       if(!p.confirmDownload || !p.confirmReplace)return errorResponse('Retrieval consent required',400);
       const item=recoveryItems.find(item=>item.id===p.id);
-      item.localState='present';item.retrieval='verified';item.retrievedAt=new Date().toISOString();result=item;
+      item.localState='present';item.retrieval='verified';result=item;
     }
     else if(scenario==='reliability' && op==='backup.recovery.verify'){
       if(!p.identity)return errorResponse('A private fixture identity is required',400);
@@ -352,7 +352,7 @@ const worker=setupWorker(
     }
     else if(scenario==='reliability' && op==='backup.recovery.import.activate'){
       const item=recoveryImports.find(item=>item.id===p.id);
-      if(!item || p.confirmPreviewId!==item.previewId || p.confirmBackupId!==item.preview.manifest.id || p.confirmSourceInstanceId!==item.preview.manifest.instanceId || p.confirmTargetInstanceId!==item.preview.targetInstanceId || p.confirmResultInstanceId!==item.preview.instanceId || !p.confirmMaintenance || !p.confirmStartupChanges || !p.confirmSourceStopped || !p.confirmCredentialRevival) return errorResponse('Exact-preview restore consent required',400);
+      if(!item || p.previewId!==item.previewId || !p.confirmed) return errorResponse('Exact-preview restore consent required',400);
       item.state='activating';result=structuredClone(item);
       // UI admission must still display pending until it explicitly reads the
       // authoritative result. This fixture never stops or restores any service.
@@ -517,7 +517,7 @@ const worker=setupWorker(
     else if(op==='tools.diagnostics')result={schemaVersion:1,host:p.host,platform:'linux',version:'preview',startedAt:new Date().toISOString(),durationMs:12,ipv6Enabled:true,checks:[],findings:[],tcpStacks:p.tcpOnly?[{scope:'inbound',inboundId:'tun',mtu:1492,statistics:{connections:36,memoryBytes:0,packetsIn:1090,packetsOut:1545,drops:3,retransmissions:2,rstSent:1,rstReceived:2,invalidInputDrops:3,rateLimitedDrops:0,outputAqmDrops:0,outputRejected:0,outputOverloadDrops:0,outputQueuedPackets:0,outputQueuedBytes:0},flows:Array.from({length:32},(_,i)=>({state:i%9===8?'CLOSE_WAIT':'ESTABLISHED',local:i%2?`[2001:2:0:1::${i}]:443`:`198.18.0.${i}:443`,remote:i%2?`[fde1:c1a7:488f:ffff::1]:${52900+i}`:`172.27.244.1:${52900+i}`,cwndBytes:15000+i*900,bytesInFlight:i%5?0:2900,srttMs:0.1+i%3/10,rtoMs:1000,pacingBytesPerSecond:150e6+i*7e6,lostBytes:i===3?1452:0,retransmissions:i===3?2:0,duplicateAcks:0,pathMss:i%2?1432:1452,retries:0,recovering:false,bbrMode:'STARTUP'}))}]:undefined,report:`Synthetic diagnostics for ${p.host}`};
     else if(op==='update.check')result={recovery:scenario==='reliability'?{enabled:true,supported:true,ready:protectedUpdateReady,reason:protectedUpdateReady?'ready':'configure_encrypted_backup'}:undefined,compatibility:{state:scenario==='reliability'?'migration_required':'compatible',reason:'synthetic-schema',currentConfiguration:23,targetConfiguration:scenario==='reliability'?24:23,currentManagement:5,targetManagement:5,databaseRecoveryRequired:scenario==='reliability'},channel:p.channel,supported:true,currentVersion:'v1.0.0',targetVersion:'v2.0.0',targetTag:'v2.0.0',prerelease:false,releaseUrl:'',releaseNotes:'Synthetic update',publishedAt:'',assetName:'preview',assetUrl:'',assetSha256:reviewedUpdateDigest,updateAvailable:true,reason:''};
     else if(op==='update.history')result={items:scenario==='reliability'?[{id:'synthetic-old-build',version:'legacy-no-schema-catalog',savedAt:'2026-10-27T00:00:00Z',size:1024,compatibility:{state:'unknown',reason:'history_manifest_unavailable',currentConfiguration:0,currentManagement:0,targetConfiguration:0,targetManagement:0,databaseRecoveryRequired:false}}]:[]};
-    else if(op==='update.apply'){if(scenario==='reliability'&&(!p.confirmMaintenance||!p.confirmManualRecovery||p.expectedSha256!==reviewedUpdateDigest))return HttpResponse.json({error:{code:'consent_required',message:'Synthetic admission refused'}},{status:400});updateOperationId=p.operationId||'';updateStartedAt=Date.now();if(scenario==='update')sessionStorage.setItem('preview:updateStartedAt',String(updateStartedAt));}
+    else if(op==='update.apply'){if(scenario==='reliability'&&p.expectedSha256!==reviewedUpdateDigest)return HttpResponse.json({error:{code:'consent_required',message:'Synthetic admission refused'}},{status:400});updateOperationId=p.operationId||'';updateStartedAt=Date.now();if(scenario==='update')sessionStorage.setItem('preview:updateStartedAt',String(updateStartedAt));}
     else if(op==='update.status'){
       const elapsed=updateStartedAt?Date.now()-updateStartedAt:0;
       if(updateStartedAt&&elapsed>=3000&&elapsed<4500)return HttpResponse.error();

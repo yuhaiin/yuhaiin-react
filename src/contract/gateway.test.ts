@@ -6,4 +6,5 @@ it('retains the imported Gateway safety guard through the workspace editor', () 
   const workspace = groupWorkspace({ revision: 1, gateways: [gateway], rules: [], upstreams: [], interceptions: [], filterLists: [] });
   expect(workspace.gateways[0].rejectWhenDisabled).toBe(true);
   expect(flattenWorkspace(workspace).gateways[0]).toMatchObject({ id: 'g', enabled: false, rejectWhenDisabled: true });
+  expect(workspace.gateways[0]).not.toHaveProperty('revision');
 });

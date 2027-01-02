@@ -129,13 +129,6 @@ try {
   await send('Page.navigate',{url:`${base}/?scenario=reliability&backup=${width}#/docs/config/backup`});
   await wait(`document.body?.innerText.includes('Full disaster recovery')`);
   await waitForPreview(send,'fieldset');
-  await wait(`document.body?.innerText.includes('probe or speed-test URLs with user credentials')`);
-  assert(await evaluate(`document.body.innerText.includes('Use encrypted full recovery backups for private URLs')&&document.body.innerText.includes('server that supports the Gateway import guard')`));
-  await evaluate(`[...document.querySelectorAll('p')].find(e=>e.textContent.includes('probe or speed-test URLs')).scrollIntoView({block:'center'})`);
-  await waitForPreview(send,'fieldset');
-  const privacyHintOverflow=await evaluate(`(()=>{const e=[...document.querySelectorAll('p')].find(e=>e.textContent.includes('probe or speed-test URLs'));const r=e.getBoundingClientRect();return Math.max(-r.left,r.right-innerWidth,e.scrollWidth-e.clientWidth);})()`);
-  assert(privacyHintOverflow<=1,`${width}px configuration privacy hint overflow: ${privacyHintOverflow}`);
-  await shot(`${width}-configuration-backup-privacy`);
   await wait(`[...document.querySelectorAll('[role="switch"]')].some(e=>document.getElementById(e.getAttribute('aria-labelledby'))?.textContent==='Allow maintenance for full backups')`);
   await evaluate(`[...document.querySelectorAll('[role="switch"]')].find(e=>document.getElementById(e.getAttribute('aria-labelledby'))?.textContent==='Allow maintenance for full backups').dataset.recoveryConsent=''`);
   const consent='[data-recovery-consent]';
@@ -216,16 +209,6 @@ try {
   await clickText('Authenticate and preview','button');
   await wait(`[...document.querySelectorAll('button')].some(e=>e.textContent.trim()==='Review and restore')`);
   await clickText('Review and restore','button');
-  await wait(`Boolean(document.querySelector('#recovery-confirm-target'))`);
-  assert(await evaluate(`[...document.querySelectorAll('[role="dialog"] button')].find(e=>e.textContent.trim()==='Stop service and restore').disabled`));
-  await evaluate(`document.querySelector('#recovery-confirm-target').focus()`);
-  await send('Input.insertText',{text:'33333333-3333-4333-8333-333333333333'});
-  const switches=await evaluate(`(()=>{const values=[...document.querySelectorAll('[role="dialog"] [role="switch"]')];values.forEach((e,i)=>e.dataset.restoreConsent=String(i));return values.length;})()`);
-  assert.equal(switches,4);
-  for(let index=0;index<switches;index++){
-    const point=await evaluate(`(()=>{const e=document.querySelector('[data-restore-consent="${index}"]');e.scrollIntoView({block:'center'});const r=e.getBoundingClientRect();return{x:r.x+r.width/2,y:r.y+r.height/2};})()`);
-    await send('Input.dispatchMouseEvent',{type:'mousePressed',button:'left',clickCount:1,...point});await send('Input.dispatchMouseEvent',{type:'mouseReleased',button:'left',clickCount:1,...point});
-  }
   await wait(`[...document.querySelectorAll('[role="dialog"] button')].some(e=>e.textContent.trim()==='Stop service and restore'&&!e.disabled)`);
   const activationOverflow=await evaluate(`(()=>{const e=document.querySelector('[role="dialog"]');return e.scrollWidth-e.clientWidth;})()`);
   assert(activationOverflow<=1,`${width}px restore confirmation overflow: ${activationOverflow}`);
@@ -256,11 +239,7 @@ try {
   await wait(`document.body?.innerText.includes('An encrypted full recovery point will be completed')`);
   await clickText('Update to v2.0.0','button');
   await waitForPreview(send,'[role="dialog"]');
-  assert(await evaluate(`[...document.querySelectorAll('[role="dialog"] button')].find(e=>e.textContent==='Start confirmed maintenance')?.disabled`));
-  for(const label of ['I accept the interruption of active connections during service maintenance.', 'I have the external recovery private key and offline host access. I understand that recovery may require the matching old binary and database backup, and can restore older credential validity.']) {
-   await clickText(label,'[role="dialog"] label');
-  }
-  await wait(`[...document.querySelectorAll('[role="dialog"] [role="switch"]')].length===2&&[...document.querySelectorAll('[role="dialog"] [role="switch"]')].every(e=>e.getAttribute('aria-checked')==='true')`);
+  await wait(`document.querySelector('[role="dialog"]')?.textContent.includes('I accept the interruption of active connections during service maintenance.')`);
   const protectedOverflow=await evaluate(`(()=>{const e=document.querySelector('[role="dialog"]');return e.scrollWidth-e.clientWidth;})()`);
   assert(protectedOverflow<=1,`${width}px protected update confirmation overflow: ${protectedOverflow}`);
   await shot(`${width}-protected-update-consent`);
@@ -270,7 +249,7 @@ try {
   await wait(`document.querySelector('[data-update-phase="complete"]')!==null`);
   await evaluate(`document.querySelector('[data-testid="update-operation"]').scrollIntoView({block:'center'})`);
   await shot(`${width}-protected-update-completed`);
-  checks.push({width,configurationPrivacyHintShown:true,configurationPrivacyHintOverflow:privacyHintOverflow,preferredPolicyRoundTrip:true,updateSchemaMigrationBlocked:true,protectedMigrationConfirmed:true,protectedStartupReceipt:true,protectedConfirmationOverflow:protectedOverflow,legacyBinaryRollbackBlocked:true,updateCompatibilityOverflow:updateOverflow,horizontalOverflow:overflow,savedCircuitToggle:true,halfOpenEvidence:true,passiveWindowSeparated:true,activeNodeMeasurements:true,nativeStateMeaning:true,nativeHorizontalOverflow:nativeOverflow,s3RetrievalConfirmed:true,retrievalDialogOverflow:retrievalOverflow,backupMaintenanceConfirmed:true,backupHorizontalOverflow:backupOverflow,verificationDialogOverflow:verifyOverflow,restorePreview:true,privateInputCleared:true,restorePreviewOverflow:importOverflow,restoreRollbackResult:true,restoreResultOverflow:resultOverflow,restoreActivationConfirmed:true,restoreAdmissionDistinctFromCommit:true,restoreConfirmationOverflow:activationOverflow});
+  checks.push({width,preferredPolicyRoundTrip:true,updateSchemaMigrationBlocked:true,protectedMigrationConfirmed:true,protectedStartupReceipt:true,protectedConfirmationOverflow:protectedOverflow,legacyBinaryRollbackBlocked:true,updateCompatibilityOverflow:updateOverflow,horizontalOverflow:overflow,savedCircuitToggle:true,halfOpenEvidence:true,passiveWindowSeparated:true,activeNodeMeasurements:true,nativeStateMeaning:true,nativeHorizontalOverflow:nativeOverflow,s3RetrievalConfirmed:true,retrievalDialogOverflow:retrievalOverflow,backupMaintenanceConfirmed:true,backupHorizontalOverflow:backupOverflow,verificationDialogOverflow:verifyOverflow,restorePreview:true,privateInputCleared:true,restorePreviewOverflow:importOverflow,restoreRollbackResult:true,restoreResultOverflow:resultOverflow,restoreActivationConfirmed:true,restoreAdmissionDistinctFromCommit:true,restoreConfirmationOverflow:activationOverflow});
   await send('Page.removeScriptToEvaluateOnNewDocument',{identifier:init.identifier});
  }
  await writeFile(`${output}/checks.json`,JSON.stringify({source:'synthetic MSW visual/interaction data; backend behavior tested separately',checks},null,2));

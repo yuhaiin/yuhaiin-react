@@ -35,11 +35,6 @@ export function createDefaultSettings(value?: Partial<Settings>): Settings {
       udpRingbufferSize: value?.advanced?.udpRingbufferSize ?? 250,
       happyEyeballsSemaphore: value?.advanced?.happyEyeballsSemaphore ?? 250,
     },
-    backup: {
-      instanceName: value?.backup?.instanceName ?? "",
-      interval: value?.backup?.interval ?? 0,
-      lastBackupHash: value?.backup?.lastBackupHash ?? "",
-    },
   };
 }
 

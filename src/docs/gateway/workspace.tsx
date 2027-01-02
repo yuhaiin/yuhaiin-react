@@ -117,7 +117,7 @@ function AddNavigationItemButton({ label, disabled = false, onClick }: {
 }
 
 const newFilter = (gatewayId: string): FilterList => ({
-  id: createID(), name: "", revision: 0, enabled: true,
+  id: createID(), name: "", enabled: true,
   gatewayId, text: "||example.com/ads/*",
 });
 

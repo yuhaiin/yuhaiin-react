@@ -122,8 +122,6 @@
   "routeRules": "Route Rules",
   "rules": "Rules",
   "definedLists": "Defined Lists",
-  "backupInstance": "Backup Instance",
-  "identificationAndTiming": "Identification and timing",
   "activeNodes": "Active Nodes",
   "liveOutboundConnectionInstances": "Live outbound connection instances",
   "liveLogcat": "Live Logcat",
@@ -215,12 +213,9 @@
   "mode": "Mode",
   "resolveStrategy": "Resolve Strategy",
   "ruleEntries": "Rule Entries",
-  "instanceName": "Instance Name",
-  "uniqueIdentifierForThisNode": "Unique identifier for this node",
   "backupIntervalSeconds": "Backup Interval (Seconds)",
-  "lastBackupHash": "Last Backup Hash",
   "s3BackupEnabled": "S3 Backup Enabled",
-  "enableAutomaticS3Sync": "Enable automatic S3 sync",
+  "enableAutomaticS3Sync": "Allow full backups to use this bucket",
   "usePathStyle": "Use Path Style",
   "compatibilityForMinioS3Clones": "Compatibility for MinIO/S3 clones",
   "endpointUrl": "Endpoint URL",
@@ -230,10 +225,7 @@
   "secretKey": "Secret Key",
   "enterAccessKey": "Enter Access Key",
   "enterSecretKey": "Enter Secret Key",
-  "triggerImmediateBackup": "Trigger immediate backup",
-  "restoreFromCloud": "Restore from cloud",
   "saveConfigurationChanges": "Save configuration changes",
-  "restoreBackup": "Restore Backup",
   "thirdPartyCreditsAndLegalInfo": "Third-party credits and legal info",
   "closeThisNodeConnection": "Close this node connection",
   "subscriptionUrl": "Subscription URL",
@@ -309,8 +301,6 @@
   "connectionDetails": "Connection Details",
   "deletePeer": "Delete Peer",
   "areYouSureToDelete": "Are you sure to delete",
-  "areYouSureYouWantToRestoreThisWill": "Are you sure you want to restore? This will",
-  "overwriteAllCurrentConfigurations": "overwrite all current configurations",
   "areYouSureYouWantTo": "Are you sure you want to",
   "terminate": "terminate",
   "thisActiveNodeConnection": "this active node connection?",
@@ -365,9 +355,6 @@
   "published": "Published:",
   "copy": "©",
   "yuhaiinProjectDistributedUnderMitLicense": "yuhaiin project. Distributed under MIT License.",
-  "backupNow": "Backup Now",
-  "restoreNow": "Restore Now",
-  "backupsIncludeAllListsRulesAndNodeConfigurations": "Backups include all lists, rules, and node configurations.",
   "licenseSource": "License Source",
   "core": "Core",
   "android": "Android",
@@ -803,8 +790,6 @@
       "failed": "Last archive authentication check failed; check the key and archive",
       "cancelled": "Archive verification cancelled"
     },
-    "legacyTitle": "Legacy S3 configuration snapshot",
-    "legacyHint": "Updated servers remove recognized credentials and disable affected nodes, listeners and Gateways in new snapshots. Unused historical configuration copies are omitted; current nodes, Sets and Selector settings remain included. Restore only to a server that supports the Gateway import guard; older versions may bypass disabled Gateway policies. Recreate subscription links and review affected policies and publish paths, passwords and targets. Snapshots are unencrypted and opaque URLs or custom data may still contain secrets. Older objects can retain private keys.",
     "retrieve": "Retrieve / repair local copy",
     "retrieveWarning": "Download {{size}} MiB from the recorded S3 object. Replace this backup’s local copy only after its size and SHA-256 match. This does not restore the deployment or authenticate the decrypted contents.",
     "retrieving": "Retrieving an encrypted S3 archive…",
@@ -829,7 +814,6 @@
     "localPointsWarning": "Disabled by default. Latest committed copies, the current recovery transaction, last restore result, configured file dependencies and known open SQLite copies are protected. At most 32 copies are removed per startup; interrupted cleanup resumes when enabled. Protected copies can exceed the retention count or age.",
     "localPointsCount": "Local rollback copies to retain",
     "localPointsDays": "Local rollback-copy retention (days)",
-    "privateURLHint": "Updated servers refuse unencrypted configuration backups containing route, registry, GeoIP, DNS, S3 endpoint, probe or speed-test URLs with user credentials, a query or a fragment. Use encrypted full recovery backups for private URLs; source paths can also contain secrets.",
     "requirements": {
       "identity_not_initialized": "This protocol identity did not exist at capture time. Enrollment may be needed after restoration.",
       "missing_dependency": "A configured file was absent. The reference is isolated and the affected resource is disabled on restoration; provide the file and review before enabling.",
@@ -867,7 +851,6 @@
       "unknown": "Capture failed. Inspect the maintenance service log and confirm service status before retrying."
     }
   },
-  "backupIntervalMinutes": "Configuration snapshot interval (minutes)",
   "recoveryImport": {
     "title": "Restore from a full backup",
     "description": "Upload and authenticate a full backup, review its plan, then explicitly authorize a maintenance restore.",
@@ -938,7 +921,6 @@
     "listener": "Restored management listener",
     "hostListener": "Current service listener",
     "tls": "Restored TLS mode",
-    "typeTarget": "Type the complete current target instance ID shown above.",
     "maintenance": "I authorize stopping the service and replacing its data.",
     "startup": "I accept the restored authentication, HTTPS and listener settings. My session, certificate or address may change.",
     "sourceStopped": "The source instance is stopped, or this maintenance will stop that same instance.",
@@ -950,7 +932,8 @@
     "error": "Restore admission failed.",
     "failed": "The restore did not complete. Review the latest restore result, then authenticate a new preview before retrying.",
     "cleanupFailed": "Private staging cleanup failed. Review the restore result, repair storage access and discard this staged import before uploading again.",
-    "managedCertificate": "Managed HTTPS certificate ID"
+    "managedCertificate": "Managed HTTPS certificate ID",
+    "consent": "By continuing you confirm each of these:"
   },
   "updateSafety": {
     "configuration": "Configuration schema",
@@ -1015,7 +998,8 @@
     "manualRollback": "If startup fails, keep the service stopped and restore the matching backup and old executable together. Replacing only the executable does not revert the databases.",
     "manualGuide": "Offline upgrade instructions",
     "downloadTarget": "Download the selected platform file",
-    "releaseFiles": "Release files and checksums"
+    "releaseFiles": "Release files and checksums",
+    "consent": "By continuing you confirm each of these:"
   },
   "sstpRootlessHelp": "Rootless SSTP over TLS and PPP. Uses the built-in userspace TCP/IP stack; no system TUN or host routes are required. Use a TCP-only listener and terminate TLS here.",
   "sstpServerAddress": "Server IPv4 address",
@@ -1599,5 +1583,7 @@
   "certificateExpired": "Expired",
   "certificateNotYetValid": "Not valid yet",
   "certificateUnreadable": "Unreadable certificate",
-  "certificateInvalid": "Enter a valid certificate in PEM format."
+  "certificateInvalid": "Enter a valid certificate in PEM format.",
+  "s3Storage": "S3 storage",
+  "s3StorageHint": "Encrypted full backups can be uploaded to this bucket. Select S3 as their target below."
 }

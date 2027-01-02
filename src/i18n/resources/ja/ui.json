@@ -122,8 +122,6 @@
   "routeRules": "ルートルール",
   "rules": "ルール",
   "definedLists": "定義済みリスト",
-  "backupInstance": "バックアップインスタンス",
-  "identificationAndTiming": "識別とタイミング",
   "activeNodes": "アクティブノード",
   "liveOutboundConnectionInstances": "稼働中のアウトバウンド接続インスタンス",
   "liveLogcat": "ライブ Logcat",
@@ -215,12 +213,9 @@
   "mode": "モード",
   "resolveStrategy": "解決戦略",
   "ruleEntries": "ルールエントリ",
-  "instanceName": "インスタンス名",
-  "uniqueIdentifierForThisNode": "このノードの一意の識別子",
   "backupIntervalSeconds": "バックアップ間隔 (秒)",
-  "lastBackupHash": "最終バックアップハッシュ",
   "s3BackupEnabled": "S3 バックアップを有効化",
-  "enableAutomaticS3Sync": "S3 自動同期を有効化",
+  "enableAutomaticS3Sync": "完全バックアップでこのバケットを使用します",
   "usePathStyle": "パススタイルを使用",
   "compatibilityForMinioS3Clones": "MinIO/S3 互換ストレージ用",
   "endpointUrl": "エンドポイント URL",
@@ -230,10 +225,7 @@
   "secretKey": "シークレットキー",
   "enterAccessKey": "アクセスキーを入力",
   "enterSecretKey": "シークレットキーを入力",
-  "triggerImmediateBackup": "今すぐバックアップ",
-  "restoreFromCloud": "クラウドから復元",
   "saveConfigurationChanges": "設定変更を保存",
-  "restoreBackup": "バックアップを復元",
   "thirdPartyCreditsAndLegalInfo": "サードパーティのクレジットと法的情報",
   "closeThisNodeConnection": "このノード接続を閉じる",
   "subscriptionUrl": "購読 URL",
@@ -309,8 +301,6 @@
   "connectionDetails": "接続の詳細",
   "deletePeer": "ピアを削除",
   "areYouSureToDelete": "削除してもよろしいですか",
-  "areYouSureYouWantToRestoreThisWill": "復元してもよろしいですか？これにより",
-  "overwriteAllCurrentConfigurations": "現在のすべての設定が上書きされます",
   "areYouSureYouWantTo": "実行してもよろしいですか:",
   "terminate": "終了",
   "thisActiveNodeConnection": "このアクティブなノード接続",
@@ -365,9 +355,6 @@
   "published": "公開日:",
   "copy": "©",
   "yuhaiinProjectDistributedUnderMitLicense": "yuhaiin プロジェクト。MIT ライセンスで配布されています。",
-  "backupNow": "今すぐバックアップ",
-  "restoreNow": "今すぐ復元",
-  "backupsIncludeAllListsRulesAndNodeConfigurations": "バックアップにはすべてのリスト、ルール、ノード設定が含まれます。",
   "licenseSource": "ライセンスの出典",
   "core": "コア",
   "android": "Android",
@@ -803,8 +790,6 @@
       "failed": "前回のアーカイブ認証に失敗しました。鍵とアーカイブを確認してください",
       "cancelled": "アーカイブ検証をキャンセルしました"
     },
-    "legacyTitle": "従来のS3設定スナップショット",
-    "legacyHint": "更新済みサーバーでは、新しいスナップショットから既知の認証情報を除外し、対象のノード、リスナー、Gateway を無効にします。使用されていない旧形式の設定コピーは除外され、現在のノード、Set、Selector の設定は保持されます。Gateway のインポート保護に対応したサーバーにのみ復元してください。古いバージョンでは無効な Gateway のポリシーが迂回される場合があります。復元後はサブスクリプションリンクを再作成し、対象のポリシーと公開用のパス、パスワード、対象を確認・再設定してください。スナップショットは暗号化されず、URL のパスや独自データに秘密情報が残る場合があります。古いオブジェクトには秘密鍵が残る場合があります。",
     "retrieve": "ローカルコピーを取得・修復",
     "retrieveWarning": "記録された S3 オブジェクトから {{size}} MiB を取得します。サイズと SHA-256 が一致した場合のみ、このバックアップのローカルコピーを置き換えます。デプロイの復元や復号内容の認証は行いません。",
     "retrieving": "暗号化された S3 アーカイブを取得中…",
@@ -829,7 +814,6 @@
     "localPointsWarning": "初期設定は無効です。最新の確定コピー、処理中の復元、直近の復元結果、設定から参照するファイル、使用中と判明した SQLite コピーを保護します。起動ごとの削除は最大32件で、有効時に中断処理を再開します。保護対象は設定した件数・日数を超えて保持します。",
     "localPointsCount": "保持するローカルコピー数",
     "localPointsDays": "ローカルコピーの保持日数",
-    "privateURLHint": "更新済みサーバーでは、暗号化されない設定バックアップでユーザー情報、クエリ、フラグメントを含むルート、レジストリ、GeoIP、DNS、S3 エンドポイント、プローブ、速度測定の URL を拒否します。非公開 URL には暗号化した完全復旧バックアップを使用してください。URL のパスにも秘密情報が含まれる場合があります。",
     "requirements": {
       "identity_not_initialized": "作成時点ではプロトコルの ID が未初期化でした。復元後に再登録が必要な場合があります。",
       "missing_dependency": "設定されたファイルが存在しませんでした。復元時に参照を隔離し、関連リソースを無効にします。ファイルを用意し、設定を確認してから有効にしてください。",
@@ -867,7 +851,6 @@
       "unknown": "作成に失敗しました。保守ログとサービス状態を確認してください。"
     }
   },
-  "backupIntervalMinutes": "設定スナップショット間隔（分）",
   "recoveryImport": {
     "title": "完全バックアップから復元",
     "description": "完全バックアップをアップロードして認証し、計画を確認してからメンテナンス復元を明示的に許可します。",
@@ -938,7 +921,6 @@
     "listener": "復元後の管理リスナー",
     "hostListener": "現在のサービスのリスナー",
     "tls": "復元後の TLS モード",
-    "typeTarget": "上に表示された現在の復元先インスタンス ID 全体を入力してください。",
     "maintenance": "サービスの停止とデータの置き換えを許可します。",
     "startup": "復元後の認証、HTTPS、リスナー設定に同意します。セッション、証明書、アドレスが変わる場合があります。",
     "sourceStopped": "元のインスタンスは停止済み、またはこのメンテナンスで同じインスタンスを停止します。",
@@ -950,7 +932,8 @@
     "error": "復元の受付に失敗しました。",
     "failed": "復元は完了しませんでした。最新の復元結果を確認し、新しいプレビューを認証してから再試行してください。",
     "cleanupFailed": "非公開ステージングの削除に失敗しました。復元結果を確認し、ストレージへのアクセスを修復してこのインポートを破棄してから、再アップロードしてください。",
-    "managedCertificate": "管理 HTTPS 証明書 ID"
+    "managedCertificate": "管理 HTTPS 証明書 ID",
+    "consent": "続行すると、次のすべてに同意したことになります:"
   },
   "updateSafety": {
     "configuration": "設定スキーマ",
@@ -1015,7 +998,8 @@
     "manualRollback": "起動に失敗した場合はサービスを停止したまま、対応するバックアップと旧実行ファイルを一緒に復元してください。実行ファイルだけを戻してもデータベースは元に戻りません。",
     "manualGuide": "オフライン更新手順",
     "downloadTarget": "選択したプラットフォームのファイルをダウンロード",
-    "releaseFiles": "リリースファイルとチェックサム"
+    "releaseFiles": "リリースファイルとチェックサム",
+    "consent": "続行すると、次のすべてに同意したことになります:"
   },
   "sstpRootlessHelp": "TLS と PPP による Rootless SSTP。内蔵のユーザー空間 TCP/IP スタックを使用するため、システム TUN やホストルートは不要です。TCP 専用で待ち受け、TLS はここで終端してください。",
   "sstpServerAddress": "サーバー IPv4 アドレス",
@@ -1599,5 +1583,7 @@
   "certificateExpired": "期限切れ",
   "certificateNotYetValid": "有効期間前",
   "certificateUnreadable": "読み取れない証明書",
-  "certificateInvalid": "有効な PEM 形式の証明書を入力してください。"
+  "certificateInvalid": "有効な PEM 形式の証明書を入力してください。",
+  "s3Storage": "S3 ストレージ",
+  "s3StorageHint": "暗号化した完全バックアップをこのバケットにアップロードできます。保存先は下の設定で S3 を選択します。"
 }

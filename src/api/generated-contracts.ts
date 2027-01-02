@@ -37,10 +37,7 @@ export namespace Go {
   }
   export namespace backup {
     export interface Option {
-      instanceName: string;
       s3: S3;
-      interval: number;
-      lastBackupHash: string;
       recovery?: Go.recovery.Policy;
     }
     export interface S3 {
@@ -52,17 +49,6 @@ export namespace Go {
       endpointUrl: string;
       usePathStyle: boolean;
       storageClass: string;
-    }
-    export interface RestoreOption {
-      all: boolean;
-      rules: boolean;
-      lists: boolean;
-      nodes: boolean;
-      tags: boolean;
-      dns: boolean;
-      inbounds: boolean;
-      subscribes: boolean;
-      source: string;
     }
   }
   export namespace certificate {
@@ -514,12 +500,9 @@ export namespace Go {
   }
   export namespace gateway {
     export interface Config {
+      version: number;
       revision: number;
       gateways: Gateway[];
-      rules: Rule[];
-      upstreams: Upstream[];
-      interceptions: Interception[];
-      filterLists: FilterList[];
     }
     export interface Gateway {
       id: string;
@@ -527,24 +510,28 @@ export namespace Go {
       enabled: boolean;
       rejectWhenDisabled?: boolean;
       debug: boolean;
-      revision: number;
+      listener?: Listener;
+      policies: Rule[];
+      backendPools: Upstream[];
+      interception?: Interception;
+      filters: FilterList[];
+      fallback: Action;
+      maxBodyBytes: number;
+    }
+    export interface Listener {
       listen: string;
       allowedSources: string[];
       tlsMode: string;
-      certificateFile: string;
-      keyFile: string;
+      certificateFile?: string;
+      keyFile?: string;
       managedCertificateIds?: string[];
       acmeHttp01?: boolean;
-      ruleIds: string[];
-      default: Action;
-      maxBodyBytes: number;
     }
     export interface Rule {
       id: string;
       name: string;
       enabled: boolean;
       priority: number;
-      revision: number;
       match: Condition;
       action: Action;
     }
@@ -579,7 +566,6 @@ export namespace Go {
     export interface Upstream {
       id: string;
       name: string;
-      revision: number;
       backends: Backend[];
       balance: string;
       outbound: Go.route.Target;
@@ -604,7 +590,6 @@ export namespace Go {
       weight: number;
     }
     export interface Interception {
-      gatewayId: string;
       mode: string;
       domains: string[];
       excludeDomains: string[];
@@ -617,8 +602,6 @@ export namespace Go {
       id: string;
       name: string;
       enabled: boolean;
-      gatewayId: string;
-      revision: number;
       url?: string;
       text: string;
       updatedAt?: string;
@@ -745,44 +728,6 @@ export namespace Go {
       durationNs: number[];
       bytesIn: number[];
       bytesOut: number[];
-    }
-    export interface Workspace {
-      version: number;
-      revision: number;
-      gateways: WorkspaceGateway[];
-    }
-    export interface WorkspaceGateway {
-      id: string;
-      name: string;
-      enabled: boolean;
-      rejectWhenDisabled?: boolean;
-      debug: boolean;
-      revision: number;
-      listener?: ListenerSource;
-      policies: Rule[];
-      backendPools: Upstream[];
-      interception?: InterceptionSettings;
-      filters: FilterList[];
-      fallback: Action;
-      maxBodyBytes: number;
-    }
-    export interface ListenerSource {
-      listen: string;
-      allowedSources: string[];
-      tlsMode: string;
-      certificateFile?: string;
-      keyFile?: string;
-      managedCertificateIds?: string[];
-      acmeHttp01?: boolean;
-    }
-    export interface InterceptionSettings {
-      mode: string;
-      domains: string[];
-      excludeDomains: string[];
-      ports: number[];
-      sources: string[];
-      processes: string[];
-      unknownTls: string;
     }
   }
   export namespace inbound {
@@ -2066,17 +2011,8 @@ export namespace Go {
     }
     export interface ImportActivateRequest {
       id: string;
-      confirmPreviewId: string;
-      confirmBackupId: string;
-      confirmSourceInstanceId: string;
-      confirmTargetInstanceId: string;
-      confirmResultInstanceId: string;
-      confirmMaintenance: boolean;
-      confirmStartupChanges: boolean;
-      confirmSourceStopped: boolean;
-      confirmCredentialRevival: boolean;
-      confirmIdentityReplacement: boolean;
-      confirmCloneEnrollment: boolean;
+      previewId: string;
+      confirmed: boolean;
     }
     export interface ImportPreviewRequest {
       id: string;
@@ -2115,24 +2051,19 @@ export namespace Go {
       completedAt?: string;
       target: string;
       state: string;
-      size: number;
-      sha256?: string;
-      objectKey?: string;
-      verification?: string;
       errorCode?: string;
       failureStage?: string;
       failureCode?: string;
+      size: number;
+      sha256?: string;
+      objectKey?: string;
+      includesHistory: boolean;
       warnings?: string[];
       requirementCount?: number;
-      includesHistory: boolean;
-      uploadAttempts: number;
-      archiveCheck?: string;
-      archiveCheckedAt?: string;
-      localState?: string;
-      retrieval?: string;
-      retrievalErrorCode?: string;
-      retrievedAt?: string;
       updatePoint?: boolean;
+      archiveCheck?: string;
+      retrieval?: string;
+      localState?: string;
     }
     export interface RetrieveRequest {
       id: string;
@@ -2723,7 +2654,6 @@ export namespace Go {
       systemProxy: SystemProxy;
       logcat: Logcat;
       advanced: AdvancedConfig;
-      backup: BackupReference;
       trustedOrigins: string[];
       wrap: WrapSettings;
     }
@@ -2751,11 +2681,6 @@ export namespace Go {
       relayBufferSize: number;
       udpRingbufferSize: number;
       happyEyeballsSemaphore: number;
-    }
-    export interface BackupReference {
-      instanceName: string;
-      interval: number;
-      lastBackupHash: string;
     }
     export interface Info {
       version: string;
@@ -3451,17 +3376,12 @@ export namespace Go {
     }
     export interface CheckRequest {
       channel: string;
-      includePrerelease: boolean;
     }
     export interface ApplyRequest {
       operationId?: string;
       channel: string;
       targetTag: string;
-      includePrerelease: boolean;
       expectedSha256?: string;
-      confirmMaintenance: boolean;
-      confirmManualRecovery: boolean;
-      confirmNoRecoveryPoint: boolean;
     }
     export interface Status {
       running: boolean;
@@ -3487,9 +3407,6 @@ export namespace Go {
     export interface RollbackRequest {
       operationId?: string;
       id: string;
-      confirmMaintenance: boolean;
-      confirmManualRecovery: boolean;
-      confirmNoRecoveryPoint: boolean;
     }
   }
   export namespace usage {

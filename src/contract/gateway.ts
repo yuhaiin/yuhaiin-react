@@ -1,14 +1,31 @@
 import type { Go } from "@/api/generated-contracts";
 import { createID } from "@/common/id";
 
-export type Config = Go.gateway.Config;
-export type Gateway = Go.gateway.Gateway;
-export type Rule = Go.gateway.Rule;
 export type Action = Go.gateway.Action;
 export type Condition = Go.gateway.Condition;
-export type Upstream = Go.gateway.Upstream;
-export type Interception = Go.gateway.Interception;
-export type FilterList = Go.gateway.FilterList;
+
+// Earlier backends number each resource and reject a save which changes the
+// number. Current ones use only the revision of the document.
+type Numbered = { revision?: number };
+export type Rule = Go.gateway.Rule & Numbered;
+export type Upstream = Go.gateway.Upstream & Numbered;
+
+// The editor works on one list per kind of resource: a policy or pool can then
+// be edited, moved and looked up without walking its Gateway.
+export type Gateway = Pick<Go.gateway.Gateway, "id" | "name" | "enabled" | "rejectWhenDisabled" | "debug" | "maxBodyBytes">
+  & Required<Pick<Go.gateway.Listener, "listen" | "allowedSources" | "tlsMode" | "certificateFile" | "keyFile">>
+  & Pick<Go.gateway.Listener, "managedCertificateIds" | "acmeHttp01"> & Numbered
+  & { ruleIds: string[]; default: Action };
+export type Interception = Go.gateway.Interception & { gatewayId: string };
+export type FilterList = Go.gateway.FilterList & Numbered & { gatewayId: string };
+export interface Config {
+  revision: number;
+  gateways: Gateway[];
+  rules: Rule[];
+  upstreams: Upstream[];
+  interceptions: Interception[];
+  filterLists: FilterList[];
+}
 export type Headers = Record<string, string[]>;
 
 export const newAction = (type = "block"): Action => ({
@@ -21,7 +38,6 @@ export const newAction = (type = "block"): Action => ({
 export const newGateway = (): Gateway => ({
   id: createID(),
   name: "",
-  revision: 0,
   enabled: false,
   debug: false,
   listen: "127.0.0.1:8080",
@@ -40,7 +56,6 @@ export const newInterception = (gatewayId: string, mode = "off"): Interception =
 export const newRule = (): Rule => ({
   id: createID(),
   name: "",
-  revision: 0,
   enabled: true,
   priority: 100,
   match: { field: "path", operator: "prefix", values: ["/"] },
@@ -49,7 +64,6 @@ export const newRule = (): Rule => ({
 export const newUpstream = (): Upstream => ({
   id: createID(),
   name: "",
-  revision: 0,
   backends: [{ url: "http://127.0.0.1:3000", weight: 1 }],
   balance: "round_robin",
   outbound: { type: "inherit_route" },
@@ -94,17 +108,8 @@ export function upstreamInUse(config: Config, id: string): boolean {
   ].some((action) => action.type === "reverse_proxy" && action.upstream === id);
 }
 
-
-/**
- * Gateway-first API document. Individual resource arrays are implementation
- * details of the HTTP engine; they are not independent top-level UI objects.
- * Route admission still requires an explicit Gateway action.
- */
-export type WorkspaceGateway = Go.gateway.WorkspaceGateway;
-
-export type GatewayWorkspaceDocument = Omit<Go.gateway.Workspace, "version"> & {
-  version: 2;
-};
+// The document that the backend stores: each Gateway holds its own resources.
+export type GatewayWorkspaceDocument = Go.gateway.Config;
 
 export function flattenWorkspace(document: GatewayWorkspaceDocument): Config {
   return {
@@ -115,7 +120,7 @@ export function flattenWorkspace(document: GatewayWorkspaceDocument): Config {
       enabled: item.enabled,
       rejectWhenDisabled: item.rejectWhenDisabled,
       debug: item.debug,
-      revision: item.revision,
+      revision: (item as Numbered).revision,
       listen: item.listener?.listen ?? "",
       allowedSources: item.listener?.allowedSources ?? [],
       tlsMode: item.listener?.tlsMode ?? "off",
@@ -136,6 +141,10 @@ export function flattenWorkspace(document: GatewayWorkspaceDocument): Config {
   };
 }
 
+function withoutOwner<T extends { gatewayId: string }>({ gatewayId: _owner, ...value }: T) {
+  return value;
+}
+
 export function groupWorkspace(config: Config): GatewayWorkspaceDocument {
   return {
     version: 2,
@@ -147,18 +156,13 @@ export function groupWorkspace(config: Config): GatewayWorkspaceDocument {
         .filter((action) => action.type === "reverse_proxy")
         .map((action) => action.upstream));
       const interception = config.interceptions.find((item) => item.gatewayId === gateway.id);
-      let settings: WorkspaceGateway["interception"];
-      if (interception) {
-        const { gatewayId: _owner, ...value } = interception;
-        settings = value;
-      }
-      return {
+            return {
         id: gateway.id,
         name: gateway.name,
         enabled: gateway.enabled,
         rejectWhenDisabled: gateway.rejectWhenDisabled,
         debug: gateway.debug,
-        revision: gateway.revision,
+        ...(gateway.revision === undefined ? {} : { revision: gateway.revision }),
         listener: gateway.listen ? {
           listen: gateway.listen,
           allowedSources: gateway.allowedSources,
@@ -170,8 +174,8 @@ export function groupWorkspace(config: Config): GatewayWorkspaceDocument {
         } : undefined,
         policies,
         backendPools: config.upstreams.filter((pool) => poolIDs.has(pool.id)),
-        interception: settings,
-        filters: config.filterLists.filter((filter) => filter.gatewayId === gateway.id),
+        interception: interception && withoutOwner(interception),
+        filters: config.filterLists.filter((filter) => filter.gatewayId === gateway.id).map(withoutOwner),
         fallback: gateway.default,
         maxBodyBytes: gateway.maxBodyBytes,
       };

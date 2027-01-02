@@ -377,8 +377,8 @@ it("creates an owned HTTP rule inline without navigating away", async () => {
   await click("saveActivate");
   expect(api.saveGatewayConfig).toHaveBeenCalledWith(
     expect.objectContaining({
-      rules: expect.arrayContaining([expect.objectContaining({ revision: 0 })]),
-      gateways: [expect.objectContaining({ ruleIds: expect.arrayContaining(["ads"]) })],
+      rules: [expect.objectContaining({ id: "ads" }), expect.not.objectContaining({ id: "ads" })],
+      gateways: [expect.objectContaining({ ruleIds: ["ads", expect.any(String)] })],
     }),
   );
 });

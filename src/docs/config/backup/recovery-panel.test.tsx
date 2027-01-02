@@ -26,7 +26,7 @@ async function mount(dirty = false, change = vi.fn()) {
     return host;
 }
 const find = (host: ParentNode, key: string) => [...host.querySelectorAll('button')].find(button => button.textContent?.includes(key))!;
-const point = (state: string): RecoveryBackup => ({ id: 'point', target: 'local', state, createdAt: '2026-10-26T10:00:00Z', size: 1024, includesHistory: false, uploadAttempts: 0 });
+const point = (state: string): RecoveryBackup => ({ id: 'point', target: 'local', state, createdAt: '2026-10-26T10:00:00Z', size: 1024, includesHistory: false });
 
 it('requires saved settings before accepting a disruptive snapshot', async () => {
     const host = await mount(true);
@@ -118,7 +118,7 @@ it('keeps local plaintext-copy deletion opt-in and separate from encrypted archi
 
 it('separates ciphertext verification, recovery requirements and structured capture failures', async () => {
     mocked.status.items = [
-        { ...point('local_ready'), id: 'with-requirements', verification: 'ciphertext_sha256', requirementCount: 2, warnings: ['missing_dependency', 'external_runtime'] },
+        { ...point('local_ready'), id: 'with-requirements', requirementCount: 2, warnings: ['missing_dependency', 'external_runtime'] },
         { ...point('failed'), id: 'failed-point', errorCode: 'capture_failed', failureStage: 'dependency_inventory', failureCode: 'permission_denied' },
         { ...point('failed'), id: 'unknown-point', errorCode: 'capture_failed', failureStage: 'private-log-marker', failureCode: 'password=private-marker' },
     ];

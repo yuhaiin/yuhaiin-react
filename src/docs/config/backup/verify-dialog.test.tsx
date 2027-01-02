@@ -16,7 +16,7 @@ it('clears the identity immediately, displays authenticated obligations, and cle
     function Harness() {
         const [open, setOpen] = useState(true);
         return <><button onClick={() => setOpen(true)}>Reopen</button><VerifyBackupDialog
-            item={open ? { id: 'point', target: 'local', state: 'local_ready', createdAt: '2026-10-26T10:00:00Z', size: 10, includesHistory: false, uploadAttempts: 0 } : undefined}
+            item={open ? { id: 'point', target: 'local', state: 'local_ready', createdAt: '2026-10-26T10:00:00Z', size: 10, includesHistory: false } : undefined}
             onClose={() => setOpen(false)} onVerified={vi.fn()} /></>;
     }
     await act(async () => root.render(<Harness />));

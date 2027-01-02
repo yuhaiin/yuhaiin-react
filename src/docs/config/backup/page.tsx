@@ -7,28 +7,22 @@ import { PageHeader } from '@/ui/page-header';
 import { useAsyncAction, useCloseGuard, useEditorDraft } from '@/hooks/use-editor-draft';
 import { useTranslation } from 'react-i18next';
 
-import { getBackupConfig, getBackupSecrets, restoreBackup, runBackup, saveBackupConfig } from "@/api/backup"
+import { getBackupConfig, getBackupSecrets, saveBackupConfig } from "@/api/backup"
 import { Button } from "@/ui/button"
 import { Card, CardBody, CardFooter, CardHeader, MainContainer } from "@/ui/card";
 import { IconBox } from "@/ui/icon-box";
-import { ListItem } from "@/ui/list-item";
-import { SettingLabel } from "@/ui/setting-label";
-import { ConfirmModal } from "@/ui/confirm"
 import { SettingInputVertical, SettingPasswordVertical, SwitchCard } from "@/ui/forms"
 import Loading from "@/ui/loading"
-import { Spinner } from "@/ui/spinner"
 import { GlobalToastContext } from "@/ui/toast"
 import type { BackupOption } from "@/contract/backup"
-import { createRestoreAll } from "@/contract/backup"
-import { CloudUpload, Hash, Info, RotateCw, Save, ShieldCheck } from "lucide-react"
-import { useContext, useState } from "react"
+import { CloudUpload, Save } from "lucide-react"
+import { useContext } from "react"
 import useSWR from "swr"
 
 function BackupPage() {
     const { t: uiT } = useTranslation('ui');
 
     const ctx = useContext(GlobalToastContext);
-    const [showConfirmModal, setShowConfirmModal] = useState(false);
     const { data: server, error, isLoading, mutate } = useSWR(keys.backup.config, getBackupConfig, {
         revalidateOnFocus: false,
     });
@@ -46,19 +40,6 @@ function BackupPage() {
             ctx.Info(uiT("save"));
         });
     };
-    const handleBackupNow = () => {
-        if (saving) return;
-        void run(async () => { await runBackup(); ctx.Info(uiT("backupNow")); });
-    };
-    const handleRestoreNow = () => {
-        if (saving) return;
-        void run(async () => {
-            await restoreBackup(createRestoreAll());
-            const next = await mutate();
-            if (next) commit(next);
-            ctx.Info(uiT("restoreBackup"));
-        });
-    };
 
     if (error !== undefined) return <Loading code={error.code} onRetry={() => void mutate()}>{error.msg}</Loading>
     if (isLoading || !data) return <Loading />
@@ -67,50 +48,10 @@ function BackupPage() {
         <MainContainer><SecretValues value={data} load={getBackupSecrets}>
 
             <PageHeader title={uiT("backup")} />
-            <ConfirmModal
-                show={showConfirmModal}
-                title={uiT("restoreBackup")}
-                content={<p className="mb-0">{uiT("areYouSureYouWantToRestoreThisWill")}<strong>{uiT("overwriteAllCurrentConfigurations")}</strong>.</p>}
-                onOk={handleRestoreNow}
-                onHide={() => setShowConfirmModal(false)}
-            />
-
             <fieldset disabled={saving} className="contents">
             <Card>
-                <CardHeader className="py-3">
-                    <IconBox icon={ShieldCheck} tone="primary" title={uiT("backupInstance")} description={uiT("identificationAndTiming")} />
-                </CardHeader>
+                <CardHeader><IconBox icon={CloudUpload} tone="primary" title={uiT('s3Storage')} description={uiT('s3StorageHint')} /></CardHeader>
                 <CardBody>
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                        <SettingInputVertical
-                            label={uiT("instanceName")}
-                            value={data.instanceName}
-                            onChange={(instanceName) => update(prev => ({ ...prev, instanceName }))}
-                            placeholder={uiT("uniqueIdentifierForThisNode")}
-                        />
-                        <SettingInputVertical
-                            label={uiT("backupIntervalMinutes")}
-                            value={String(data.interval)}
-                            onChange={(value) => update(prev => ({ ...prev, interval: Math.max(0, Number.parseInt(value, 10) || 0) }))}
-                            placeholder={uiT("eG")}
-                        />
-                        <div className="md:col-span-2">
-                            <SettingLabel>{uiT("lastBackupHash")}</SettingLabel>
-                            <ListItem className="cursor-default bg-ui-surface-muted">
-                                <Hash className="mr-2 text-ui-muted" size={16} />
-                                <span className="font-mono text-sm truncate opacity-75">
-                                    {data.lastBackupHash || "No backup records found"}
-                                </span>
-                            </ListItem>
-                        </div>
-                    </div>
-                </CardBody>
-            </Card>
-
-            <Card>
-                <CardHeader><IconBox icon={CloudUpload} tone="primary" title={uiT('recoveryBackup.legacyTitle')} description={uiT('recoveryBackup.legacyHint')} /></CardHeader>
-                <CardBody>
-                    <p className="mb-4 text-sm text-ui-muted">{uiT('recoveryBackup.privateURLHint')}</p>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <SwitchCard
                             label={uiT("s3BackupEnabled")}
@@ -161,14 +102,6 @@ function BackupPage() {
 
                 <CardFooter>
                     <div className="flex flex-wrap gap-2">
-                        <Button onClick={handleBackupNow} disabled={saving} aria-label={uiT("backupNow")} title={uiT("triggerImmediateBackup")}>
-                            {saving ? <Spinner size="sm" /> : <CloudUpload size={16} />}
-                            <span className="ml-2 hidden sm:inline">{uiT("backupNow")}</span>
-                        </Button>
-                        <Button onClick={() => setShowConfirmModal(true)} disabled={saving} aria-label={uiT("restoreNow")} title={uiT("restoreFromCloud")}>
-                            <RotateCw size={16} />
-                            <span className="ml-2 hidden sm:inline">{uiT("restoreNow")}</span>
-                        </Button>
                         <Button onClick={handleSave} disabled={saving} aria-label={uiT("saveConfig")} title={uiT("saveConfigurationChanges")}>
                             <Save size={16} />
                             <span className="ml-2 hidden sm:inline">{uiT("saveConfig")}</span>
@@ -182,11 +115,6 @@ function BackupPage() {
                 onChange={recovery => update(previous => ({ ...previous, recovery }))} />
             <RecoveryImportPanel />
             <RecoveryResultPanel />
-            <div className="text-center mt-3 opacity-50 pb-20">
-                <small className="text-ui-muted">
-                    <Info className="mr-1 inline" size={14} />
-                    {uiT("backupsIncludeAllListsRulesAndNodeConfigurations")}</small>
-            </div>
         </SecretValues></MainContainer>
     );
 }

@@ -2,7 +2,6 @@ export type UpdateCompatibility = import('@/api/generated-contracts').Go.update.
 
 export type UpdateRecoveryReadiness = import('@/api/generated-contracts').Go.update.RecoveryReadiness;
 export type UpdateOperation = import('@/api/generated-contracts').Go.update.OperationStatus;
-export type UpdateConsent = Pick<import('@/api/generated-contracts').Go.update.ApplyRequest, 'confirmMaintenance' | 'confirmManualRecovery' | 'confirmNoRecoveryPoint'>;
 export type UpdateChannel = "stable" | "beta" | "main";
 
 export interface UpdateCheck {
